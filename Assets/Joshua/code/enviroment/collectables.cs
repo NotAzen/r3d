@@ -7,12 +7,15 @@ public class collectables : MonoBehaviour
 
     void Awake()
     {
-        PM = GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerMovement>(); // automatic assignment
+        PM = GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerMovement>(); 
     }
 
     public void OnTriggerEnter2D(UnityEngine.Collider2D collision)
     {
-        PM.UnlockAbility(Objname);
-        Destroy(this.gameObject ,0.2f);
+        if (collision.gameObject.CompareTag("Player"))
+        {
+            PM.UnlockAbility(Objname);
+            Destroy(this.gameObject, 0.2f);
+        }
     }
 }
