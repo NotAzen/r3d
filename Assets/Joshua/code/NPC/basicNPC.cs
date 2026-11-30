@@ -16,8 +16,21 @@ public class basicNPC : MonoBehaviour
         "Option 2",
         "Option 3"
     };
-    [SerializeField, TextArea] private string[] npcTextOptions =
+    [SerializeField, TextArea] private string[] npcTextStarterOptions =
     {
+        "Option 1",
+        "Option 2",
+        "Option 3"
+    };
+    [SerializeField, TextArea] private string[] npcTextResponseOptions =
+   {
+        "Option 1",
+        "Option 2",
+        "Option 3"
+    };
+    [SerializeField, TextArea]
+    private string[] npcTextResponseOptions2 =
+{
         "Option 1",
         "Option 2",
         "Option 3"
@@ -66,6 +79,7 @@ public class basicNPC : MonoBehaviour
     private Camera worldCamera;
     private RectTransform canvasRect;
     public TMP_FontAsset defaultFont;
+  
     private void Awake()
     {
         conversationOrder = nextConversationOrder++;
@@ -256,22 +270,35 @@ public class basicNPC : MonoBehaviour
         StartCoroutine(AnimateText(text));
         PlayTalkAudio();
     }
-
+    private bool opener;
+    private bool sentence;
+    private bool ender;
     private IEnumerator NpcConversation(basicNPC otherNpc)
     {
         isNpcConversation = true;
-        otherNpc.isNpcConversation = true;
+          opener = true;
+    otherNpc.isNpcConversation = true;
         isTalking = true;
         otherNpc.isTalking = true;
 
-        int conversationLineCount = Random.Range(3, 13);
+        int conversationLineCount = Random.Range(2, 3);
         for (int lineIndex = 0; lineIndex < conversationLineCount; lineIndex++)
         {
             basicNPC speaker = lineIndex % 2 == 0 ? this : otherNpc;
-            if (speaker.npcTextOptions != null && speaker.npcTextOptions.Length > 0)
+            if (speaker.npcTextStarterOptions != null && speaker.npcTextStarterOptions.Length > 0)
             {
-                string line = speaker.npcTextOptions[Random.Range(0, speaker.npcTextOptions.Length)];
-                speaker.ShowText(line);
+                if (opener == false) {
+                    string line = speaker.npcTextResponseOptions[Random.Range(0, speaker.npcTextResponseOptions.Length)];
+                    speaker.ShowText(line);
+                }
+                else
+                {
+                    string line = speaker.npcTextStarterOptions[Random.Range(0, speaker.npcTextStarterOptions.Length)];
+                    speaker.ShowText(line);
+                    opener = false;
+                }
+
+                
             }
             else
             {
