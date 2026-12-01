@@ -112,14 +112,120 @@ MonoBehaviour:
   - hi
   - "there is cheese over there\n looks weird though"
   - mmm soda...
-  npcTextOptions:
-  - hello
-  - whtcha doing
-  - wanna get some food
-  - nu uh
-  - yu uh
-  - have you seen that kid?
-  - i need money can you lend me some
+  - having problems, here a blaster
+  - my optics must be playing tricks on me
+  - 'my nuerolink must be glitching
+
+    i swear that child looked funny'
+  - hey your that kid
+  - is that wool, man you must be rich
+  - go away kid
+  - go away choom
+  - aint no one talking to you
+  - aint no one talking to you, choom
+  - that wool, Alpha thats worth a fortune
+  - "that wool, Alpha thats worth a fortune,\n dont mind me taking it off your hands"
+  - "where a kid like you get \nyour hands on something like that"
+  - saw what you did ealier whats your specs
+  - what you mean you have no cyberware
+  - stop ruining the vibe
+  - Watch the puddle. Last guy who stepped in that dissolved, acidic stuff
+  - we were right the pigeons are drones
+  - "Hey, I like your hair. Is the color native\n or just a firmware update"
+  - heya, choom
+  - whats up
+  - whatcha doin
+  - i aint in no mood for sitting around
+  - that looks pawnable
+  npcTextStarterOptions:
+  - hey
+  - hey there
+  - hi there
+  - hi
+  - yo
+  - sup
+  - howdy
+  - heya
+  - Hello
+  - hello there
+  - 'good morning '
+  - 'good afternoon '
+  - 'good evening '
+  npcTextResponseOptions:
+  - can i have some money
+  - wanna go get food
+  - do you like my shirt
+  - Do you like synth coffee
+  - Do you like synth pizza
+  - Do you like synth burger
+  - Do you like synth fries
+  - Do you know Derek
+  - Do you like music
+  - Do you like sports
+  - Do you like games
+  - Did you like the video i sent
+  - have you seen the upper level
+  - have you seen my car
+  - have you seen my new watch
+  - have you seen my new house
+  - have you seen my new dog
+  - have you seen my new cat
+  - have you seen my new frog
+  - have you seen my new gerbil
+  - are you free this weekend
+  - are you free this tommarow
+  - are you free later today
+  - are you free tonight
+  - are you free to hang out
+  npcTextResponseOptions2:
+  - yes
+  - no
+  - kinda
+  - ya
+  - yep
+  - absolutely
+  - definetly not
+  - you wish
+  - nope
+  - na
+  - not really
+  - not my vibe
+  - fortunately... no
+  - fortunately... yes
+  - unfortunately, yes
+  - unfortunately, no
+  - for you... no
+  - for you... yes
+  - for you... maybe
+  - definitely
+  - of course
+  - depends
+  - certainly
+  - not really, no
+  - not really
+  - i dont think so
+  - possibly
+  - let me think about it
+  - hard to say
+  npcTextSignOffOptions:
+  - bye
+  - see ya
+  - see you later
+  - catch you later
+  - take care
+  - talk soon
+  - stay safe choom
+  - have a good day
+  - call you later
+  - until next time
+  - nice meeting you
+  - nice chatting with you
+  - later choom
+  - never show your face near me again
+  - screw off
+  - screw off, choom
+  - BEGONE DELTA!
+  - BEGONE CHOOM!
   textColor: {r: 1, g: 0.5, b: 0, a: 1}
   fontSize: 10
   textDuration: 2
@@ -177,7 +283,7 @@ CircleCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  m_Radius: 3
+  m_Radius: 1.5
 --- !u!50 &509957032700911521
 Rigidbody2D:
   serializedVersion: 5

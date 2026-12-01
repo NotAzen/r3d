@@ -35,6 +35,14 @@ public class basicNPC : MonoBehaviour
         "Option 2",
         "Option 3"
     };
+    [SerializeField, TextArea]
+    private string[] npcTextSignOffOptions =
+{
+        "Option 1",
+        "Option 2",
+        "Option 3"
+    };
+    [SerializeField] private bool randomizeTextColor = true;
     [SerializeField] private Color textColor = new Color(1f, 0.5f, 0f, 1f);
     [SerializeField, Min(1f)] private float fontSize = 10f;
      private Vector2 textBoxSize = new Vector2(300f, 80f);
@@ -90,6 +98,10 @@ public class basicNPC : MonoBehaviour
         minPatrolDistance = Mathf.Clamp(minPatrolDistance, 1f, 50f);
         maxPatrolDistance = Mathf.Clamp(maxPatrolDistance, minPatrolDistance, 50f);
         patrolDistance = Random.Range(minPatrolDistance, maxPatrolDistance);
+        if (randomizeTextColor)
+        {
+            textColor = Random.ColorHSV(0f, 1f, 0.7f, 1f, 0.8f, 1f);
+        }
         UpdateSpriteFacing();
         canvas = FindAnyObjectByType<Canvas>();
         canvasRect = canvas.GetComponent<RectTransform>();
@@ -113,6 +125,7 @@ public class basicNPC : MonoBehaviour
 
             activeTalkers.Add(collision);
             isTalking = true;
+            FacePosition(collision.transform.position);
             body.linearVelocity = new Vector2(0f, body.linearVelocity.y);
             ShowText(textOptions);
             Debug.Log("Talking");
@@ -122,6 +135,12 @@ public class basicNPC : MonoBehaviour
             basicNPC otherNpc = collision.GetComponentInParent<basicNPC>();
             if (otherNpc == null || otherNpc == this || !activeTalkers.Add(collision))
             {
+                return;
+            }
+
+            if (Random.Range(0, 3) != 0)
+            {
+                activeTalkers.Remove(collision);
                 return;
             }
 
@@ -236,6 +255,16 @@ public class basicNPC : MonoBehaviour
         }
     }
 
+    private void FacePosition(Vector2 position)
+    {
+        float horizontalDifference = position.x - body.position.x;
+        if (!Mathf.Approximately(horizontalDifference, 0f))
+        {
+            patrolDirection = horizontalDifference > 0f ? 1 : -1;
+            UpdateSpriteFacing();
+        }
+    }
+
     private void ShowText(string[] options)
     {
 
@@ -270,39 +299,43 @@ public class basicNPC : MonoBehaviour
         StartCoroutine(AnimateText(text));
         PlayTalkAudio();
     }
-    private bool opener;
-    private bool sentence;
-    private bool ender;
+
     private IEnumerator NpcConversation(basicNPC otherNpc)
     {
         isNpcConversation = true;
-          opener = true;
-    otherNpc.isNpcConversation = true;
+        otherNpc.isNpcConversation = true;
         isTalking = true;
         otherNpc.isTalking = true;
 
-        int conversationLineCount = Random.Range(2, 3);
-        for (int lineIndex = 0; lineIndex < conversationLineCount; lineIndex++)
+        FacePosition(otherNpc.body.position);
+        otherNpc.FacePosition(body.position);
+
+        int firstStarterCount = npcTextStarterOptions != null ? npcTextStarterOptions.Length : 0;
+        int secondStarterCount = otherNpc.npcTextStarterOptions != null ? otherNpc.npcTextStarterOptions.Length : 0;
+        int starterCount = Mathf.Max(firstStarterCount, secondStarterCount);
+
+        if (starterCount == 0)
+        {
+            Debug.LogWarning("No NPC dialogue starters are configured.", this);
+            FinishNpcConversation(-1);
+            otherNpc.FinishNpcConversation(1);
+            yield break;
+        }
+
+        int dialogueIndex = Random.Range(0, starterCount);
+
+        for (int lineIndex = 0; lineIndex < 4; lineIndex++)
         {
             basicNPC speaker = lineIndex % 2 == 0 ? this : otherNpc;
-            if (speaker.npcTextStarterOptions != null && speaker.npcTextStarterOptions.Length > 0)
-            {
-                if (opener == false) {
-                    string line = speaker.npcTextResponseOptions[Random.Range(0, speaker.npcTextResponseOptions.Length)];
-                    speaker.ShowText(line);
-                }
-                else
-                {
-                    string line = speaker.npcTextStarterOptions[Random.Range(0, speaker.npcTextStarterOptions.Length)];
-                    speaker.ShowText(line);
-                    opener = false;
-                }
+            string line = speaker.GetNpcConversationLine(dialogueIndex, lineIndex);
 
-                
+            if (!string.IsNullOrEmpty(line))
+            {
+                speaker.ShowText(line);
             }
             else
             {
-                Debug.LogWarning("No NPC dialogue options are configured.", speaker);
+                Debug.LogWarning("No NPC dialogue line is configured for this conversation turn.", speaker);
             }
 
             yield return new WaitForSeconds(Mathf.Max(0.01f, speaker.textDuration));
@@ -313,6 +346,24 @@ public class basicNPC : MonoBehaviour
                 && conversationOrder < otherNpc.conversationOrder);
         FinishNpcConversation(thisGoesLeft ? -1 : 1);
         otherNpc.FinishNpcConversation(thisGoesLeft ? 1 : -1);
+    }
+
+    private string GetNpcConversationLine(int dialogueIndex, int turnIndex)
+    {
+        string[] options = turnIndex switch
+        {
+            0 => npcTextStarterOptions,
+            1 => npcTextResponseOptions,
+            2 => npcTextResponseOptions2,
+            _ => npcTextSignOffOptions
+        };
+
+        if (options == null || options.Length == 0)
+        {
+            return null;
+        }
+
+        return options[Mathf.Clamp(dialogueIndex, 0, options.Length - 1)];
     }
 
     private void FinishNpcConversation(int direction)
