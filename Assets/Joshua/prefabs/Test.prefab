@@ -137,6 +137,9 @@ MonoBehaviour:
   - whatcha doin
   - i aint in no mood for sitting around
   - that looks pawnable
+  - 'you see timmy anywhere
+
+'
   npcTextStarterOptions:
   - hey
   - hey there
@@ -226,16 +229,17 @@ MonoBehaviour:
   - screw off, choom
   - BEGONE DELTA!
   - BEGONE CHOOM!
+  randomizeTextColor: 1
   textColor: {r: 1, g: 0.5, b: 0, a: 1}
   fontSize: 10
-  textDuration: 2
+  textDuration: 3
   floatHeight: 10
   spawnWobbleDuration: 1
   spawnWobbleHeight: 1
   spawnWobbleRotation: 4
   spawnWobbleFrequency: 2
-  talkSound: {fileID: 0}
-  audioVolume: 1
+  talkSound: {fileID: 8300000, guid: a0e72a8b726f75344a8e05359f945929, type: 3}
+  audioVolume: 0.005
   patrolSpeed: 1
   minPatrolDistance: 1
   maxPatrolDistance: 50
