@@ -239,10 +239,10 @@ MonoBehaviour:
   spawnWobbleRotation: 4
   spawnWobbleFrequency: 2
   talkSound: {fileID: 8300000, guid: a0e72a8b726f75344a8e05359f945929, type: 3}
-  audioVolume: 0.005
+  audioVolume: 0.01
   randomizeAudioPitch: 1
-  minimumAudioPitch: 0.5
-  maximumAudioPitch: 1.5
+  minimumAudioPitch: 0.75
+  maximumAudioPitch: 1.75
   patrolSpeed: 1
   minPatrolDistance: 1
   maxPatrolDistance: 50

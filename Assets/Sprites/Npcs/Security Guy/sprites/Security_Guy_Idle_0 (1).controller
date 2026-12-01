@@ -6,7 +6,7 @@ AnimatorController:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: Security_Guy_Idle_0
+  m_Name: Security_Guy_Idle_0 (1)
   serializedVersion: 6
   m_AnimatorParameters: []
   m_AnimatorLayers: []
