@@ -1,5 +1,7 @@
 using JetBrains.Annotations;
 using System;
+using System.Collections;
+using System.Runtime.CompilerServices;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -10,6 +12,18 @@ public enum Locks
     Slide,
     Dash
 }
+
+public interface IInteractable
+{
+    //// prompt text display
+    //string InteractionPrompt { get; }
+
+    //bool CanInteract();
+
+    // interaction function, interactor is used to pass the player
+    void Interact(GameObject interactor);
+}
+
 
 [Serializable]
 public struct BoxColliderSizes
@@ -92,11 +106,14 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float maxSpeed = 5f;
     [SerializeField] private float acceleration = 10f;
     [SerializeField] private float jumpForce = 5f;
+    [SerializeField] private float dashSpeed = 10f;
+    [SerializeField] private float dashTimeInSeconds = 1f;
 
     [Header("Control QOL")]
     [Tooltip("In seconds. Time after leaving the jump window you are still able to jump.")][SerializeField] private Cooldown jumpCoyoteTime = new();
     [Tooltip("In seconds. Time after leaving the jump window you are still able to jump.")][SerializeField] private Cooldown wallCoyoteTime = new();
-    [Tooltip("In seconds. Time before enter the jump window you are still able to jump.")][SerializeField] private Cooldown bufferTime = new();
+    [Tooltip("In seconds. Time before entering the jump window you are still able to jump.")][SerializeField] private Cooldown bufferTime = new();
+    [Tooltip("In seconds. Time before you can dash again.")][SerializeField] private Cooldown dashCooldown = new();
     [SerializeField] private float resistanceFriction = 2;
     [SerializeField] private float normalFriction = 2;
     [SerializeField] private float slidingFriction = 1;
@@ -105,7 +122,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float airAccelerationMultiplier = 0.8f; 
     [SerializeField] private float speedMultiplier = 1f;
 
-    [Header("other stats idk")]
+    [Header("Flags")]
     [HideInInspector]
     private bool canMove = true;
     private bool isGrounded = true;
@@ -115,9 +132,13 @@ public class PlayerMovement : MonoBehaviour
     private bool isCrouching = false;
     private bool isSliding = false;
     private bool hasSecondJump = false;
+    private bool isDashing = false;
+
+    [Header("Trackers")]
     private Vector2 xForce;
     private float storedVelocity;
     private LayerMask ground;
+    private IInteractable currentInteractable;
 
     [Header("Components")]
     private SpriteRenderer sr;
@@ -134,6 +155,7 @@ public class PlayerMovement : MonoBehaviour
     private static readonly int isCrouchingHash = Animator.StringToHash("isCrouching");
     private static readonly int isOnWallHash = Animator.StringToHash("isOnWall");
     private static readonly int isSlidingHash = Animator.StringToHash("isSliding");
+    private static readonly int isDashingHash = Animator.StringToHash("isDashing");
 
     // -------------------------------------------------------------------------------------- //
     // UNITY REGULAR FUNCTIONS //
@@ -154,7 +176,7 @@ public class PlayerMovement : MonoBehaviour
         // flip sprite
         if (rb.linearVelocityX != 0)
         {
-            sr.flipX = rb.linearVelocityX < 0;
+            sr.flipX = rb.linearVelocityX > 0;
         }
 
         // collider changes
@@ -184,6 +206,7 @@ public class PlayerMovement : MonoBehaviour
         animator.SetBool(isCrouchingHash, isCrouching);
         animator.SetBool(isOnWallHash, isOnWall);
         animator.SetBool(isSlidingHash, isSliding);
+        animator.SetBool(isDashingHash, isDashing);
     }
 
     private void FixedUpdate()
@@ -366,6 +389,9 @@ public class PlayerMovement : MonoBehaviour
         UnlockAbility(Locks.Dash);
     }
 
+    // -------------------------------------------------------------------------------------- //
+    // CHECK FUNCTIONS //
+
     private bool GroundCheck()
     {
         // cast thin box at the player's feet and verify the hit normal points upwards
@@ -460,7 +486,53 @@ public class PlayerMovement : MonoBehaviour
 
     public void OnDash(InputAction.CallbackContext ctx)
     {
+        // short circuit
+        if (!ctx.performed) return;
+        if (!canDash) return;
+        if (!dashCooldown.IsReady()) return;
+
+        rb.linearVelocity = new Vector2(dashSpeed * Math.Sign(xForce.x), 0);
+        dashCooldown.Trigger();
+
+        StartCoroutine(DashingCoroutine());
+    }
+
+    private IEnumerator DashingCoroutine()
+    {
+        yield return null;
+
+        float ogGravity = rb.gravityScale;
+
+        rb.gravityScale = 0;
+        DisableMovement();
         
+        yield return new WaitForSeconds(dashTimeInSeconds);
+
+        rb.gravityScale = ogGravity;
+        EnableMovement();
+    }
+
+    public void OnInteract(InputAction.CallbackContext ctx)
+    {
+        currentInteractable?.Interact(gameObject);
+    }
+
+    public void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (collision.TryGetComponent(out IInteractable interactable))
+        {
+            // track interactable
+            currentInteractable = interactable;
+        }
+    }
+
+    public void OnTriggerExit2D(Collider2D collision)
+    {
+        if (collision.TryGetComponent(out IInteractable interactable) && currentInteractable == interactable)
+        {
+            // no more interactable
+            currentInteractable = null;
+        }
     }
 
     private void OnDrawGizmos()
