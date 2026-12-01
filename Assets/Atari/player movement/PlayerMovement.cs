@@ -1,7 +1,6 @@
 using JetBrains.Annotations;
 using System;
 using System.Collections;
-using System.Runtime.CompilerServices;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -21,7 +20,9 @@ public interface IInteractable
     //bool CanInteract();
 
     // interaction function, interactor is used to pass the player
-    void Interact(GameObject interactor);
+    public void Interact(GameObject interactor);
+
+    public void Hover();
 }
 
 
