@@ -58,6 +58,9 @@ public class basicNPC : MonoBehaviour
      private AudioSource audioSource;
     [SerializeField] private AudioClip talkSound;
     [SerializeField, Range(0f, 1f)] private float audioVolume = 1f;
+    [SerializeField] private bool randomizeAudioPitch;
+    [SerializeField, Min(0.01f)] private float minimumAudioPitch = 0.9f;
+    [SerializeField, Min(0.01f)] private float maximumAudioPitch = 1.1f;
 
     [Header("Patrol")]
     [SerializeField, Min(0f)] private float patrolSpeed = 1f;
@@ -102,6 +105,25 @@ public class basicNPC : MonoBehaviour
         {
             textColor = Random.ColorHSV(0f, 1f, 0.7f, 1f, 0.8f, 1f);
         }
+
+        audioSource = GetComponent<AudioSource>();
+        if (audioSource == null)
+        {
+            audioSource = gameObject.AddComponent<AudioSource>();
+            audioSource.playOnAwake = false;
+        }
+
+        if (randomizeAudioPitch)
+        {
+            minimumAudioPitch = Mathf.Clamp(minimumAudioPitch, 0.01f, 3f);
+            maximumAudioPitch = Mathf.Clamp(maximumAudioPitch, minimumAudioPitch, 3f);
+            audioSource.pitch = Random.Range(minimumAudioPitch, maximumAudioPitch);
+        }
+        else
+        {
+            audioSource.pitch = 1f;
+        }
+
         UpdateSpriteFacing();
         canvas = FindAnyObjectByType<Canvas>();
         canvasRect = canvas.GetComponent<RectTransform>();
