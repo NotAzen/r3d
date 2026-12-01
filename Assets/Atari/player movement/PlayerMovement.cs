@@ -176,7 +176,7 @@ public class PlayerMovement : MonoBehaviour
         // flip sprite
         if (rb.linearVelocityX != 0)
         {
-            sr.flipX = rb.linearVelocityX < 0;
+            sr.flipX = rb.linearVelocityX > 0;
         }
 
         // collider changes
