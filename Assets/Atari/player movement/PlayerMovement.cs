@@ -81,10 +81,8 @@ public struct Cooldown
     }
 }
 
-[RequireComponent(typeof(SpriteRenderer))]
 [RequireComponent(typeof(Rigidbody2D))]
 [RequireComponent(typeof(BoxCollider2D))]
-[RequireComponent(typeof(Animator))]
 public class PlayerMovement : MonoBehaviour
 {
     [Header("Ability Unlocks")]
@@ -141,6 +139,7 @@ public class PlayerMovement : MonoBehaviour
     private IInteractable currentInteractable;
 
     [Header("Components")]
+    private Transform spriteChild;
     private SpriteRenderer sr;
     private Rigidbody2D rb;
     private BoxCollider2D playerCollider;
@@ -163,16 +162,20 @@ public class PlayerMovement : MonoBehaviour
     // after everything is done loading
     void Awake()
     {
-        sr = GetComponent<SpriteRenderer>();
+        spriteChild = transform.GetChild(0);
+
         rb = GetComponent<Rigidbody2D>();
         playerCollider = GetComponent<BoxCollider2D>();
-        animator = GetComponent<Animator>();
+        sr = spriteChild.GetComponent<SpriteRenderer>();
+        animator = spriteChild.GetComponent<Animator>();
         ground = LayerMask.GetMask("Ground");
     }
 
     // Update is called once per frame
     void Update()
     {
+        spriteChild.localRotation = Quaternion.identity;
+
         // flip sprite
         if (rb.linearVelocityX != 0)
         {
@@ -182,6 +185,7 @@ public class PlayerMovement : MonoBehaviour
         // collider changes
         if (isSliding)
         {
+            spriteChild.localRotation = Quaternion.Euler(0, 0, sr.flipX ? 11f : -11f);
             slideColl.ChangeCollider(playerCollider);
         }
         else if (isCrouching)
