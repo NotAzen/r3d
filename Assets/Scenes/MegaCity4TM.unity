@@ -590,6 +590,11 @@ Tilemap:
     e31: 0
     e32: 0
     e33: 1
+--- !u!1 &359031385 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5217795178710153610, guid: 6a61c3842fdad81459f2cae773233d02, type: 3}
+  m_PrefabInstance: {fileID: 4697225322544195628}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &451276030
 GameObject:
   m_ObjectHideFlags: 0
@@ -45397,13 +45402,31 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5217795178710153610, guid: 6a61c3842fdad81459f2cae773233d02, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4697225322544195635}
   m_SourcePrefab: {fileID: 100100000, guid: 6a61c3842fdad81459f2cae773233d02, type: 3}
 --- !u!4 &4697225322544195630 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6340534480965434975, guid: 6a61c3842fdad81459f2cae773233d02, type: 3}
   m_PrefabInstance: {fileID: 4697225322544195628}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &4697225322544195635
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 359031385}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a84a50a4bf7c7db408c18590c377caa7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::healthyCode
+  lcp: {fileID: 0}
+  player: {fileID: 0}
+  health: 3
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

@@ -7,14 +7,17 @@ public class healthyCode : MonoBehaviour
 
     public int health = 3;
 
+    void Start()
+    {
+        player = this.gameObject;
+        
+    }
     void Update()
     {
         if(health <= 0)
         {
             Destroy(this.gameObject);
-        }
-
-        
+        }        
     }
     private void OnTriggerEnter2D(UnityEngine.Collider2D col)
     {
@@ -30,6 +33,7 @@ public void OnCollisionEnter2D(Collision2D ol)
        
         if (ol.gameObject.CompareTag("hazard"))
         {
+            player.GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
             health--;
             Debug.Log("log");
         }
