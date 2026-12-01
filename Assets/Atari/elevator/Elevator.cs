@@ -10,7 +10,6 @@ public class ElasticTween
     private float acceleration;
     private float velocity;
     private float position;
-
     private float target;
 
     public float Position()
@@ -44,8 +43,22 @@ public class ElasticTween
 
 public class Elevator : MonoBehaviour, IInteractable
 {
+    private Transform HoverDisplay => transform.GetChild(0);
+
     private bool isHover = false;
     private bool inInteraction = false;
+
+    [SerializeField] private ElasticTween hoverTween = new();
+
+    void Update()
+    {
+        // elastic tween simulation
+        hoverTween.SimulatePosition();
+
+        float hoverX = 1 - 0.5f * hoverTween.Position();
+        float hoverY = Mathf.Max(0.5f * hoverTween.Position(), 0);
+        HoverDisplay.localScale = new Vector2(hoverX, hoverY);
+    }
 
     public void Interact(GameObject interactor)
     {
@@ -65,17 +78,9 @@ public class Elevator : MonoBehaviour, IInteractable
 
     public void Hover()
     {
-        if (isHover) EndHover();
-        else StartHover();
-    }
+        if (isHover) hoverTween.ShiftTarget(0); // stop hovering
+        else hoverTween.ShiftTarget(1); // start hovering
 
-    private void StartHover()
-    {
-        isHover = true;
-    }
-
-    private void EndHover()
-    {
-        isHover = true;
+        isHover = !isHover; // flip
     }
 }

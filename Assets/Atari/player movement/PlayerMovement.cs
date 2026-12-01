@@ -12,19 +12,6 @@ public enum Locks
     Dash
 }
 
-public interface IInteractable
-{
-    //// prompt text display
-    //string InteractionPrompt { get; }
-
-    //bool CanInteract();
-
-    // interaction function, interactor is used to pass the player
-    public void Interact(GameObject interactor);
-
-    public void Hover();
-}
-
 
 [Serializable]
 public struct BoxColliderSizes
@@ -137,7 +124,6 @@ public class PlayerMovement : MonoBehaviour
     private Vector2 xForce;
     private float storedVelocity;
     private LayerMask ground;
-    private IInteractable currentInteractable;
 
     [Header("Components")]
     private Transform spriteChild;
@@ -515,29 +501,6 @@ public class PlayerMovement : MonoBehaviour
 
         rb.gravityScale = ogGravity;
         EnableMovement();
-    }
-
-    public void OnInteract(InputAction.CallbackContext ctx)
-    {
-        currentInteractable?.Interact(gameObject);
-    }
-
-    public void OnTriggerEnter2D(Collider2D collision)
-    {
-        if (collision.TryGetComponent(out IInteractable interactable))
-        {
-            // track interactable
-            currentInteractable = interactable;
-        }
-    }
-
-    public void OnTriggerExit2D(Collider2D collision)
-    {
-        if (collision.TryGetComponent(out IInteractable interactable) && currentInteractable == interactable)
-        {
-            // no more interactable
-            currentInteractable = null;
-        }
     }
 
     private void OnDrawGizmos()

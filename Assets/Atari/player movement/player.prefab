@@ -128,6 +128,7 @@ GameObject:
   - component: {fileID: 88524776396352302}
   - component: {fileID: 1897885751914146999}
   - component: {fileID: 6607702203987007539}
+  - component: {fileID: 498671373125007541}
   m_Layer: 3
   m_Name: player
   m_TagString: Player
@@ -198,8 +199,8 @@ MonoBehaviour:
     m_ActionName: 'Player/Attack[/Mouse/leftButton,/Keyboard/enter]'
   - m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 88524776396352302}
-        m_TargetAssemblyTypeName: PlayerMovement, Assembly-CSharp
+      - m_Target: {fileID: 498671373125007541}
+        m_TargetAssemblyTypeName: Interaction, Assembly-CSharp
         m_MethodName: OnInteract
         m_Mode: 0
         m_Arguments:
@@ -429,3 +430,15 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1.2, y: 0.5}
   m_EdgeRadius: 0
+--- !u!114 &498671373125007541
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5217795178710153610}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 881b10d34ffc2b845a8b1646164eb9f2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
