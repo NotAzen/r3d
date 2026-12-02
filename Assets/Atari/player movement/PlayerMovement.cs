@@ -133,6 +133,7 @@ public class PlayerMovement : MonoBehaviour
     private Vector2 xForce;
     private float storedVelocity;
     private LayerMask ground;
+    private float ogGravity => rb.gravityScale;
 
     [Header("Components")]
     private Transform spriteChild;
@@ -507,8 +508,6 @@ public class PlayerMovement : MonoBehaviour
     private IEnumerator DashingCoroutine()
     {
         yield return null;
-
-        float ogGravity = rb.gravityScale;
 
         rb.gravityScale = 0;
         DisableMovement();
