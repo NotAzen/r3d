@@ -448,13 +448,14 @@ MonoBehaviour:
   dashSpeed: 20
   dashTimeInSeconds: 0.1
   jumpCoyoteTime:
-    cooldown: 0.1
+    _cooldown: 0.1
   wallCoyoteTime:
-    cooldown: 0.1
+    _cooldown: 0.1
   bufferTime:
-    cooldown: 0.1
+    _cooldown: 0.1
   dashCooldown:
-    cooldown: 0
+    _cooldown: 1
+  mininumSlideVelocity: 5
   resistanceFriction: 10
   normalFriction: 5
   slidingFriction: 1
