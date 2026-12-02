@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.UI;
 
 [Serializable]
 public class ElasticTween
@@ -43,44 +44,103 @@ public class ElasticTween
 
 public class Elevator : MonoBehaviour, IInteractable
 {
-    private Transform HoverDisplay => transform.GetChild(0);
+    [Header("Object References")]
+    private Transform HoverDisplay => transform.GetChild(0).GetChild(0);
+    private Transform ElevatorDisplay => transform.GetChild(1).GetChild(0);
+    private Transform ButtonGroup => ElevatorDisplay.GetChild(1);
 
-    private bool isHover = false;
+    [Header("Trackers")]
     private bool inInteraction = false;
+    private int floorsUnlocked = 0;
 
+    [Header("Tweens")]
     [SerializeField] private ElasticTween hoverTween = new();
+    [SerializeField] private ElasticTween displayTween = new();
+
+    [Header("Elevator Data")]
+    [SerializeField] private ElevatorFloor elevatorFloor;
+    private enum ElevatorFloor
+    {
+        One, Two, Three
+    }
+    private ElevatorFloor[] AllFloors => (ElevatorFloor[])Enum.GetValues(typeof(ElevatorFloor));
+
+    void Start()
+    {
+        // enums into an indexable array
+        var allFloors = (ElevatorFloor[])Enum.GetValues(typeof(ElevatorFloor));
+
+        for (int i = 0; i < ButtonGroup.childCount; i++)
+        {
+            // automatically assign button functions
+            ButtonGroup.GetChild(i).GetComponent<Button>().onClick.AddListener(() => TeleportFloor(allFloors[i]));
+        }
+    }
 
     void Update()
     {
-        // elastic tween simulation
-        hoverTween.SimulatePosition();
-
-        float hoverX = 1 - 0.5f * hoverTween.Position();
-        float hoverY = Mathf.Max(0.5f * hoverTween.Position(), 0);
-        HoverDisplay.localScale = new Vector2(hoverX, hoverY);
+        UpdateElevatorButtons();
+        AnimateDisplays();
     }
 
-    public void Interact(GameObject interactor)
+    private void UpdateElevatorButtons()
     {
-        if (inInteraction) Close();
+        for (int i = 0; i < ButtonGroup.childCount; i++)
+        {
+            if (i <= floorsUnlocked)
+            {
+                var allFloors = (ElevatorFloor[])Enum.GetValues(typeof(ElevatorFloor));
+            }
+            else
+            {
+
+            }
+        }
+    }
+
+    private void AnimateDisplays()
+    {
+        // elastic tween simulation
+        hoverTween.SimulatePosition();
+        displayTween.SimulatePosition();
+
+        float hoverX = 2f - hoverTween.Position();
+        float hoverY = Mathf.Max(hoverTween.Position(), 0);
+        HoverDisplay.localScale = new Vector2(hoverX, hoverY);
+
+        float displayX = 2f - displayTween.Position();
+        float displayY = Mathf.Max(displayTween.Position(), 0);
+        ElevatorDisplay.localScale = new Vector2(displayX, displayY);
+    }
+
+    public void Interact(GameObject interactor, bool close = false)
+    {
+        if (close || inInteraction) Close();
         else Open();
     }
 
     private void Open()
     {
         inInteraction = true;
+        displayTween.ShiftTarget(1);
     }
 
     private void Close()
     {
-        inInteraction = false;
+        displayTween.ShiftTarget(0);
     }
 
-    public void Hover()
+    public void Hover(bool close = false)
     {
-        if (isHover) hoverTween.ShiftTarget(0); // stop hovering
+        if (close) hoverTween.ShiftTarget(0); // stop hovering
         else hoverTween.ShiftTarget(1); // start hovering
+    }
 
-        isHover = !isHover; // flip
+    private void TeleportFloor(ElevatorFloor floor)
+    {
+        foreach (GameObject obj in GameObject.FindGameObjectsWithTag("Elevator"))
+        {
+
+        }
     }
 }

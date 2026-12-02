@@ -352,8 +352,8 @@ MonoBehaviour:
     cooldown: 0.1
   dashCooldown:
     cooldown: 0
-  resistanceFriction: 2
-  normalFriction: 2
+  resistanceFriction: 10
+  normalFriction: 5
   slidingFriction: 1
   airAccelerationMultiplier: 0.5
   speedMultiplier: 1

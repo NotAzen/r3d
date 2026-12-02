@@ -31,14 +31,20 @@ public struct BoxColliderSizes
 [Serializable]
 public struct Cooldown
 {
-    [SerializeField] private float cooldown;
+    [SerializeField] private float _cooldown;
+    public readonly float cooldown => _cooldown;
     private float lastTriggerTime;
 
     // public constructor
     public Cooldown(float cooldown = 1f)
     {
-        this.cooldown = cooldown;
+        _cooldown = cooldown;
         lastTriggerTime = -cooldown;
+    }
+
+    public void ChangeCooldown(float cooldown = 1f)
+    {
+        _cooldown = cooldown;
     }
 
     public void Trigger()
@@ -100,6 +106,9 @@ public class PlayerMovement : MonoBehaviour
     [Tooltip("In seconds. Time after leaving the jump window you are still able to jump.")][SerializeField] private Cooldown wallCoyoteTime = new();
     [Tooltip("In seconds. Time before entering the jump window you are still able to jump.")][SerializeField] private Cooldown bufferTime = new();
     [Tooltip("In seconds. Time before you can dash again.")][SerializeField] private Cooldown dashCooldown = new();
+    [SerializeField] private float mininumSlideVelocity = 5f;
+    
+    [Header("Friction")]
     [SerializeField] private float resistanceFriction = 2;
     [SerializeField] private float normalFriction = 2;
     [SerializeField] private float slidingFriction = 1;
@@ -149,6 +158,9 @@ public class PlayerMovement : MonoBehaviour
     // after everything is done loading
     void Awake()
     {
+        // increase dash cooldown to account for the actual dash time
+        dashCooldown.ChangeCooldown(dashCooldown.cooldown + dashTimeInSeconds);
+
         spriteChild = transform.GetChild(0);
 
         rb = GetComponent<Rigidbody2D>();
@@ -261,8 +273,9 @@ public class PlayerMovement : MonoBehaviour
                 rb.linearVelocityY = jumpForce;
                 isSliding = false; // cancel slide
 
-                wallCoyoteTime.InfoDebug();
-                Debug.Log("coyote time remaining: " + jumpCoyoteTime.Remaining() + " | " + "on the ground: " + isGrounded + " | " + "buffer remaining: " + bufferTime.Remaining());
+                // debug stuf uifskdskfsldfshfadaj;fajl
+                //wallCoyoteTime.InfoDebug();
+                //Debug.Log("coyote time remaining: " + jumpCoyoteTime.Remaining() + " | " + "on the ground: " + isGrounded + " | " + "buffer remaining: " + bufferTime.Remaining());
 
                 // boost off wall
                 if (!wallCoyoteTime.IsReady() && !isGrounded && canWallJump)
@@ -436,10 +449,13 @@ public class PlayerMovement : MonoBehaviour
             // must be moving at a certain speed
             if (Mathf.Abs(rb.linearVelocityX) > 1f && xForce.x != 0)
             {
+                // add minimum speed of 
+                rb.linearVelocityX = Mathf.Sign(rb.linearVelocityX) * Mathf.Max(mininumSlideVelocity, Mathf.Abs(rb.linearVelocityX));
                 isSliding = true;
             }
             else if (isGrounded)
             {
+                rb.linearVelocityX = 0;
                 isCrouching = true;
             }
 

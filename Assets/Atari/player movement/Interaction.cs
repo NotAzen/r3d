@@ -4,9 +4,9 @@ using UnityEngine.InputSystem;
 public interface IInteractable
 {
     // interaction function, interactor is used to pass the player
-    public void Interact(GameObject interactor);
+    public void Interact(GameObject interactor, bool close = false);
 
-    public void Hover();
+    public void Hover(bool close = false);
 }
 
 public class Interaction : MonoBehaviour
@@ -15,16 +15,29 @@ public class Interaction : MonoBehaviour
 
     public void OnInteract(InputAction.CallbackContext ctx)
     {
-        if (!ctx.performed) return;
+        Debug.Log(ctx.startTime);
+        Debug.Log("giojk");
 
-        currentInteractable?.Interact(gameObject);
+        if (ctx.started)
+        {
+            // start hold timer
+        }
+        else if (ctx.canceled)
+        {
+            // cancel timer
+        }
+        else if (ctx.performed)
+        {
+            // 
+            currentInteractable?.Interact(gameObject);
+        }
     }
 
     public void OnTriggerEnter2D(Collider2D collision)
     {
         if (collision.TryGetComponent(out IInteractable interactable))
         {
-            currentInteractable?.Hover();
+            currentInteractable?.Hover(close: true);
 
             // track interactable
             currentInteractable = interactable;
@@ -36,7 +49,7 @@ public class Interaction : MonoBehaviour
     {
         if (collision.TryGetComponent(out IInteractable interactable) && currentInteractable == interactable)
         {
-            currentInteractable.Hover();
+            currentInteractable.Hover(close: true);
 
             // no more interactable
             currentInteractable = null;
