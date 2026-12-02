@@ -6,6 +6,20 @@ using UnityEngine.InputSystem;
 public class AdvancedNPC : MonoBehaviour
 {
 
+    [Header("Text Options")]
+    [SerializeField, Min(1f)] private float fontSize = 10f;
+    [SerializeField] private float textDuration = 2f;
+    [SerializeField] private float floatHeight = 10f;
+    public TMP_FontAsset defaultFont;
+
+    [Header("Audio Options")]
+    private AudioSource audioSource;
+    [SerializeField] private AudioClip talkSound;
+    [SerializeField, Range(0f, 1f)] private float audioVolume = 1f;
+    [SerializeField] private bool randomizeAudioPitch;
+    [SerializeField, Min(0.01f)] private float minimumAudioPitch = 0.9f;
+    [SerializeField, Min(0.01f)] private float maximumAudioPitch = 1.1f;
+
     [Header("Patrol")]
     [SerializeField, Min(0f)] private float patrolSpeed = 1f;
     [SerializeField, Range(1f, 50f)] private float minPatrolDistance = 1f;
@@ -35,6 +49,7 @@ public class AdvancedNPC : MonoBehaviour
     private float patrolDistance;
     private float patrolStartX;
     private float idleTimeRemaining;
+    public bool canMove;
 
     private void OnEnable()
     {
@@ -47,8 +62,8 @@ public class AdvancedNPC : MonoBehaviour
         interactAction.Enable();
     }
 
-    public bool canMove;
-    public TMP_FontAsset defaultFont;
+
+
 
     private void Awake()
     {
@@ -61,11 +76,14 @@ public class AdvancedNPC : MonoBehaviour
         maxPatrolDistance = Mathf.Clamp(maxPatrolDistance, minPatrolDistance, 50f);
         patrolDistance = Random.Range(minPatrolDistance, maxPatrolDistance);
         UpdateSpriteFacing();
-        if(defaultFont != null && interactionPrompt != null)
+
+        if (defaultFont != null && interactionPrompt != null)
         {
             interactionPrompt.font = defaultFont;
-        }else{
-            
+        }
+        else
+        {
+
             Debug.LogWarning("Default font or interaction prompt is not assigned.");
             interactionPrompt.font = TMP_Settings.defaultFontAsset;
         }
@@ -80,10 +98,7 @@ public class AdvancedNPC : MonoBehaviour
         }
 
         Bounds bounds = spriteRenderer != null ? spriteRenderer.bounds : new Bounds(transform.position, Vector3.zero);
-        interactionPrompt.transform.position = new Vector3(
-            bounds.center.x,
-            bounds.max.y + promptOffset,
-            transform.position.z - 0.1f);
+        interactionPrompt.transform.position = new Vector3( bounds.center.x, bounds.max.y + promptOffset,transform.position.z - 0.1f);
     }
 
     private void OnInteract(InputAction.CallbackContext context)
@@ -94,7 +109,7 @@ public class AdvancedNPC : MonoBehaviour
         }
 
         Debug.Log("INTERACTED", this);
-        
+
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
@@ -252,6 +267,7 @@ public class AdvancedNPC : MonoBehaviour
             spriteRenderer.transform.localScale = scale;
         }
     }
+
 }
 
 

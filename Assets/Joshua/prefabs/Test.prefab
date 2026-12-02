@@ -137,7 +137,16 @@ MonoBehaviour:
   - whatcha doin
   - i aint in no mood for sitting around
   - that looks pawnable
-  - 'you see timmy anywhere
+  - 'you see Timmy anywhere
+
+'
+  - 'you see Dimmy anywhere
+
+'
+  - 'you see Wimmy anywhere
+
+'
+  - 'you see Jimmy anywhere
 
 '
   npcTextStarterOptions:
@@ -180,6 +189,7 @@ MonoBehaviour:
   - are you free later today
   - are you free tonight
   - are you free to hang out
+  - Do you know Keira
   npcTextResponseOptions2:
   - yes
   - no
