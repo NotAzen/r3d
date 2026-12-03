@@ -133,7 +133,7 @@ public class PlayerMovement : MonoBehaviour
     private Vector2 xForce;
     private float storedVelocity;
     private LayerMask ground;
-    private float ogGravity => rb.gravityScale;
+    private float ogGravity;
 
     [Header("Components")]
     private Transform spriteChild;
@@ -169,6 +169,8 @@ public class PlayerMovement : MonoBehaviour
         sr = spriteChild.GetComponent<SpriteRenderer>();
         animator = spriteChild.GetComponent<Animator>();
         ground = LayerMask.GetMask("Ground");
+
+        ogGravity = rb.gravityScale;
     }
 
     // Update is called once per frame
@@ -497,7 +499,11 @@ public class PlayerMovement : MonoBehaviour
         // short circuit
         if (!ctx.performed) return;
         if (!canDash) return;
-        if (!dashCooldown.IsReady()) return;
+        if (!dashCooldown.IsReady())
+        {
+            Debug.Log("rah");
+            return;
+        }
 
         rb.linearVelocity = new Vector2(dashSpeed * Math.Sign(xForce.x), 0);
         dashCooldown.Trigger();
@@ -505,15 +511,20 @@ public class PlayerMovement : MonoBehaviour
         StartCoroutine(DashingCoroutine());
     }
 
-    private IEnumerator DashingCoroutine()
+    IEnumerator DashingCoroutine()
     {
         yield return null;
 
+        Debug.Log("---------------------------------------------------------------");
+
         rb.gravityScale = 0;
         DisableMovement();
-        
-        yield return new WaitForSeconds(dashTimeInSeconds);
 
+        yield return new WaitForSeconds(dashTimeInSeconds);
+        //while (true)
+
+        Debug.Log("what");
+        Debug.Log(ogGravity);
         rb.gravityScale = ogGravity;
         EnableMovement();
     }
