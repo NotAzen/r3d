@@ -286,7 +286,7 @@ public class PlayerMovement : MonoBehaviour
                 // boost off wall
                 if (!wallCoyoteTime.IsReady() && !isGrounded && canWallJump)
                 {
-                    Debug.Log("boost");
+                    //Debug.Log("boost");
 
                     float minBoost = maxSpeed / 2f;
                     //float boost = -storedVelocity - Mathf.Clamp(-storedVelocity, -minBoost, minBoost) + minBoost * Mathf.Sign(-storedVelocity);

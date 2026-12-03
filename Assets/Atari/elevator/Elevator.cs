@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -42,9 +43,15 @@ public class ElasticTween
     }
 }
 
+public enum ElevatorFloor
+{
+    One, Two, Three
+}
+
 public class Elevator : MonoBehaviour, IInteractable
 {
     [Header("Object References")]
+    private GameObject player => GameObject.FindGameObjectWithTag("Player");
     private Transform HoverDisplay => transform.GetChild(0).GetChild(0);
     private Transform ElevatorDisplay => transform.GetChild(1).GetChild(0);
     private Transform ButtonGroup => ElevatorDisplay.GetChild(1);
@@ -59,11 +66,6 @@ public class Elevator : MonoBehaviour, IInteractable
 
     [Header("Elevator Data")]
     [SerializeField] private ElevatorFloor elevatorFloor;
-    private enum ElevatorFloor
-    {
-        One, Two, Three
-    }
-    private ElevatorFloor[] AllFloors => (ElevatorFloor[])Enum.GetValues(typeof(ElevatorFloor));
 
     void Start()
     {
@@ -73,29 +75,14 @@ public class Elevator : MonoBehaviour, IInteractable
         for (int i = 0; i < ButtonGroup.childCount; i++)
         {
             // automatically assign button functions
-            ButtonGroup.GetChild(i).GetComponent<Button>().onClick.AddListener(() => TeleportFloor(allFloors[i]));
+            ElevatorFloor floor = allFloors[i];
+            ButtonGroup.GetChild(i).GetComponent<Button>().onClick.AddListener(() => TeleportFloor(floor));
         }
     }
 
     void Update()
     {
-        UpdateElevatorButtons();
         AnimateDisplays();
-    }
-
-    private void UpdateElevatorButtons()
-    {
-        for (int i = 0; i < ButtonGroup.childCount; i++)
-        {
-            if (i <= floorsUnlocked)
-            {
-                var allFloors = (ElevatorFloor[])Enum.GetValues(typeof(ElevatorFloor));
-            }
-            else
-            {
-
-            }
-        }
     }
 
     private void AnimateDisplays()
@@ -127,6 +114,7 @@ public class Elevator : MonoBehaviour, IInteractable
 
     private void Close()
     {
+        inInteraction = false;
         displayTween.ShiftTarget(0);
     }
 
@@ -136,11 +124,21 @@ public class Elevator : MonoBehaviour, IInteractable
         else hoverTween.ShiftTarget(1); // start hovering
     }
 
-    private void TeleportFloor(ElevatorFloor floor)
+    public void TeleportFloor(ElevatorFloor floor)
     {
         foreach (GameObject obj in GameObject.FindGameObjectsWithTag("Elevator"))
         {
+            if (obj.GetComponent<Elevator>().elevatorFloor != floor) continue;
 
+            Interact(player, false);
+
+
+            player.transform.position = obj.transform.position;
         }
+    }
+
+    IEnumerator Fade()
+    {
+        yield return null;
     }
 }
