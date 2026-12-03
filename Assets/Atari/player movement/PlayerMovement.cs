@@ -286,7 +286,8 @@ public class PlayerMovement : MonoBehaviour
                     Debug.Log("boost");
 
                     float minBoost = maxSpeed / 2f;
-                    float boost = -storedVelocity - Mathf.Clamp(-storedVelocity, -minBoost, minBoost) + minBoost * Mathf.Sign(-storedVelocity);
+                    //float boost = -storedVelocity - Mathf.Clamp(-storedVelocity, -minBoost, minBoost) + minBoost * Mathf.Sign(-storedVelocity);
+                    float boost = -Mathf.Sign(storedVelocity) * Mathf.Max(minBoost, Mathf.Abs(storedVelocity));
                     rb.linearVelocityX = boost;
 
                     wallCoyoteTime.Drain();
@@ -505,7 +506,8 @@ public class PlayerMovement : MonoBehaviour
             return;
         }
 
-        rb.linearVelocity = new Vector2(dashSpeed * Math.Sign(xForce.x), 0);
+        float direction = sr.flipX ? 1 : -1; // direction player is facing
+        rb.linearVelocity = new Vector2(dashSpeed * direction, 0);
         dashCooldown.Trigger();
 
         StartCoroutine(DashingCoroutine());
