@@ -112,6 +112,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float resistanceFriction = 2;
     [SerializeField] private float normalFriction = 2;
     [SerializeField] private float slidingFriction = 1;
+    private float simulatedXDamping;
 
     [Header("Stat Buffs")]
     [SerializeField] private float airAccelerationMultiplier = 0.8f; 
@@ -202,7 +203,7 @@ public class PlayerMovement : MonoBehaviour
 
     private void LateUpdate()
     {
-        rb.linearDamping = CalculateAppliedFriction();
+        simulatedXDamping = CalculateAppliedFriction();
 
         // animator stuff
         animator.SetFloat(xSpeedHash, Mathf.Abs(rb.linearVelocityX));
@@ -217,7 +218,7 @@ public class PlayerMovement : MonoBehaviour
 
     private void FixedUpdate()
     {
-
+        rb.linearVelocityX *= (1 - simulatedXDamping * Time.fixedDeltaTime); // simulate damping but just for the x axis
         isGrounded = GroundCheck();
         isOnWall = WallCheck();
 
@@ -263,7 +264,7 @@ public class PlayerMovement : MonoBehaviour
         }
         
         // if unable to jump or not on the wall, store velocities
-        if (!isOnWall && wallCoyoteTime.IsReady())
+        if (!isOnWall && wallCoyoteTime.Remaining() == 0)
         {
             storedVelocity = rb.linearVelocityX;
         }
@@ -275,7 +276,7 @@ public class PlayerMovement : MonoBehaviour
             if (!wallCoyoteTime.IsReady() || !jumpCoyoteTime.IsReady())
             {
                 rb.linearVelocityY = jumpForce;
-                isCrouching = false; // cancel crouch as well
+                isCrouching = false; // cancel crouch
                 isSliding = false; // cancel slide
 
                 // debug stuf uifskdskfsldfshfadaj;fajl
@@ -321,6 +322,12 @@ public class PlayerMovement : MonoBehaviour
     // friction change function
     private float CalculateAppliedFriction()
     {
+        // if in the air no friction ??
+        if (!isGrounded)
+        {
+            return 0;
+        }
+
         if (isSliding)
         {
             // if sliding, reduced friction
