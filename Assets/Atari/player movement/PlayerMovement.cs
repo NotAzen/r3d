@@ -217,6 +217,7 @@ public class PlayerMovement : MonoBehaviour
 
     private void FixedUpdate()
     {
+
         isGrounded = GroundCheck();
         isOnWall = WallCheck();
 
@@ -274,6 +275,7 @@ public class PlayerMovement : MonoBehaviour
             if (!wallCoyoteTime.IsReady() || !jumpCoyoteTime.IsReady())
             {
                 rb.linearVelocityY = jumpForce;
+                isCrouching = false; // cancel crouch as well
                 isSliding = false; // cancel slide
 
                 // debug stuf uifskdskfsldfshfadaj;fajl
@@ -517,16 +519,13 @@ public class PlayerMovement : MonoBehaviour
     {
         yield return null;
 
-        Debug.Log("---------------------------------------------------------------");
-
+        isDashing = true;
         rb.gravityScale = 0;
         DisableMovement();
 
         yield return new WaitForSeconds(dashTimeInSeconds);
-        //while (true)
 
-        Debug.Log("what");
-        Debug.Log(ogGravity);
+        isDashing = false;
         rb.gravityScale = ogGravity;
         EnableMovement();
     }
