@@ -72854,8 +72854,20 @@ PrefabInstance:
       value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 88524776396352302, guid: 6a61c3842fdad81459f2cae773233d02, type: 3}
+      propertyPath: acceleration
+      value: 12
+      objectReference: {fileID: 0}
+    - target: {fileID: 88524776396352302, guid: 6a61c3842fdad81459f2cae773233d02, type: 3}
+      propertyPath: normalFriction
+      value: 25
+      objectReference: {fileID: 0}
+    - target: {fileID: 88524776396352302, guid: 6a61c3842fdad81459f2cae773233d02, type: 3}
       propertyPath: normalColl.size.y
       value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 88524776396352302, guid: 6a61c3842fdad81459f2cae773233d02, type: 3}
+      propertyPath: resistanceFriction
+      value: 30
       objectReference: {fileID: 0}
     - target: {fileID: 88524776396352302, guid: 6a61c3842fdad81459f2cae773233d02, type: 3}
       propertyPath: normalColl.offset.y

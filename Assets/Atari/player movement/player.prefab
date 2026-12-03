@@ -232,6 +232,7 @@ GameObject:
   - component: {fileID: 1897885751914146999}
   - component: {fileID: 6607702203987007539}
   - component: {fileID: 498671373125007541}
+  - component: {fileID: 3435269877257059151}
   m_Layer: 3
   m_Name: player
   m_TagString: Player
@@ -443,7 +444,7 @@ MonoBehaviour:
     _offset: {x: 0.06, y: -0.25}
     _size: {x: 1.2, y: 0.5}
   maxSpeed: 10
-  acceleration: 8
+  acceleration: 12
   jumpForce: 10
   dashSpeed: 20
   dashTimeInSeconds: 0.1
@@ -456,8 +457,8 @@ MonoBehaviour:
   dashCooldown:
     _cooldown: 1
   mininumSlideVelocity: 5
-  resistanceFriction: 10
-  normalFriction: 5
+  resistanceFriction: 30
+  normalFriction: 25
   slidingFriction: 1
   airAccelerationMultiplier: 0.5
   speedMultiplier: 1
@@ -546,3 +547,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 881b10d34ffc2b845a8b1646164eb9f2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+--- !u!114 &3435269877257059151
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5217795178710153610}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a84a50a4bf7c7db408c18590c377caa7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::healthyCode
+  lcp: {fileID: 0}
+  player: {fileID: 0}
+  health: 3
