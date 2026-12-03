@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 1330721066714190877}
   - component: {fileID: 509957032700911521}
   - component: {fileID: 567181713791595545}
+  - component: {fileID: 3936582174044661401}
   m_Layer: 7
   m_Name: Test
   m_TagString: NPC
@@ -374,3 +375,19 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 2.5}
   m_EdgeRadius: 0
+--- !u!111 &3936582174044661401
+Animation:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1740070214831410902}
+  m_Enabled: 1
+  serializedVersion: 4
+  m_Animation: {fileID: 7400000, guid: f4809606583d63149bb22bcdb5424374, type: 2}
+  m_Animations: []
+  m_WrapMode: 0
+  m_PlayAutomatically: 1
+  m_AnimatePhysics: 0
+  m_UpdateMode: 0
+  m_CullingType: 0
