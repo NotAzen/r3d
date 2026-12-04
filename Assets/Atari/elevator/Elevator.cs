@@ -30,10 +30,13 @@ public class ElasticTween
         positionAcceleration = posAcc;
     }
 
-    public void SimulatePosition()
+    public void SimulatePosition(bool usesRealtime = false)
     {
-        position += (acceleration * positionAcceleration + velocity) * Time.deltaTime;
-        velocity += acceleration * Time.deltaTime;
+        float dt = Time.deltaTime;
+        if (usesRealtime) dt = Time.unscaledDeltaTime;
+
+        position += (acceleration * positionAcceleration + velocity) * dt;
+        velocity += acceleration * dt;
         acceleration = (target - position) * accelerationModifier;
     }
 
@@ -58,7 +61,7 @@ public class Elevator : MonoBehaviour, IInteractable
 
     [Header("Trackers")]
     private bool inInteraction = false;
-    private int floorsUnlocked = 0;
+    private static int floorsUnlocked = 0;
 
     [Header("Tweens")]
     [SerializeField] private ElasticTween hoverTween = new();
@@ -88,8 +91,8 @@ public class Elevator : MonoBehaviour, IInteractable
     private void AnimateDisplays()
     {
         // elastic tween simulation
-        hoverTween.SimulatePosition();
-        displayTween.SimulatePosition();
+        hoverTween.SimulatePosition(usesRealtime: true);
+        displayTween.SimulatePosition(usesRealtime: true);
 
         float hoverX = 2f - hoverTween.Position();
         float hoverY = Mathf.Max(hoverTween.Position(), 0);
@@ -132,13 +135,15 @@ public class Elevator : MonoBehaviour, IInteractable
 
             Interact(player, false);
 
-
             player.transform.position = obj.transform.position;
         }
     }
 
-    IEnumerator Fade()
+    public void UnlockFloors(ElevatorFloor floor)
     {
-        yield return null;
+        switch (floor)
+        {
+
+        }
     }
 }

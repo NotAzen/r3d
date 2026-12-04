@@ -283,8 +283,8 @@ public class PlayerMovement : MonoBehaviour
                 //wallCoyoteTime.InfoDebug();
                 //Debug.Log("coyote time remaining: " + jumpCoyoteTime.Remaining() + " | " + "on the ground: " + isGrounded + " | " + "buffer remaining: " + bufferTime.Remaining());
 
-                // boost off wall
-                if (!wallCoyoteTime.IsReady() && !isGrounded && canWallJump)
+                // boost off wall (both must be at the peak of their cooldown)
+                if (!wallCoyoteTime.IsReady() && bufferTime.Remaining() > 0.9 && !isGrounded && canWallJump)
                 {
                     //Debug.Log("boost");
 
@@ -509,11 +509,7 @@ public class PlayerMovement : MonoBehaviour
         // short circuit
         if (!ctx.performed) return;
         if (!canDash) return;
-        if (!dashCooldown.IsReady())
-        {
-            Debug.Log("rah");
-            return;
-        }
+        if (!dashCooldown.IsReady()) return;
 
         float direction = sr.flipX ? 1 : -1; // direction player is facing
         rb.linearVelocity = new Vector2(dashSpeed * direction, 0);
