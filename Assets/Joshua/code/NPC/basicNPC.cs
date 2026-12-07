@@ -125,10 +125,12 @@ public class basicNPC : MonoBehaviour
         }
 
         UpdateSpriteFacing();
-        canvas = FindAnyObjectByType<Canvas>();
-        canvasRect = canvas.GetComponent<RectTransform>();
-        worldCamera = canvas.worldCamera != null ? canvas.worldCamera : Camera.main;
-        defaultFont = TMP_Settings.defaultFontAsset;
+        canvas = GameObject.FindWithTag("npcText").GetComponent<Canvas>();
+            canvasRect = canvas.GetComponent<RectTransform>();
+            worldCamera = canvas.worldCamera != null ? canvas.worldCamera : Camera.main;
+            defaultFont = TMP_Settings.defaultFontAsset;
+        
+        
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
