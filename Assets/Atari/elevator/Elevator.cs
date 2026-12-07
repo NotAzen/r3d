@@ -1,5 +1,4 @@
 using System;
-using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -48,7 +47,7 @@ public class ElasticTween
 
 public enum ElevatorFloor
 {
-    One, Two, Three
+    One, Two
 }
 
 public class Elevator : MonoBehaviour, IInteractable
@@ -56,22 +55,28 @@ public class Elevator : MonoBehaviour, IInteractable
     [Header("Object References")]
     private GameObject player => GameObject.FindGameObjectWithTag("Player");
     private Transform HoverDisplay => transform.GetChild(0).GetChild(0);
+    private float originalHoverSize;
     private Transform ElevatorDisplay => transform.GetChild(1).GetChild(0);
+    private float originalElevatorSize;
     private Transform ButtonGroup => ElevatorDisplay.GetChild(1);
 
     [Header("Trackers")]
     private bool inInteraction = false;
-    private static int floorsUnlocked = 0;
+    private static bool secondFloorUnlocked;
 
     [Header("Tweens")]
     [SerializeField] private ElasticTween hoverTween = new();
     [SerializeField] private ElasticTween displayTween = new();
+    [SerializeField] private ElasticTween holdTween = new();
 
     [Header("Elevator Data")]
     [SerializeField] private ElevatorFloor elevatorFloor;
 
     void Start()
     {
+        originalHoverSize = HoverDisplay.localScale.x;
+        originalElevatorSize = ElevatorDisplay.localScale.x;
+
         // enums into an indexable array
         var allFloors = (ElevatorFloor[])Enum.GetValues(typeof(ElevatorFloor));
 
@@ -86,6 +91,18 @@ public class Elevator : MonoBehaviour, IInteractable
     void Update()
     {
         AnimateDisplays();
+    }
+
+    public void StartInteract()
+    {
+
+    }
+
+    private void AnimateHoldBar()
+    {
+        holdTween.SimulatePosition();
+
+        HoverDisplay.GetChild(0).GetComponent<UnityEngine.UI.Image>();
     }
 
     private void AnimateDisplays()
@@ -113,12 +130,19 @@ public class Elevator : MonoBehaviour, IInteractable
     {
         inInteraction = true;
         displayTween.ShiftTarget(1);
+
+        // Stop Moving PLlease
+        player.GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
+        player.GetComponent<PlayerMovement>().DisableMovement();
     }
 
     private void Close()
     {
         inInteraction = false;
         displayTween.ShiftTarget(0);
+
+        // ok u can move now
+        player.GetComponent<PlayerMovement>().EnableMovement();
     }
 
     public void Hover(bool close = false)
@@ -141,9 +165,5 @@ public class Elevator : MonoBehaviour, IInteractable
 
     public void UnlockFloors(ElevatorFloor floor)
     {
-        switch (floor)
-        {
-
-        }
     }
 }
