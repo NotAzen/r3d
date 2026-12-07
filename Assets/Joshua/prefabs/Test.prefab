@@ -260,7 +260,7 @@ MonoBehaviour:
   idleDuration: 1
   groundLayers:
     serializedVersion: 2
-    m_Bits: 320
+    m_Bits: 64
   wallCheckSize: {x: 0.2, y: 2}
   wallCheckDistance: 0.2
   groundCheckSize: {x: 0.2, y: 0.15}
