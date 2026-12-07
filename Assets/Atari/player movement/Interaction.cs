@@ -12,6 +12,12 @@ public interface IInteractable
 public class Interaction : MonoBehaviour
 {
     private IInteractable currentInteractable;
+    private ElasticTween holdProgressTween;
+
+    void Update()
+    {
+
+    }
 
     public void OnInteract(InputAction.CallbackContext ctx)
     {
