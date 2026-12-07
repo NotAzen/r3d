@@ -21,6 +21,7 @@ public class Interaction : MonoBehaviour
     void Start()
     {
         playerActions.FindAction("Interact").Disable();
+        
     }
 
     void Update()

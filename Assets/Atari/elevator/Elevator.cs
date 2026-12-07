@@ -98,6 +98,11 @@ public class Elevator : MonoBehaviour, IInteractable
 
     }
 
+    public void CancelInteract()
+    {
+
+    }
+
     private void AnimateHoldBar()
     {
         holdTween.SimulatePosition();
