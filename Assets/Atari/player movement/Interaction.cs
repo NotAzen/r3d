@@ -16,12 +16,10 @@ public class Interaction : MonoBehaviour
 {
     private InputActionAsset playerActions => GetComponent<PlayerInput>().actions;
     private IInteractable currentInteractable;
-    private ElasticTween holdProgressTween;
 
     void Start()
     {
         playerActions.FindAction("Interact").Disable();
-        
     }
 
     void Update()
@@ -39,16 +37,17 @@ public class Interaction : MonoBehaviour
         if (ctx.started)
         {
             // start hold timer
-
+            currentInteractable.StartInteract();
         }
         else if (ctx.canceled)
         {
             // cancel timer
+            currentInteractable.CancelInteract();
         }
         else if (ctx.performed)
         {
             // interact
-            currentInteractable?.Interact(gameObject);
+            currentInteractable.Interact(gameObject);
         }
     }
 

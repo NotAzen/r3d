@@ -62,6 +62,7 @@ public class Elevator : MonoBehaviour, IInteractable
 
     [Header("Trackers")]
     private bool inInteraction = false;
+    private bool recentlyExited = false;
     private static bool secondFloorUnlocked;
 
     [Header("Tweens")]
@@ -95,7 +96,14 @@ public class Elevator : MonoBehaviour, IInteractable
 
     public void StartInteract()
     {
+        if (inInteraction)
+        {
+            Close();
+        }
+        else
+        {
 
+        }
     }
 
     public void CancelInteract()
@@ -118,16 +126,16 @@ public class Elevator : MonoBehaviour, IInteractable
 
         float hoverX = 2f - hoverTween.Position();
         float hoverY = Mathf.Max(hoverTween.Position(), 0);
-        HoverDisplay.localScale = new Vector2(hoverX, hoverY);
+        HoverDisplay.localScale = new Vector2(hoverX, hoverY) * originalHoverSize;
 
         float displayX = 2f - displayTween.Position();
         float displayY = Mathf.Max(displayTween.Position(), 0);
-        ElevatorDisplay.localScale = new Vector2(displayX, displayY);
+        ElevatorDisplay.localScale = new Vector2(displayX, displayY) * originalElevatorSize;
     }
 
     public void Interact(GameObject interactor, bool close = false)
     {
-        if (close || inInteraction) Close();
+        if (close) Close();
         else Open();
     }
 
