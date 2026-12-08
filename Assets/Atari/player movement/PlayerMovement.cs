@@ -278,7 +278,7 @@ public class PlayerMovement : MonoBehaviour
         if (!bufferTime.IsReady())
         {
             // only when touching ground or wall
-            if (!wallCoyoteTime.IsReady() || !jumpCoyoteTime.IsReady())
+            if (!wallCoyoteTime.IsReady() && bufferTime.Remaining() > 0.5 || !jumpCoyoteTime.IsReady())
             {
                 rb.linearVelocityY = jumpForce;
                 isCrouching = false; // cancel crouch
@@ -289,7 +289,7 @@ public class PlayerMovement : MonoBehaviour
                 //Debug.Log("coyote time remaining: " + jumpCoyoteTime.Remaining() + " | " + "on the ground: " + isGrounded + " | " + "buffer remaining: " + bufferTime.Remaining());
 
                 // boost off wall (both must be at the peak of their cooldown)
-                if (!wallCoyoteTime.IsReady() && bufferTime.Remaining() > 0.5 && !isGrounded && canWallJump)
+                if (!wallCoyoteTime.IsReady() && !isGrounded && canWallJump)
                 {
                     //Debug.Log("boost");
 
