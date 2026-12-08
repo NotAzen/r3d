@@ -9,7 +9,8 @@ public enum Locks
     DoubleJump,
     WallJump,
     Slide,
-    Dash
+    Dash,
+    CookieLauncher,
 }
 
 
@@ -88,6 +89,10 @@ public class PlayerMovement : MonoBehaviour
     private bool canSlide = false;
     [HideInInspector]
     private bool canDash = false;
+    [HideInInspector]
+    private bool canCookieLauncher = false;
+
+    public bool CanUseCookieLauncher => canCookieLauncher;
 
     [Header("Collider Changes")]
     [SerializeField] private BoxColliderSizes normalColl;
@@ -378,6 +383,9 @@ public class PlayerMovement : MonoBehaviour
             case Locks.Dash:
                 canDash = true;
                 return;
+            case Locks.CookieLauncher:
+                canCookieLauncher = true;
+                return;
 
             // evil case
             default:
@@ -404,6 +412,7 @@ public class PlayerMovement : MonoBehaviour
         UnlockAbility(Locks.WallJump);
         UnlockAbility(Locks.Slide);
         UnlockAbility(Locks.Dash);
+        UnlockAbility(Locks.CookieLauncher);
     }
 
     // -------------------------------------------------------------------------------------- //

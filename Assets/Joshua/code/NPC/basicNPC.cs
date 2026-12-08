@@ -44,8 +44,8 @@ public class basicNPC : MonoBehaviour
     };
     [SerializeField] private bool randomizeTextColor = true;
     [SerializeField] private Color textColor = new Color(1f, 0.5f, 0f, 1f);
-    [SerializeField, Min(1f)] private float fontSize = 10f;
-     private Vector2 textBoxSize = new Vector2(300f, 80f);
+    [SerializeField, Min(1f)] public float fontSize = 40f;
+     private Vector2 textBoxSize = new Vector2(500f, 90f);
      private Vector2 textOffset = new Vector2(50f, 50f);
     [SerializeField] private float textDuration = 2f;
     [SerializeField] private float floatHeight = 10f;

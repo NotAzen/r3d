@@ -250,6 +250,26 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 498932132}
     m_Modifications:
+    - target: {fileID: 1813708608845692336, guid: 129b0cac385bccd4c8a6bcb74c0ca614, type: 3}
+      propertyPath: collectText
+      value: Double Jump Unlocked
+      objectReference: {fileID: 0}
+    - target: {fileID: 1813708608845692336, guid: 129b0cac385bccd4c8a6bcb74c0ca614, type: 3}
+      propertyPath: textColor.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1813708608845692336, guid: 129b0cac385bccd4c8a6bcb74c0ca614, type: 3}
+      propertyPath: textColor.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1813708608845692336, guid: 129b0cac385bccd4c8a6bcb74c0ca614, type: 3}
+      propertyPath: textColor.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1813708608845692336, guid: 129b0cac385bccd4c8a6bcb74c0ca614, type: 3}
+      propertyPath: randomizeTextColor
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2513992265699340418, guid: 129b0cac385bccd4c8a6bcb74c0ca614, type: 3}
       propertyPath: m_Name
       value: Food
@@ -1748,6 +1768,10 @@ PrefabInstance:
     - target: {fileID: 1813708608845692336, guid: 129b0cac385bccd4c8a6bcb74c0ca614, type: 3}
       propertyPath: Objname
       value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 1813708608845692336, guid: 129b0cac385bccd4c8a6bcb74c0ca614, type: 3}
+      propertyPath: collectText
+      value: Dash Unlocked press Shift
       objectReference: {fileID: 0}
     - target: {fileID: 2513992265699340418, guid: 129b0cac385bccd4c8a6bcb74c0ca614, type: 3}
       propertyPath: m_Name
@@ -74661,6 +74685,26 @@ PrefabInstance:
       propertyPath: Objname
       value: 2
       objectReference: {fileID: 0}
+    - target: {fileID: 1813708608845692336, guid: 129b0cac385bccd4c8a6bcb74c0ca614, type: 3}
+      propertyPath: collectText
+      value: Slide Unlocked Press Ctrl
+      objectReference: {fileID: 0}
+    - target: {fileID: 1813708608845692336, guid: 129b0cac385bccd4c8a6bcb74c0ca614, type: 3}
+      propertyPath: textColor.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1813708608845692336, guid: 129b0cac385bccd4c8a6bcb74c0ca614, type: 3}
+      propertyPath: textColor.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1813708608845692336, guid: 129b0cac385bccd4c8a6bcb74c0ca614, type: 3}
+      propertyPath: textColor.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1813708608845692336, guid: 129b0cac385bccd4c8a6bcb74c0ca614, type: 3}
+      propertyPath: randomizeTextColor
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2513992265699340418, guid: 129b0cac385bccd4c8a6bcb74c0ca614, type: 3}
       propertyPath: m_Name
       value: Food (2)
@@ -79625,6 +79669,26 @@ PrefabInstance:
       propertyPath: Objname
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 1813708608845692336, guid: 129b0cac385bccd4c8a6bcb74c0ca614, type: 3}
+      propertyPath: collectText
+      value: Wall jump unlocked
+      objectReference: {fileID: 0}
+    - target: {fileID: 1813708608845692336, guid: 129b0cac385bccd4c8a6bcb74c0ca614, type: 3}
+      propertyPath: textColor.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1813708608845692336, guid: 129b0cac385bccd4c8a6bcb74c0ca614, type: 3}
+      propertyPath: textColor.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1813708608845692336, guid: 129b0cac385bccd4c8a6bcb74c0ca614, type: 3}
+      propertyPath: textColor.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1813708608845692336, guid: 129b0cac385bccd4c8a6bcb74c0ca614, type: 3}
+      propertyPath: randomizeTextColor
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2513992265699340418, guid: 129b0cac385bccd4c8a6bcb74c0ca614, type: 3}
       propertyPath: m_Name
       value: Food (1)
@@ -80691,6 +80755,63 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7131187705867206365, guid: 129b0cac385bccd4c8a6bcb74c0ca614, type: 3}
   m_PrefabInstance: {fileID: 1261137153}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &2783977887366149528
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 4211561858654693201, guid: 15a258e27fb34824d875b63e53f6271b, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 76.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 4211561858654693201, guid: 15a258e27fb34824d875b63e53f6271b, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 54.449913
+      objectReference: {fileID: 0}
+    - target: {fileID: 4211561858654693201, guid: 15a258e27fb34824d875b63e53f6271b, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4211561858654693201, guid: 15a258e27fb34824d875b63e53f6271b, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4211561858654693201, guid: 15a258e27fb34824d875b63e53f6271b, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4211561858654693201, guid: 15a258e27fb34824d875b63e53f6271b, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4211561858654693201, guid: 15a258e27fb34824d875b63e53f6271b, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4211561858654693201, guid: 15a258e27fb34824d875b63e53f6271b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4211561858654693201, guid: 15a258e27fb34824d875b63e53f6271b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4211561858654693201, guid: 15a258e27fb34824d875b63e53f6271b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6022967056776435333, guid: 15a258e27fb34824d875b63e53f6271b, type: 3}
+      propertyPath: m_Name
+      value: Circle
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 15a258e27fb34824d875b63e53f6271b, type: 3}
 --- !u!1001 &3344039716883370350
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -80851,6 +80972,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 5217795178710153610, guid: 6a61c3842fdad81459f2cae773233d02, type: 3}
       insertIndex: -1
       addedObject: {fileID: 4697225322544195637}
+    - targetCorrespondingSourceObject: {fileID: 5217795178710153610, guid: 6a61c3842fdad81459f2cae773233d02, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4697225322544195644}
   m_SourcePrefab: {fileID: 100100000, guid: 6a61c3842fdad81459f2cae773233d02, type: 3}
 --- !u!4 &4697225322544195630 stripped
 Transform:
@@ -80941,6 +81065,23 @@ MonoBehaviour:
           m_Image: {fileID: 2800000, guid: 8f5dd14b314efbe4684329d8a14bbe38, type: 3}
           m_Tooltip: 
           m_TextWithWhitespace: "Global\u200B"
+--- !u!114 &4697225322544195644
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 106635825}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ead75828da6dcec44a8854209a47dcb4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::COOKIEBOMB
+  projectilePrefab: {fileID: 6022967056776435333, guid: 15a258e27fb34824d875b63e53f6271b, type: 3}
+  spawnPoint: {fileID: 4697225322544195630}
+  launchForce: 20
+  launchAngle: 35
+  cooldown: 1
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -80955,3 +81096,4 @@ SceneRoots:
   - {fileID: 1431444799}
   - {fileID: 290874123}
   - {fileID: 1809892973}
+  - {fileID: 2783977887366149528}
