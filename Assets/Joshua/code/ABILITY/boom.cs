@@ -90,7 +90,6 @@ public class boom : MonoBehaviour
 
         ParticleSystem particles = effect.AddComponent<ParticleSystem>();
         ParticleSystem.MainModule main = particles.main;
-        main.duration = 0.3f;
         main.loop = false;
         main.startLifetime = 0.6f;
         main.startSpeed = 4f;
