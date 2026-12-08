@@ -9,7 +9,8 @@ public enum Locks
     DoubleJump,
     WallJump,
     Slide,
-    Dash
+    Dash,
+    CookieLauncher,
 }
 
 
@@ -88,6 +89,10 @@ public class PlayerMovement : MonoBehaviour
     private bool canSlide = false;
     [HideInInspector]
     private bool canDash = false;
+    [HideInInspector]
+    private bool canCookieLauncher = false;
+
+    public bool CanUseCookieLauncher => canCookieLauncher;
 
     [Header("Collider Changes")]
     [SerializeField] private BoxColliderSizes normalColl;
@@ -273,7 +278,7 @@ public class PlayerMovement : MonoBehaviour
         if (!bufferTime.IsReady())
         {
             // only when touching ground or wall
-            if (!wallCoyoteTime.IsReady() || !jumpCoyoteTime.IsReady())
+            if (!wallCoyoteTime.IsReady() && bufferTime.Remaining() > 0.5 || !jumpCoyoteTime.IsReady())
             {
                 rb.linearVelocityY = jumpForce;
                 isCrouching = false; // cancel crouch
@@ -284,7 +289,7 @@ public class PlayerMovement : MonoBehaviour
                 //Debug.Log("coyote time remaining: " + jumpCoyoteTime.Remaining() + " | " + "on the ground: " + isGrounded + " | " + "buffer remaining: " + bufferTime.Remaining());
 
                 // boost off wall (both must be at the peak of their cooldown)
-                if (!wallCoyoteTime.IsReady() && bufferTime.Remaining() > 0.5 && !isGrounded && canWallJump)
+                if (!wallCoyoteTime.IsReady() && !isGrounded && canWallJump)
                 {
                     //Debug.Log("boost");
 
@@ -378,6 +383,9 @@ public class PlayerMovement : MonoBehaviour
             case Locks.Dash:
                 canDash = true;
                 return;
+            case Locks.CookieLauncher:
+                canCookieLauncher = true;
+                return;
 
             // evil case
             default:
@@ -404,6 +412,7 @@ public class PlayerMovement : MonoBehaviour
         UnlockAbility(Locks.WallJump);
         UnlockAbility(Locks.Slide);
         UnlockAbility(Locks.Dash);
+        UnlockAbility(Locks.CookieLauncher);
     }
 
     // -------------------------------------------------------------------------------------- //
@@ -435,7 +444,8 @@ public class PlayerMovement : MonoBehaviour
     private bool CanUncrouch()
     {
         // cast thin box at the player's feet and verify the hit normal points upwards
-        Vector2 origin = (Vector2)transform.position + normalColl.offset;
+        Debug.Log(Time.fixedDeltaTime);
+        Vector2 origin = (Vector2)transform.position + normalColl.offset + new Vector2(Mathf.Sign(rb.linearVelocityX) * Time.fixedDeltaTime, 0);
 
         RaycastHit2D hit = Physics2D.BoxCast(origin, normalColl.size, 0, Vector2.down, 0, ground);
         return hit.collider == null;
@@ -543,5 +553,12 @@ public class PlayerMovement : MonoBehaviour
 
         // draw the boxcast for debugging purposes
         Gizmos.DrawCube(origin, boxSize);
+
+        Vector2 origin2 = (Vector2)transform.position + normalColl.offset + new Vector2(rb.linearVelocityX * Time.deltaTime * 5, 0);
+        Vector2 origin3 = (Vector2)transform.position + normalColl.offset;
+
+        // uncrouch thing
+        Gizmos.DrawCube(origin2, normalColl.size);
+        Gizmos.DrawCube(origin3, normalColl.size);
     }
 }

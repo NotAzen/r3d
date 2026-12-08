@@ -3,6 +3,9 @@ using UnityEngine.InputSystem;
 
 public interface IInteractable
 {
+    public void StartInteract();
+    public void CancelInteract();
+
     // interaction function, interactor is used to pass the player
     public void Interact(GameObject interactor, bool close = false);
 
@@ -11,31 +14,40 @@ public interface IInteractable
 
 public class Interaction : MonoBehaviour
 {
+    private InputActionAsset playerActions => GetComponent<PlayerInput>().actions;
     private IInteractable currentInteractable;
-    private ElasticTween holdProgressTween;
+
+    void Start()
+    {
+        playerActions.FindAction("Interact").Disable();
+    }
 
     void Update()
     {
-
     }
 
     public void OnInteract(InputAction.CallbackContext ctx)
     {
+        // ltierally can't interact with anything
+        if (currentInteractable == null) return;
+
         Debug.Log(ctx.startTime);
         Debug.Log("giojk");
 
         if (ctx.started)
         {
             // start hold timer
+            currentInteractable.StartInteract();
         }
         else if (ctx.canceled)
         {
             // cancel timer
+            currentInteractable.CancelInteract();
         }
         else if (ctx.performed)
         {
-            // 
-            currentInteractable?.Interact(gameObject);
+            // interact
+            currentInteractable.Interact(gameObject);
         }
     }
 
@@ -48,6 +60,8 @@ public class Interaction : MonoBehaviour
             // track interactable
             currentInteractable = interactable;
             currentInteractable.Hover();
+
+            playerActions.FindAction("Interact").Enable();
         }
     }
 
@@ -59,6 +73,8 @@ public class Interaction : MonoBehaviour
 
             // no more interactable
             currentInteractable = null;
+
+            playerActions.FindAction("Interact").Disable();
         }
     }
 }

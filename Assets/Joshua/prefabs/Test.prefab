@@ -241,7 +241,7 @@ MonoBehaviour:
   - BEGONE CHOOM!
   randomizeTextColor: 1
   textColor: {r: 1, g: 0.5, b: 0, a: 1}
-  fontSize: 10
+  fontSize: 20
   textDuration: 3
   floatHeight: 10
   spawnWobbleDuration: 1
@@ -259,7 +259,7 @@ MonoBehaviour:
   idleDuration: 1
   groundLayers:
     serializedVersion: 2
-    m_Bits: 64
+    m_Bits: 320
   wallCheckSize: {x: 0.2, y: 2}
   wallCheckDistance: 0.2
   groundCheckSize: {x: 0.2, y: 0.15}

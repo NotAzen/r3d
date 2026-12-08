@@ -1,5 +1,4 @@
 using System;
-using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -48,7 +47,7 @@ public class ElasticTween
 
 public enum ElevatorFloor
 {
-    One, Two, Three
+    One, Two
 }
 
 public class Elevator : MonoBehaviour, IInteractable
@@ -56,22 +55,29 @@ public class Elevator : MonoBehaviour, IInteractable
     [Header("Object References")]
     private GameObject player => GameObject.FindGameObjectWithTag("Player");
     private Transform HoverDisplay => transform.GetChild(0).GetChild(0);
+    private float originalHoverSize;
     private Transform ElevatorDisplay => transform.GetChild(1).GetChild(0);
+    private float originalElevatorSize;
     private Transform ButtonGroup => ElevatorDisplay.GetChild(1);
 
     [Header("Trackers")]
     private bool inInteraction = false;
-    private static int floorsUnlocked = 0;
+    private bool recentlyExited = false;
+    private static bool secondFloorUnlocked;
 
     [Header("Tweens")]
     [SerializeField] private ElasticTween hoverTween = new();
     [SerializeField] private ElasticTween displayTween = new();
+    [SerializeField] private ElasticTween holdTween = new();
 
     [Header("Elevator Data")]
     [SerializeField] private ElevatorFloor elevatorFloor;
 
     void Start()
     {
+        originalHoverSize = HoverDisplay.localScale.x;
+        originalElevatorSize = ElevatorDisplay.localScale.x;
+
         // enums into an indexable array
         var allFloors = (ElevatorFloor[])Enum.GetValues(typeof(ElevatorFloor));
 
@@ -88,6 +94,30 @@ public class Elevator : MonoBehaviour, IInteractable
         AnimateDisplays();
     }
 
+    public void StartInteract()
+    {
+        if (inInteraction)
+        {
+            Close();
+        }
+        else
+        {
+
+        }
+    }
+
+    public void CancelInteract()
+    {
+
+    }
+
+    private void AnimateHoldBar()
+    {
+        holdTween.SimulatePosition();
+
+        HoverDisplay.GetChild(0).GetComponent<UnityEngine.UI.Image>();
+    }
+
     private void AnimateDisplays()
     {
         // elastic tween simulation
@@ -96,16 +126,16 @@ public class Elevator : MonoBehaviour, IInteractable
 
         float hoverX = 2f - hoverTween.Position();
         float hoverY = Mathf.Max(hoverTween.Position(), 0);
-        HoverDisplay.localScale = new Vector2(hoverX, hoverY);
+        HoverDisplay.localScale = new Vector2(hoverX, hoverY) * originalHoverSize;
 
         float displayX = 2f - displayTween.Position();
         float displayY = Mathf.Max(displayTween.Position(), 0);
-        ElevatorDisplay.localScale = new Vector2(displayX, displayY);
+        ElevatorDisplay.localScale = new Vector2(displayX, displayY) * originalElevatorSize;
     }
 
     public void Interact(GameObject interactor, bool close = false)
     {
-        if (close || inInteraction) Close();
+        if (close) Close();
         else Open();
     }
 
@@ -113,12 +143,19 @@ public class Elevator : MonoBehaviour, IInteractable
     {
         inInteraction = true;
         displayTween.ShiftTarget(1);
+
+        // Stop Moving PLlease
+        player.GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
+        player.GetComponent<PlayerMovement>().DisableMovement();
     }
 
     private void Close()
     {
         inInteraction = false;
         displayTween.ShiftTarget(0);
+
+        // ok u can move now
+        player.GetComponent<PlayerMovement>().EnableMovement();
     }
 
     public void Hover(bool close = false)
@@ -141,9 +178,5 @@ public class Elevator : MonoBehaviour, IInteractable
 
     public void UnlockFloors(ElevatorFloor floor)
     {
-        switch (floor)
-        {
-
-        }
     }
 }
