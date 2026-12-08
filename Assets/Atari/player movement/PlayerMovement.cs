@@ -444,7 +444,7 @@ public class PlayerMovement : MonoBehaviour
     private bool CanUncrouch()
     {
         // cast thin box at the player's feet and verify the hit normal points upwards
-        Vector2 origin = (Vector2)transform.position + normalColl.offset + new Vector2(rb.linearVelocityX, 0);
+        Vector2 origin = (Vector2)transform.position + normalColl.offset + new Vector2(rb.linearVelocityX * Time.deltaTime * 5, 0);
 
         RaycastHit2D hit = Physics2D.BoxCast(origin, normalColl.size, 0, Vector2.down, 0, ground);
         return hit.collider == null;
@@ -552,5 +552,12 @@ public class PlayerMovement : MonoBehaviour
 
         // draw the boxcast for debugging purposes
         Gizmos.DrawCube(origin, boxSize);
+
+        Vector2 origin2 = (Vector2)transform.position + normalColl.offset + new Vector2(rb.linearVelocityX * Time.deltaTime * 5, 0);
+        Vector2 origin3 = (Vector2)transform.position + normalColl.offset;
+
+        // uncrouch thing
+        Gizmos.DrawCube(origin2, normalColl.size);
+        Gizmos.DrawCube(origin3, normalColl.size);
     }
 }
