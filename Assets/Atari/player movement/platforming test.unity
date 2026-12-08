@@ -2586,6 +2586,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2dba05887b02add4b88ad6b92d7bcd1b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::collectables
+  collectText: 
+  randomizeTextColor: 1
+  textColor: {r: 1, g: 0.5, b: 0, a: 1}
+  fontSize: 50
+  textDuration: 2
+  floatHeight: 10
+  spawnWobbleDuration: 1
+  spawnWobbleHeight: 1
+  spawnWobbleRotation: 4
+  spawnWobbleFrequency: 2
+  defaultFont: {fileID: 0}
+  amountint: 0
   Objname: 2
 --- !u!212 &1236623684
 SpriteRenderer:
@@ -3952,6 +3964,10 @@ PrefabInstance:
     - target: {fileID: 5217795178710153610, guid: 6a61c3842fdad81459f2cae773233d02, type: 3}
       propertyPath: m_Name
       value: player
+      objectReference: {fileID: 0}
+    - target: {fileID: 6282079533135969672, guid: 6a61c3842fdad81459f2cae773233d02, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 9.96
       objectReference: {fileID: 0}
     - target: {fileID: 6340534480965434975, guid: 6a61c3842fdad81459f2cae773233d02, type: 3}
       propertyPath: m_LocalPosition.x

@@ -130,7 +130,6 @@ public class PlayerMovement : MonoBehaviour
     private bool isOnWall = false;
     private bool isResisting = false;
     private bool tryingToUncrouch = false;
-    private bool isCrouching = false;
     private bool isSliding = false;
     private bool hasSecondJump = false;
     private bool isDashing = false;
@@ -154,7 +153,6 @@ public class PlayerMovement : MonoBehaviour
     private static readonly int jumpHash = Animator.StringToHash("jump");
     private static readonly int xResistingHash = Animator.StringToHash("xResisting");
     private static readonly int IsGroundedHash = Animator.StringToHash("isGrounded");
-    private static readonly int isCrouchingHash = Animator.StringToHash("isCrouching");
     private static readonly int isOnWallHash = Animator.StringToHash("isOnWall");
     private static readonly int isSlidingHash = Animator.StringToHash("isSliding");
     private static readonly int isDashingHash = Animator.StringToHash("isDashing");
@@ -184,6 +182,12 @@ public class PlayerMovement : MonoBehaviour
     {
         spriteChild.localRotation = Quaternion.identity;
 
+        // rotate jumping sprite
+        if (!isGrounded && Mathf.Abs(rb.linearVelocityX) < 0.5f && Mathf.Abs(rb.linearVelocityY) < 0.5f)
+        {
+            spriteChild.localRotation = Quaternion.Euler(0, 0, -Mathf.Sign(rb.linearVelocityY) * rb.linearVelocityX);
+        }
+
         // flip sprite
         if (rb.linearVelocityX != 0)
         {
@@ -196,10 +200,6 @@ public class PlayerMovement : MonoBehaviour
             spriteChild.localRotation = Quaternion.Euler(0, 0, sr.flipX ? 11f : -11f);
             slideColl.ChangeCollider(playerCollider);
         }
-        else if (isCrouching)
-        {
-            crouchColl.ChangeCollider(playerCollider);
-        }
         else
         {
             normalColl.ChangeCollider(playerCollider);
@@ -208,14 +208,11 @@ public class PlayerMovement : MonoBehaviour
 
     private void LateUpdate()
     {
-        simulatedXDamping = CalculateAppliedFriction();
-
         // animator stuff
         animator.SetFloat(xSpeedHash, Mathf.Abs(rb.linearVelocityX));
         animator.SetFloat(yVelHash, rb.linearVelocityY);
         animator.SetBool(xResistingHash, isResisting);
         animator.SetBool(IsGroundedHash, isGrounded);
-        animator.SetBool(isCrouchingHash, isCrouching);
         animator.SetBool(isOnWallHash, isOnWall);
         animator.SetBool(isSlidingHash, isSliding);
         animator.SetBool(isDashingHash, isDashing);
@@ -223,7 +220,11 @@ public class PlayerMovement : MonoBehaviour
 
     private void FixedUpdate()
     {
-        rb.linearVelocityX *= (1 - simulatedXDamping * Time.fixedDeltaTime); // simulate damping but just for the x axis
+        simulatedXDamping = CalculateAppliedFriction();
+        float dampingFactor = 1f - simulatedXDamping * Time.fixedDeltaTime;
+        if (Mathf.Abs(dampingFactor) < 0.00001f) dampingFactor = 0;
+        rb.linearVelocityX *= dampingFactor; // simulate damping but just for the x axis
+
         isGrounded = GroundCheck();
         isOnWall = WallCheck();
 
@@ -242,7 +243,7 @@ public class PlayerMovement : MonoBehaviour
         }
 
         // acceleration modifiers
-        float appliedAcceleration = acceleration * Time.fixedDeltaTime * 100;
+        float appliedAcceleration = acceleration * Time.fixedDeltaTime * 100f;
         if (!isGrounded)
         {
             appliedAcceleration *= airAccelerationMultiplier;
@@ -255,16 +256,10 @@ public class PlayerMovement : MonoBehaviour
         rb.AddForce(appliedAcceleration * xForce); // movement acceleration
         rb.linearVelocityX = Mathf.Clamp(rb.linearVelocityX, -maxSpeed, maxSpeed); // clamp speed
 
-        if (isCrouching && !isSliding)
-        {
-            rb.linearVelocityX = 0; // no you can't move while crouching
-        }
-
         // --------------------------------------------- //
         // when attempting to uncrouch, if they can't, wait for the next available frame
         if (tryingToUncrouch && CanUncrouch())
         {
-            isCrouching = false;
             isSliding = false;
         }
         
@@ -278,10 +273,9 @@ public class PlayerMovement : MonoBehaviour
         if (!bufferTime.IsReady())
         {
             // only when touching ground or wall
-            if (!wallCoyoteTime.IsReady() && bufferTime.Remaining() > 0.5 || !jumpCoyoteTime.IsReady())
+            if (!wallCoyoteTime.IsReady() && bufferTime.Remaining() > 0.5f || !jumpCoyoteTime.IsReady())
             {
                 rb.linearVelocityY = jumpForce;
-                isCrouching = false; // cancel crouch
                 isSliding = false; // cancel slide
 
                 // debug stuf uifskdskfsldfshfadaj;fajl
@@ -345,16 +339,23 @@ public class PlayerMovement : MonoBehaviour
             return 0;
         }
 
+        float xx = xForce.x;
+        xx = Mathf.Clamp(xx, -rb.linearVelocityX, rb.linearVelocityX);
+        bool isOpposing = Mathf.Abs(rb.linearVelocityX - xx) > Mathf.Abs(rb.linearVelocityX);
+
+        Debug.Log(xx);
+        Debug.Log(rb.linearVelocityX);
+
         // if it's already resisting...
         if (isResisting)
         {
             // ...continue resisting until acceleration stops
-            isResisting = Mathf.Abs(rb.linearVelocityX - xForce.x) > Mathf.Abs(rb.linearVelocityX);
+            isResisting = isOpposing;
             return resistanceFriction;
         }
 
         // ...else consider whether the player was already in motion
-        isResisting = Mathf.Abs(rb.linearVelocityX - xForce.x) > Mathf.Abs(rb.linearVelocityX) && Mathf.Abs(rb.linearVelocityX) > acceleration;
+        isResisting = isOpposing && Mathf.Abs(rb.linearVelocityX) > 0.1f * maxSpeed;
 
         // friction
         if (xForce.x == 0 && isGrounded) // isgrounded test ??
@@ -444,7 +445,7 @@ public class PlayerMovement : MonoBehaviour
     private bool CanUncrouch()
     {
         // cast thin box at the player's feet and verify the hit normal points upwards
-        Debug.Log(Time.fixedDeltaTime);
+        Debug.Log(Mathf.Sign(rb.linearVelocityX) * Time.fixedDeltaTime);
         Vector2 origin = (Vector2)transform.position + normalColl.offset + new Vector2(Mathf.Sign(rb.linearVelocityX) * Time.fixedDeltaTime, 0);
 
         RaycastHit2D hit = Physics2D.BoxCast(origin, normalColl.size, 0, Vector2.down, 0, ground);
@@ -476,16 +477,11 @@ public class PlayerMovement : MonoBehaviour
                 rb.linearVelocityX = Mathf.Sign(rb.linearVelocityX) * Mathf.Max(mininumSlideVelocity, Mathf.Abs(rb.linearVelocityX));
                 isSliding = true;
             }
-            else if (isGrounded)
-            {
-                rb.linearVelocityX = 0;
-                isCrouching = true;
-            }
 
             tryingToUncrouch = false;
 
             // state debugging
-            Debug.Log("slide: " + isSliding + " | " + "crouch: " + isCrouching);
+            Debug.Log("slide: " + isSliding);
         }
 
         // release
@@ -493,7 +489,6 @@ public class PlayerMovement : MonoBehaviour
         {
             if (CanUncrouch())
             {
-                isCrouching = false;
                 isSliding = false;
             }
             else
