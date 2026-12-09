@@ -188,9 +188,9 @@ AnimatorStateTransition:
   - m_ConditionMode: 4
     m_ConditionEvent: xSpeed
     m_EventTreshold: 0.1
-  - m_ConditionMode: 3
-    m_ConditionEvent: xSpeed
-    m_EventTreshold: 0
+  - m_ConditionMode: 4
+    m_ConditionEvent: yVel
+    m_EventTreshold: 4
   m_DstStateMachine: {fileID: 0}
   m_DstState: {fileID: 9165588185283702292}
   m_Solo: 0
@@ -204,7 +204,7 @@ AnimatorStateTransition:
   m_HasFixedDuration: 1
   m_InterruptionSource: 0
   m_OrderedInterruption: 1
-  m_CanTransitionToSelf: 1
+  m_CanTransitionToSelf: 0
 --- !u!1101 &-4954984105442361664
 AnimatorStateTransition:
   m_ObjectHideFlags: 1
@@ -512,7 +512,7 @@ AnimatorState:
   m_MirrorParameterActive: 0
   m_CycleOffsetParameterActive: 0
   m_TimeParameterActive: 0
-  m_Motion: {fileID: 7400000, guid: 7bfb4b22182f0884ea1775647b6bab6a, type: 2}
+  m_Motion: {fileID: 7400000, guid: 7561932c10934f941bfe3525673b4a7b, type: 2}
   m_Tag: 
   m_SpeedParameter: 
   m_MirrorParameter: 
@@ -577,7 +577,7 @@ AnimatorState:
   m_TimeParameterActive: 0
   m_Motion: {fileID: 7400000, guid: 7b3c46d434745414c9b6b93e3ccf127b, type: 2}
   m_Tag: 
-  m_SpeedParameter: 
+  m_SpeedParameter: xSpeed
   m_MirrorParameter: 
-  m_CycleOffsetParameter: 
+  m_CycleOffsetParameter: xSpeed
   m_TimeParameter: 

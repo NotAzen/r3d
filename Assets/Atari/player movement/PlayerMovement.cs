@@ -124,12 +124,10 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float speedMultiplier = 1f;
 
     [Header("Flags")]
-    [HideInInspector]
     private bool canMove = true;
     private bool isGrounded = true;
     private bool isOnWall = false;
     private bool isResisting = false;
-    private float lastXForce = 0f;
     private bool tryingToUncrouch = false;
     private bool isSliding = false;
     private bool hasSecondJump = false;
@@ -197,7 +195,7 @@ public class PlayerMovement : MonoBehaviour
         }
 
         // gen just copying the wall jump code from the animator
-        if (isOnWall && !isGrounded && rb.linearVelocityY < 4f)
+        if (animator.GetCurrentAnimatorStateInfo(0).IsName("wallslide"))
         {
             spriteChild.localScale = new Vector3(-1, 1, 1);
         }
