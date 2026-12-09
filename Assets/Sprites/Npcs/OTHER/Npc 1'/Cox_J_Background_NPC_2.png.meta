@@ -1,19 +1,19 @@
 fileFormatVersion: 2
-guid: 96cc3d9503b317647bbb407a26efecfa
+guid: 9d8e7384c8ef6c940b3ff4b903cd47fa
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -4260813741357917483
-    second: Cox_J_Background_NPC_1_0
+      213: -7720970134013137925
+    second: Cox_J_Background_NPC_2_0
   - first:
-      213: -6860010359715587888
-    second: Cox_J_Background_NPC_1_1
+      213: -4873012766760260613
+    second: Cox_J_Background_NPC_2_1
   - first:
-      213: -8444340193962453889
-    second: Cox_J_Background_NPC_1_2
+      213: -3559013341126340725
+    second: Cox_J_Background_NPC_2_2
   - first:
-      213: 3664826807735750217
-    second: Cox_J_Background_NPC_1_3
+      213: 4006607388727776286
+    second: Cox_J_Background_NPC_2_3
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -135,13 +135,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Cox_J_Background_NPC_1_0
+      name: Cox_J_Background_NPC_2_0
       rect:
         serializedVersion: 2
-        x: 11
-        y: 7
-        width: 35
-        height: 73
+        x: 0
+        y: 0
+        width: 43
+        height: 96
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -150,20 +150,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 5da124c1a7c8ed4c0800000000000000
-      internalID: -4260813741357917483
+      spriteID: bfb2fb0129a99d490800000000000000
+      internalID: -7720970134013137925
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Cox_J_Background_NPC_1_1
+      name: Cox_J_Background_NPC_2_1
       rect:
         serializedVersion: 2
-        x: 88
-        y: 7
-        width: 19
-        height: 74
+        x: 82
+        y: 0
+        width: 28
+        height: 96
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -172,20 +172,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 0d817a97ce85cc0a0800000000000000
-      internalID: -6860010359715587888
+      spriteID: bfbaf4bf4b49f5cb0800000000000000
+      internalID: -4873012766760260613
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Cox_J_Background_NPC_1_2
+      name: Cox_J_Background_NPC_2_2
       rect:
         serializedVersion: 2
-        x: 155
-        y: 6
-        width: 38
-        height: 74
+        x: 144
+        y: 0
+        width: 64
+        height: 96
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -194,20 +194,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: f749058655dafca80800000000000000
-      internalID: -8444340193962453889
+      spriteID: b8fc9430938db9ec0800000000000000
+      internalID: -3559013341126340725
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Cox_J_Background_NPC_1_3
+      name: Cox_J_Background_NPC_2_3
       rect:
         serializedVersion: 2
-        x: 227
-        y: 7
-        width: 19
-        height: 74
+        x: 236
+        y: 0
+        width: 20
+        height: 96
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -216,8 +216,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 94e0b6680941cd230800000000000000
-      internalID: 3664826807735750217
+      spriteID: e14139f21345a9730800000000000000
+      internalID: 4006607388727776286
       vertices: []
       indices: 
       edges: []
@@ -226,7 +226,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: f78d0e404a0178f4aac79b25eba67da1
+    spriteID: 567dc6920d1f1014199d3ae3aba78722
     internalID: 0
     vertices: []
     indices: 
@@ -234,12 +234,14 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":96.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      Cox_J_Background_NPC_1_0: -4260813741357917483
-      Cox_J_Background_NPC_1_1: -6860010359715587888
-      Cox_J_Background_NPC_1_2: -8444340193962453889
-      Cox_J_Background_NPC_1_3: 3664826807735750217
+      Cox_J_Background_NPC_2_0: -7720970134013137925
+      Cox_J_Background_NPC_2_1: -4873012766760260613
+      Cox_J_Background_NPC_2_2: -3559013341126340725
+      Cox_J_Background_NPC_2_3: 4006607388727776286
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
