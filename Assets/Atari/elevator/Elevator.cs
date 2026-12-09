@@ -91,6 +91,7 @@ public class Elevator : MonoBehaviour, IInteractable
 
     void Update()
     {
+        AnimateHoldBar();
         AnimateDisplays();
     }
 
@@ -98,11 +99,12 @@ public class Elevator : MonoBehaviour, IInteractable
     {
         if (inInteraction)
         {
+            recentlyExited = true;
             Close();
         }
         else
         {
-
+            recentlyExited = false;
         }
     }
 
@@ -135,7 +137,7 @@ public class Elevator : MonoBehaviour, IInteractable
 
     public void Interact(GameObject interactor, bool close = false)
     {
-        if (close) Close();
+        if (close || recentlyExited) Close();
         else Open();
     }
 
