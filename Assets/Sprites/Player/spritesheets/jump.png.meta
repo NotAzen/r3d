@@ -170,10 +170,10 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 8431
-        width: 1920
+        width: 1925
         height: 1080
       alignment: 9
-      pivot: {x: 0.5, y: 0.35}
+      pivot: {x: 0.5, y: 0.4}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -190,12 +190,12 @@ TextureImporter:
       name: jump_1
       rect:
         serializedVersion: 2
-        x: 1920
+        x: 1925
         y: 8431
-        width: 1920
+        width: 1925
         height: 1080
       alignment: 9
-      pivot: {x: 0.5, y: 0.35}
+      pivot: {x: 0.5, y: 0.4}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -212,12 +212,12 @@ TextureImporter:
       name: jump_2
       rect:
         serializedVersion: 2
-        x: 3840
+        x: 3850
         y: 8431
-        width: 1920
+        width: 1925
         height: 1080
       alignment: 9
-      pivot: {x: 0.5, y: 0.35}
+      pivot: {x: 0.5, y: 0.4}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -236,10 +236,10 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 7351
-        width: 1920
+        width: 1925
         height: 1080
       alignment: 9
-      pivot: {x: 0.5, y: 0.35}
+      pivot: {x: 0.5, y: 0.4}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -256,12 +256,12 @@ TextureImporter:
       name: jump_4
       rect:
         serializedVersion: 2
-        x: 1920
+        x: 1925
         y: 7351
-        width: 1920
+        width: 1925
         height: 1080
       alignment: 9
-      pivot: {x: 0.5, y: 0.35}
+      pivot: {x: 0.5, y: 0.4}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -278,12 +278,12 @@ TextureImporter:
       name: jump_5
       rect:
         serializedVersion: 2
-        x: 3840
+        x: 3850
         y: 7351
-        width: 1920
+        width: 1925
         height: 1080
       alignment: 9
-      pivot: {x: 0.5, y: 0.35}
+      pivot: {x: 0.5, y: 0.4}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -302,10 +302,10 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 6271
-        width: 1920
+        width: 1925
         height: 1080
       alignment: 9
-      pivot: {x: 0.5, y: 0.35}
+      pivot: {x: 0.5, y: 0.4}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -322,12 +322,12 @@ TextureImporter:
       name: jump_7
       rect:
         serializedVersion: 2
-        x: 1920
+        x: 1925
         y: 6271
-        width: 1920
+        width: 1925
         height: 1080
       alignment: 9
-      pivot: {x: 0.5, y: 0.35}
+      pivot: {x: 0.5, y: 0.4}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -344,12 +344,12 @@ TextureImporter:
       name: jump_8
       rect:
         serializedVersion: 2
-        x: 3840
+        x: 3850
         y: 6271
-        width: 1920
+        width: 1925
         height: 1080
       alignment: 9
-      pivot: {x: 0.5, y: 0.35}
+      pivot: {x: 0.5, y: 0.4}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -368,10 +368,10 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 5191
-        width: 1920
+        width: 1925
         height: 1080
       alignment: 9
-      pivot: {x: 0.5, y: 0.35}
+      pivot: {x: 0.5, y: 0.4}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -388,12 +388,12 @@ TextureImporter:
       name: jump_10
       rect:
         serializedVersion: 2
-        x: 1920
+        x: 1925
         y: 5191
-        width: 1920
+        width: 1925
         height: 1080
       alignment: 9
-      pivot: {x: 0.5, y: 0.35}
+      pivot: {x: 0.5, y: 0.4}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -410,12 +410,12 @@ TextureImporter:
       name: jump_11
       rect:
         serializedVersion: 2
-        x: 3840
+        x: 3850
         y: 5191
-        width: 1920
+        width: 1925
         height: 1080
       alignment: 9
-      pivot: {x: 0.5, y: 0.35}
+      pivot: {x: 0.5, y: 0.4}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -434,10 +434,10 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 4111
-        width: 1920
+        width: 1925
         height: 1080
       alignment: 9
-      pivot: {x: 0.5, y: 0.35}
+      pivot: {x: 0.5, y: 0.4}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -454,12 +454,12 @@ TextureImporter:
       name: jump_13
       rect:
         serializedVersion: 2
-        x: 1920
+        x: 1925
         y: 4111
-        width: 1920
+        width: 1925
         height: 1080
       alignment: 9
-      pivot: {x: 0.5, y: 0.35}
+      pivot: {x: 0.5, y: 0.4}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -476,12 +476,12 @@ TextureImporter:
       name: jump_14
       rect:
         serializedVersion: 2
-        x: 3840
+        x: 3850
         y: 4111
-        width: 1920
+        width: 1925
         height: 1080
       alignment: 9
-      pivot: {x: 0.5, y: 0.35}
+      pivot: {x: 0.5, y: 0.4}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -500,10 +500,10 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 3031
-        width: 1920
+        width: 1925
         height: 1080
       alignment: 9
-      pivot: {x: 0.5, y: 0.35}
+      pivot: {x: 0.5, y: 0.4}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -520,12 +520,12 @@ TextureImporter:
       name: jump_16
       rect:
         serializedVersion: 2
-        x: 1920
+        x: 1925
         y: 3031
-        width: 1920
+        width: 1925
         height: 1080
       alignment: 9
-      pivot: {x: 0.5, y: 0.35}
+      pivot: {x: 0.5, y: 0.4}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -542,12 +542,12 @@ TextureImporter:
       name: jump_17
       rect:
         serializedVersion: 2
-        x: 3840
+        x: 3850
         y: 3031
-        width: 1920
+        width: 1925
         height: 1080
       alignment: 9
-      pivot: {x: 0.5, y: 0.35}
+      pivot: {x: 0.5, y: 0.4}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -566,10 +566,10 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 1951
-        width: 1920
+        width: 1925
         height: 1080
       alignment: 9
-      pivot: {x: 0.5, y: 0.35}
+      pivot: {x: 0.5, y: 0.4}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -586,12 +586,12 @@ TextureImporter:
       name: jump_19
       rect:
         serializedVersion: 2
-        x: 1920
+        x: 1925
         y: 1951
-        width: 1920
+        width: 1925
         height: 1080
       alignment: 9
-      pivot: {x: 0.5, y: 0.35}
+      pivot: {x: 0.5, y: 0.4}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -608,12 +608,12 @@ TextureImporter:
       name: jump_20
       rect:
         serializedVersion: 2
-        x: 3840
+        x: 3850
         y: 1951
-        width: 1920
+        width: 1925
         height: 1080
       alignment: 9
-      pivot: {x: 0.5, y: 0.35}
+      pivot: {x: 0.5, y: 0.4}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -632,10 +632,10 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 871
-        width: 1920
+        width: 1925
         height: 1080
       alignment: 9
-      pivot: {x: 0.5, y: 0.35}
+      pivot: {x: 0.5, y: 0.4}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -652,12 +652,12 @@ TextureImporter:
       name: jump_22
       rect:
         serializedVersion: 2
-        x: 1920
+        x: 1925
         y: 871
-        width: 1920
+        width: 1925
         height: 1080
       alignment: 9
-      pivot: {x: 0.5, y: 0.35}
+      pivot: {x: 0.5, y: 0.4}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -674,12 +674,12 @@ TextureImporter:
       name: jump_23
       rect:
         serializedVersion: 2
-        x: 3840
+        x: 3850
         y: 871
-        width: 1920
+        width: 1925
         height: 1080
       alignment: 9
-      pivot: {x: 0.5, y: 0.35}
+      pivot: {x: 0.5, y: 0.4}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -706,7 +706,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries:
       - key: SpriteEditor.SliceSettings
-        value: '{"sliceOnImport":false,"gridCellCount":{"x":3.0,"y":9.0},"gridSpriteSize":{"x":1920.0,"y":1080.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.3499999940395355},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":9,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":1925.0,"y":1080.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.4000000059604645},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":9,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
       jump_0: 4281637774074219296
       jump_1: -7862396843884538191

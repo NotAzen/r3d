@@ -112,7 +112,7 @@ public class PlayerMovement : MonoBehaviour
     [Tooltip("In seconds. Time before entering the jump window you are still able to jump.")][SerializeField] private Cooldown bufferTime = new();
     [Tooltip("In seconds. Time before you can dash again.")][SerializeField] private Cooldown dashCooldown = new();
     [SerializeField] private float mininumSlideVelocity = 5f;
-    
+
     [Header("Friction")]
     [SerializeField] private float resistanceFriction = 2;
     [SerializeField] private float normalFriction = 2;
@@ -120,7 +120,7 @@ public class PlayerMovement : MonoBehaviour
     private float simulatedXDamping;
 
     [Header("Stat Buffs")]
-    [SerializeField] private float airAccelerationMultiplier = 0.8f; 
+    [SerializeField] private float airAccelerationMultiplier = 0.8f;
     [SerializeField] private float speedMultiplier = 1f;
 
     [Header("Flags")]
@@ -129,6 +129,7 @@ public class PlayerMovement : MonoBehaviour
     private bool isGrounded = true;
     private bool isOnWall = false;
     private bool isResisting = false;
+    private float lastXForce = 0f;
     private bool tryingToUncrouch = false;
     private bool isSliding = false;
     private bool hasSecondJump = false;
@@ -181,9 +182,10 @@ public class PlayerMovement : MonoBehaviour
     void Update()
     {
         spriteChild.localRotation = Quaternion.identity;
+        spriteChild.localScale = Vector3.one;
 
         // rotate jumping sprite
-        if (!isGrounded && Mathf.Abs(rb.linearVelocityX) < 0.5f && Mathf.Abs(rb.linearVelocityY) < 0.5f)
+        if (!isGrounded && Mathf.Abs(rb.linearVelocityX) > 0.5f && Mathf.Abs(rb.linearVelocityY) > 2f)
         {
             spriteChild.localRotation = Quaternion.Euler(0, 0, -Mathf.Sign(rb.linearVelocityY) * rb.linearVelocityX);
         }
@@ -192,6 +194,12 @@ public class PlayerMovement : MonoBehaviour
         if (rb.linearVelocityX != 0)
         {
             sr.flipX = rb.linearVelocityX > 0;
+        }
+
+        // gen just copying the wall jump code from the animator
+        if (isOnWall && !isGrounded && rb.linearVelocityY < 4f)
+        {
+            spriteChild.localScale = new Vector3(-1, 1, 1);
         }
 
         // collider changes
@@ -222,7 +230,7 @@ public class PlayerMovement : MonoBehaviour
     {
         simulatedXDamping = CalculateAppliedFriction();
         float dampingFactor = 1f - simulatedXDamping * Time.fixedDeltaTime;
-        if (Mathf.Abs(dampingFactor) < 0.00001f) dampingFactor = 0;
+        dampingFactor = Mathf.Clamp(dampingFactor, 0f, 1f);
         rb.linearVelocityX *= dampingFactor; // simulate damping but just for the x axis
 
         isGrounded = GroundCheck();
@@ -262,7 +270,7 @@ public class PlayerMovement : MonoBehaviour
         {
             isSliding = false;
         }
-        
+
         // if unable to jump or not on the wall, store velocities
         if (!isOnWall && wallCoyoteTime.Remaining() == 0)
         {
@@ -272,6 +280,8 @@ public class PlayerMovement : MonoBehaviour
         // if within the buffer window
         if (!bufferTime.IsReady())
         {
+            Debug.Log(isGrounded);
+
             // only when touching ground or wall
             if (!wallCoyoteTime.IsReady() && bufferTime.Remaining() > 0.5f || !jumpCoyoteTime.IsReady())
             {
@@ -339,12 +349,9 @@ public class PlayerMovement : MonoBehaviour
             return 0;
         }
 
-        float xx = xForce.x;
-        xx = Mathf.Clamp(xx, -rb.linearVelocityX, rb.linearVelocityX);
-        bool isOpposing = Mathf.Abs(rb.linearVelocityX - xx) > Mathf.Abs(rb.linearVelocityX);
-
-        Debug.Log(xx);
-        Debug.Log(rb.linearVelocityX);
+        // resistance checks
+        bool nonZeroForce = Mathf.Abs(xForce.x) > 0.1f;
+        bool isOpposing = Mathf.Sign(xForce.x) != Mathf.Sign(rb.linearVelocityX);
 
         // if it's already resisting...
         if (isResisting)
@@ -355,14 +362,14 @@ public class PlayerMovement : MonoBehaviour
         }
 
         // ...else consider whether the player was already in motion
-        isResisting = isOpposing && Mathf.Abs(rb.linearVelocityX) > 0.1f * maxSpeed;
+        isResisting = nonZeroForce && isOpposing && Mathf.Abs(rb.linearVelocityX) > 0.1f * maxSpeed;
 
         // friction
         if (xForce.x == 0 && isGrounded) // isgrounded test ??
         {
             return normalFriction;
         }
-        
+
         return 0;
     }
 
@@ -434,9 +441,9 @@ public class PlayerMovement : MonoBehaviour
         // always return false if unable to wall jump
         if (!canWallJump) return false;
 
-        // cast box slightly from player's feet
-        Vector2 origin = (Vector2)transform.position + playerCollider.offset + playerCollider.bounds.size.x / 2f * Vector2.left;
-        Vector2 boxSize = new(0.05f, 0.95f * playerCollider.bounds.size.y);
+        // cast box slightly from player's sides
+        Vector2 origin = (Vector2)transform.position + playerCollider.offset;
+        Vector2 boxSize = new(1.05f * playerCollider.bounds.size.x, 0.5f * playerCollider.bounds.size.y);
 
         RaycastHit2D hit = Physics2D.BoxCast(origin, boxSize, 0, Vector2.right, playerCollider.bounds.size.x, ground);
         return hit.collider != null && Mathf.Abs(hit.normal.x) > 0.65f;
@@ -445,8 +452,8 @@ public class PlayerMovement : MonoBehaviour
     private bool CanUncrouch()
     {
         // cast thin box at the player's feet and verify the hit normal points upwards
-        Debug.Log(Mathf.Sign(rb.linearVelocityX) * Time.fixedDeltaTime);
-        Vector2 origin = (Vector2)transform.position + normalColl.offset + new Vector2(Mathf.Sign(rb.linearVelocityX) * Time.fixedDeltaTime, 0);
+        Vector2 origin = (Vector2)transform.position + normalColl.offset;
+        //origin += new Vector2(Mathf.Sign(rb.linearVelocityX) * Time.fixedDeltaTime, 0);
 
         RaycastHit2D hit = Physics2D.BoxCast(origin, normalColl.size, 0, Vector2.down, 0, ground);
         return hit.collider == null;
@@ -549,11 +556,10 @@ public class PlayerMovement : MonoBehaviour
         // draw the boxcast for debugging purposes
         Gizmos.DrawCube(origin, boxSize);
 
-        Vector2 origin2 = (Vector2)transform.position + normalColl.offset + new Vector2(rb.linearVelocityX * Time.deltaTime * 5, 0);
-        Vector2 origin3 = (Vector2)transform.position + normalColl.offset;
+        Vector2 origin2 = (Vector2)transform.position + playerCollider.offset;
+        Vector2 boxSize2 = new(1.05f * playerCollider.bounds.size.x, 0.95f * playerCollider.bounds.size.y);
 
         // uncrouch thing
-        Gizmos.DrawCube(origin2, normalColl.size);
-        Gizmos.DrawCube(origin3, normalColl.size);
+        Gizmos.DrawCube(origin2, boxSize2);
     }
 }
