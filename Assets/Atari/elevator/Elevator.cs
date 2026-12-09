@@ -170,7 +170,7 @@ public class Elevator : MonoBehaviour, IInteractable
         {
             if (obj.GetComponent<Elevator>().elevatorFloor != floor) continue;
 
-            Interact(player, false);
+            Close();
 
             player.transform.position = obj.transform.position;
         }

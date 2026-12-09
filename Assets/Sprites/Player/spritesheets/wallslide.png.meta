@@ -1,31 +1,25 @@
 fileFormatVersion: 2
-guid: 6f6d355bb709b7a4584cd7e4af1d625e
+guid: a005525cdde646442a9688655a9d92df
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 736825603353018495
-    second: slow_0
+      213: 1740602307395902773
+    second: Red Wall Slide_0
   - first:
-      213: 8423971492639907766
-    second: slow_1
+      213: 5719673747516014853
+    second: Red Wall Slide_1
   - first:
-      213: 4379430623023542175
-    second: slow_2
+      213: 7580469859308298702
+    second: Red Wall Slide_2
   - first:
-      213: -705131775230167508
-    second: slow_3
+      213: -6170207602573871025
+    second: Red Wall Slide_3
   - first:
-      213: -1945824379127905910
-    second: slow_4
+      213: 2641451881617783570
+    second: Red Wall Slide_4
   - first:
-      213: -5264816094408976044
-    second: slow_5
-  - first:
-      213: -3431228429520960883
-    second: slow_6
-  - first:
-      213: -3674244587934118507
-    second: slow_7
+      213: -32001487923323995
+    second: Red Wall Slide_5
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -58,7 +52,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 0
+    filterMode: 1
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -72,7 +66,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 32
+  spritePixelsToUnits: 400
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -96,19 +90,6 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 0
-    compressionQuality: 50
-    crunchedCompression: 0
-    allowsAlphaSplitting: 0
-    overridden: 0
-    ignorePlatformSupport: 0
-    androidETC2FallbackOverride: 0
-    forceMaximumCompressionQuality_BC6H_BC7: 0
-  - serializedVersion: 4
-    buildTarget: Standalone
-    maxTextureSize: 2048
-    resizeAlgorithm: 0
-    textureFormat: -1
     textureCompression: 1
     compressionQuality: 50
     crunchedCompression: 0
@@ -118,7 +99,7 @@ TextureImporter:
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
-    buildTarget: Android
+    buildTarget: Standalone
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
@@ -147,177 +128,133 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: slow_0
+      name: wallslide_0
       rect:
         serializedVersion: 2
         x: 0
-        y: 64
-        width: 64
-        height: 64
+        y: 1613
+        width: 1928
+        height: 1087
       alignment: 9
-      pivot: {x: 0.67, y: 0.25}
+      pivot: {x: 0.51, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: f70054d7bfab93a00800000000000000
-      internalID: 736825603353018495
+      spriteID: 546115a1c6ec1a941aae7d39d789a451
+      internalID: 1288028917
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: slow_1
+      name: wallslide_1
       rect:
         serializedVersion: 2
-        x: 64
-        y: 64
-        width: 64
-        height: 64
+        x: 1928
+        y: 1613
+        width: 1928
+        height: 1087
       alignment: 9
-      pivot: {x: 0.67, y: 0.25}
+      pivot: {x: 0.51, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 6bf91d0c075f7e470800000000000000
-      internalID: 8423971492639907766
+      spriteID: e43b7f42166d0a947b0cebad1ed9a563
+      internalID: -1574254323
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: slow_2
+      name: wallslide_2
       rect:
         serializedVersion: 2
-        x: 128
-        y: 64
-        width: 64
-        height: 64
+        x: 3856
+        y: 1613
+        width: 1928
+        height: 1087
       alignment: 9
-      pivot: {x: 0.67, y: 0.25}
+      pivot: {x: 0.51, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: f9f29cbc2fcd6cc30800000000000000
-      internalID: 4379430623023542175
+      spriteID: 14fee0d56d5cf124dacc560e5cf65856
+      internalID: 1190321167
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: slow_3
-      rect:
-        serializedVersion: 2
-        x: 192
-        y: 64
-        width: 64
-        height: 64
-      alignment: 9
-      pivot: {x: 0.67, y: 0.25}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: c26b099e26ed636f0800000000000000
-      internalID: -705131775230167508
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: slow_4
+      name: wallslide_3
       rect:
         serializedVersion: 2
         x: 0
-        y: 0
-        width: 64
-        height: 64
+        y: 526
+        width: 1928
+        height: 1087
       alignment: 9
-      pivot: {x: 0.67, y: 0.25}
+      pivot: {x: 0.51, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: a8149ce590b0ff4e0800000000000000
-      internalID: -1945824379127905910
+      spriteID: 2e39e77b0deedac44887ed44e97b3cfd
+      internalID: -540731536
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: slow_5
+      name: wallslide_4
       rect:
         serializedVersion: 2
-        x: 64
-        y: 0
-        width: 64
-        height: 64
+        x: 1928
+        y: 526
+        width: 1928
+        height: 1087
       alignment: 9
-      pivot: {x: 0.67, y: 0.25}
+      pivot: {x: 0.51, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 4595ef408ad9fe6b0800000000000000
-      internalID: -5264816094408976044
+      spriteID: 174a89cbd4f08c94e8c93f5efd3d9999
+      internalID: 1638032121
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: slow_6
+      name: wallslide_5
       rect:
         serializedVersion: 2
-        x: 128
-        y: 0
-        width: 64
-        height: 64
+        x: 3856
+        y: 526
+        width: 1928
+        height: 1087
       alignment: 9
-      pivot: {x: 0.67, y: 0.25}
+      pivot: {x: 0.51, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: d828e2b3ce3d160d0800000000000000
-      internalID: -3431228429520960883
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: slow_7
-      rect:
-        serializedVersion: 2
-        x: 192
-        y: 0
-        width: 64
-        height: 64
-      alignment: 9
-      pivot: {x: 0.67, y: 0.25}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 59d0946a306720dc0800000000000000
-      internalID: -3674244587934118507
+      spriteID: 119b2c8c7907b134a8a89010463bd8ff
+      internalID: -1640396980
       vertices: []
       indices: 
       edges: []
@@ -326,7 +263,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 7ebd2356453db82428e769434b654f4b
+    spriteID: a0ac79a1bfba9c84d8dc394ae1a0f90a
     internalID: 0
     vertices: []
     indices: 
@@ -334,16 +271,16 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":1928.0,"y":1087.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5099999904632568,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":9,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      slow_0: 736825603353018495
-      slow_1: 8423971492639907766
-      slow_2: 4379430623023542175
-      slow_3: -705131775230167508
-      slow_4: -1945824379127905910
-      slow_5: -5264816094408976044
-      slow_6: -3431228429520960883
-      slow_7: -3674244587934118507
+      wallslide_0: 1288028917
+      wallslide_1: -1574254323
+      wallslide_2: 1190321167
+      wallslide_3: -540731536
+      wallslide_4: 1638032121
+      wallslide_5: -1640396980
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
