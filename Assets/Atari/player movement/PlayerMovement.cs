@@ -81,15 +81,10 @@ public struct Cooldown
 public class PlayerMovement : MonoBehaviour
 {
     [Header("Ability Unlocks")]
-    [HideInInspector]
     private bool canDoubleJump = false;
-    [HideInInspector]
     private bool canWallJump = false;
-    [HideInInspector]
     private bool canSlide = false;
-    [HideInInspector]
     private bool canDash = false;
-    [HideInInspector]
     private bool canCookieLauncher = false;
 
     public bool CanUseCookieLauncher => canCookieLauncher;
@@ -176,8 +171,20 @@ public class PlayerMovement : MonoBehaviour
         ogGravity = rb.gravityScale;
     }
 
+    private void Update()
+    {
+        // animator stuff
+        animator.SetFloat(xSpeedHash, Mathf.Abs(rb.linearVelocityX));
+        animator.SetFloat(yVelHash, rb.linearVelocityY);
+        animator.SetBool(xResistingHash, isResisting);
+        animator.SetBool(IsGroundedHash, isGrounded);
+        animator.SetBool(isOnWallHash, isOnWall);
+        animator.SetBool(isSlidingHash, isSliding);
+        animator.SetBool(isDashingHash, isDashing);
+    }
+
     // Update is called once per frame
-    void Update()
+    void LateUpdate()
     {
         spriteChild.localRotation = Quaternion.identity;
         spriteChild.localScale = Vector3.one;
@@ -188,16 +195,15 @@ public class PlayerMovement : MonoBehaviour
             spriteChild.localRotation = Quaternion.Euler(0, 0, -Mathf.Sign(rb.linearVelocityY) * rb.linearVelocityX);
         }
 
-        // flip sprite
-        if (rb.linearVelocityX != 0)
-        {
-            sr.flipX = rb.linearVelocityX > 0;
-        }
-
         // gen just copying the wall jump code from the animator
         if (animator.GetCurrentAnimatorStateInfo(0).IsName("wallslide"))
         {
             spriteChild.localScale = new Vector3(-1, 1, 1);
+        }
+        // flip sprite
+        else if (rb.linearVelocityX != 0)
+        {
+            sr.flipX = rb.linearVelocityX > 0;
         }
 
         // collider changes
@@ -210,18 +216,6 @@ public class PlayerMovement : MonoBehaviour
         {
             normalColl.ChangeCollider(playerCollider);
         }
-    }
-
-    private void LateUpdate()
-    {
-        // animator stuff
-        animator.SetFloat(xSpeedHash, Mathf.Abs(rb.linearVelocityX));
-        animator.SetFloat(yVelHash, rb.linearVelocityY);
-        animator.SetBool(xResistingHash, isResisting);
-        animator.SetBool(IsGroundedHash, isGrounded);
-        animator.SetBool(isOnWallHash, isOnWall);
-        animator.SetBool(isSlidingHash, isSliding);
-        animator.SetBool(isDashingHash, isDashing);
     }
 
     private void FixedUpdate()
