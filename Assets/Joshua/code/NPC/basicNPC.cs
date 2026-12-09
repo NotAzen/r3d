@@ -90,7 +90,7 @@ public class basicNPC : MonoBehaviour
     private Camera worldCamera;
     private RectTransform canvasRect;
     public TMP_FontAsset defaultFont;
-  
+
     private void Awake()
     {
         conversationOrder = nextConversationOrder++;
