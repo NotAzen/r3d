@@ -131,6 +131,8 @@ public class Elevator : MonoBehaviour, IInteractable
     {
         // unlock button
         ButtonGroup.GetChild(1).GetComponent<Button>().interactable = secondFloorUnlocked;
+
+
     }
 
     private void AnimateHoldBar()
@@ -143,7 +145,7 @@ public class Elevator : MonoBehaviour, IInteractable
         float t = 1f - Mathf.Pow(1f - holdTweenPercentage, Time.deltaTime);
         if (starting && goal != 1) t = 1; // immediate snap if it is starting an interaction
         if (recentlyExited || goal == 1) goal = 0; // Nothing if it exited an interaction OR it already completed it
-        Debug.Log(goal);
+        //Debug.Log(goal);
         HoldBar.fillAmount = Mathf.Lerp(HoldBar.fillAmount, goal, t);
     }
 
