@@ -250,6 +250,42 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 498932132}
     m_Modifications:
+    - target: {fileID: 1813708608845692336, guid: 129b0cac385bccd4c8a6bcb74c0ca614, type: 3}
+      propertyPath: amplitude
+      value: 0.25
+      objectReference: {fileID: 0}
+    - target: {fileID: 1813708608845692336, guid: 129b0cac385bccd4c8a6bcb74c0ca614, type: 3}
+      propertyPath: frequency
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1813708608845692336, guid: 129b0cac385bccd4c8a6bcb74c0ca614, type: 3}
+      propertyPath: collectText
+      value: Double Jump Unlocked
+      objectReference: {fileID: 0}
+    - target: {fileID: 1813708608845692336, guid: 129b0cac385bccd4c8a6bcb74c0ca614, type: 3}
+      propertyPath: defaultFont
+      value: 
+      objectReference: {fileID: 11400000, guid: ed2ae0507f6b2e44e87905b9753aba6c, type: 2}
+    - target: {fileID: 1813708608845692336, guid: 129b0cac385bccd4c8a6bcb74c0ca614, type: 3}
+      propertyPath: floatHeight
+      value: 15
+      objectReference: {fileID: 0}
+    - target: {fileID: 1813708608845692336, guid: 129b0cac385bccd4c8a6bcb74c0ca614, type: 3}
+      propertyPath: textColor.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1813708608845692336, guid: 129b0cac385bccd4c8a6bcb74c0ca614, type: 3}
+      propertyPath: textColor.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1813708608845692336, guid: 129b0cac385bccd4c8a6bcb74c0ca614, type: 3}
+      propertyPath: textColor.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1813708608845692336, guid: 129b0cac385bccd4c8a6bcb74c0ca614, type: 3}
+      propertyPath: randomizeTextColor
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2513992265699340418, guid: 129b0cac385bccd4c8a6bcb74c0ca614, type: 3}
       propertyPath: m_Name
       value: Food
@@ -320,6 +356,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7131187705867206365, guid: 129b0cac385bccd4c8a6bcb74c0ca614, type: 3}
       propertyPath: m_ConstrainProportionsScale
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7491974191152346650, guid: 129b0cac385bccd4c8a6bcb74c0ca614, type: 3}
+      propertyPath: moveWithTransform
       value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []

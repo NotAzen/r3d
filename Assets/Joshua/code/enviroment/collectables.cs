@@ -21,8 +21,8 @@ public class collectables : MonoBehaviour
 
     [Header("Floating")]
     public float speed = 2f;
-    public float amplitude = 1f;
-    public float frequency = 2f;
+    public float amplitude = 0.25f;
+    public float frequency = 1f;
     private float yposOrgin;
 
     [Header("Other")]
