@@ -120,7 +120,8 @@ public class PlayerMovement : MonoBehaviour
     [Header("Flags")]
     private bool canMove = true;
     private bool isGrounded = true;
-    private bool isOnWall = false;
+    private float wallNormal = 0;
+    private bool isOnWall => wallNormal != 0;
     private bool isResisting = false;
     private bool tryingToUncrouch = false;
     private bool isSliding = false;
@@ -225,7 +226,7 @@ public class PlayerMovement : MonoBehaviour
         rb.linearVelocityX *= dampingFactor; // simulate damping but just for the x axis
 
         isGrounded = GroundCheck();
-        isOnWall = WallCheck();
+        wallNormal = WallCheck();
 
         if (!canMove) return;
 
@@ -271,7 +272,6 @@ public class PlayerMovement : MonoBehaviour
         // if within the buffer window
         if (!bufferTime.IsReady())
         {
-            Debug.Log(isGrounded);
 
             // only when touching ground or wall
             if (!wallCoyoteTime.IsReady() && bufferTime.Remaining() > 0.5f || !jumpCoyoteTime.IsReady())
@@ -283,14 +283,17 @@ public class PlayerMovement : MonoBehaviour
                 //wallCoyoteTime.InfoDebug();
                 //Debug.Log("coyote time remaining: " + jumpCoyoteTime.Remaining() + " | " + "on the ground: " + isGrounded + " | " + "buffer remaining: " + bufferTime.Remaining());
 
+                Debug.Log(storedVelocity);
+                Debug.Log(wallNormal);
+
                 // boost off wall (both must be at the peak of their cooldown)
                 if (!wallCoyoteTime.IsReady() && !isGrounded && canWallJump)
                 {
-                    //Debug.Log("boost");
+                    Debug.Log("boost");
 
                     float minBoost = maxSpeed / 2f;
                     //float boost = -storedVelocity - Mathf.Clamp(-storedVelocity, -minBoost, minBoost) + minBoost * Mathf.Sign(-storedVelocity);
-                    float boost = -Mathf.Sign(storedVelocity) * Mathf.Max(minBoost, Mathf.Abs(storedVelocity));
+                    float boost = Mathf.Sign(wallNormal) * Mathf.Max(minBoost, Mathf.Abs(storedVelocity));
                     rb.linearVelocityX = boost;
 
                     wallCoyoteTime.Drain();
@@ -427,17 +430,24 @@ public class PlayerMovement : MonoBehaviour
         return hit.collider != null && hit.normal.y > 0.65f;
     }
 
-    private bool WallCheck()
+    private float WallCheck()
     {
         // always return false if unable to wall jump
-        if (!canWallJump) return false;
+        if (!canWallJump) return 0;
 
         // cast box slightly from player's sides
         Vector2 origin = (Vector2)transform.position + playerCollider.offset;
         Vector2 boxSize = new(1.05f * playerCollider.bounds.size.x, 0.5f * playerCollider.bounds.size.y);
 
         RaycastHit2D hit = Physics2D.BoxCast(origin, boxSize, 0, Vector2.right, playerCollider.bounds.size.x, ground);
-        return hit.collider != null && Mathf.Abs(hit.normal.x) > 0.65f;
+
+        // hit :3c
+        if (hit.collider != null)
+        {
+            return hit.normal.x;
+        }
+
+        return 0;
     }
 
     private bool CanUncrouch()
