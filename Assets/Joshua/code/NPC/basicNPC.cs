@@ -90,9 +90,11 @@ public class basicNPC : MonoBehaviour
     private Camera worldCamera;
     private RectTransform canvasRect;
     public TMP_FontAsset defaultFont;
-
+    private Animator anim;
+  
     private void Awake()
     {
+        anim = GetComponent<Animator>();
         conversationOrder = nextConversationOrder++;
         body = GetComponent<Rigidbody2D>();
         body.freezeRotation = true;
@@ -101,6 +103,7 @@ public class basicNPC : MonoBehaviour
         minPatrolDistance = Mathf.Clamp(minPatrolDistance, 1f, 50f);
         maxPatrolDistance = Mathf.Clamp(maxPatrolDistance, minPatrolDistance, 50f);
         patrolDistance = Random.Range(minPatrolDistance, maxPatrolDistance);
+
         if (randomizeTextColor)
         {
             textColor = Random.ColorHSV(0f, 1f, 0.7f, 1f, 0.8f, 1f);
@@ -149,6 +152,7 @@ public class basicNPC : MonoBehaviour
 
             activeTalkers.Add(collision);
             isTalking = true;
+            anim.SetBool("IsIdle", true);
             FacePosition(collision.transform.position);
             body.linearVelocity = new Vector2(0f, body.linearVelocity.y);
             ShowText(textOptions);
@@ -169,9 +173,11 @@ public class basicNPC : MonoBehaviour
             }
 
             isTalking = true;
+           
             if (conversationOrder < otherNpc.conversationOrder
                 && !isNpcConversation && !otherNpc.isNpcConversation)
-            {
+            { 
+                anim.SetBool("IsIdle", true);
                 StartCoroutine(NpcConversation(otherNpc));
             }
         }
@@ -190,6 +196,7 @@ public class basicNPC : MonoBehaviour
         if (wasTalkingToPlayer)
         {
             isIdling = false;
+            anim.SetBool("IsIdle", false);
             idleTimeRemaining = 0f;
         }
 
@@ -203,18 +210,30 @@ public class basicNPC : MonoBehaviour
             body.linearVelocity = new Vector2(0f, body.linearVelocity.y);
             return;
         }
+        if(body.linearVelocity.magnitude <= 1)
+        {
+            anim.SetBool("IsIdle", true);
+        }
+        else
+        {
+            anim.SetBool("IsIdle", false);
+        }
 
         if (isIdling)
         {
+            isIdling = true;
+            
             body.linearVelocity = new Vector2(0f, body.linearVelocity.y);
             idleTimeRemaining -= Time.fixedDeltaTime;
             if (idleTimeRemaining <= 0f)
             {
                 isIdling = false;
+        
             }
 
             return;
         }
+       
 
         float targetX = patrolStartX + patrolDirection * patrolDistance;
         if (HasWallAhead() || !HasGroundAhead()
@@ -326,6 +345,7 @@ public class basicNPC : MonoBehaviour
 
     private IEnumerator NpcConversation(basicNPC otherNpc)
     {
+        anim.SetBool("IsIdle", true);
         isNpcConversation = true;
         otherNpc.isNpcConversation = true;
         isTalking = true;
