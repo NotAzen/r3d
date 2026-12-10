@@ -1,16 +1,10 @@
 fileFormatVersion: 2
-guid: 3b91757ca390b754082e0b7ccfa86522
+guid: b323daf2289e71845a6c8c7cbca135f9
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -8563058079286354703
-    second: Industrial Windows Rectangular_0
-  - first:
-      213: 3079413577827341000
-    second: Industrial Windows Rectangular_1
-  - first:
-      213: 3448684076183341561
-    second: Industrial Windows Rectangular_2
+      213: 2336540657816541986
+    second: Industrial Balcony_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -43,7 +37,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -57,7 +51,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 32
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -81,7 +75,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -119,67 +113,45 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Industrial Windows Rectangular_0
+      name: Industrial Balcony_0
       rect:
         serializedVersion: 2
-        x: 2
-        y: 2
-        width: 59
-        height: 90
+        x: 0
+        y: 0
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 1fc1911cb08e92980800000000000000
-      internalID: -8563058079286354703
+      spriteID: 22b9968495f0d6020800000000000000
+      internalID: 2336540657816541986
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Industrial Windows Rectangular_1
+      name: Industrial Balcony_1
       rect:
         serializedVersion: 2
-        x: 61
-        y: 2
-        width: 66
-        height: 91
+        x: 48
+        y: 0
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 8c2d9e665564cba20800000000000000
-      internalID: 3079413577827341000
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Industrial Windows Rectangular_2
-      rect:
-        serializedVersion: 2
-        x: 130
-        y: 4
-        width: 59
-        height: 90
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 9f9447735ef2cdf20800000000000000
-      internalID: 3448684076183341561
+      spriteID: 2c04fe5d88a6d444896c39f0a358e6c2
+      internalID: -840653264
       vertices: []
       indices: 
       edges: []
@@ -188,7 +160,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: bc4b57e1dca1ae140b6c405f04f1b37f
     internalID: 0
     vertices: []
     indices: 
@@ -196,11 +168,12 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":48.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      Industrial Windows Rectangular_0: -8563058079286354703
-      Industrial Windows Rectangular_1: 3079413577827341000
-      Industrial Windows Rectangular_2: 3448684076183341561
+      Industrial Balcony_0: 2336540657816541986
+      Industrial Balcony_1: -840653264
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

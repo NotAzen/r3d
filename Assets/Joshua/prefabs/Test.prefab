@@ -85,7 +85,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 5
   m_MaskInteraction: 0
   m_Sprite: {fileID: -4873012766760260613, guid: 9d8e7384c8ef6c940b3ff4b903cd47fa, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -258,7 +258,8 @@ MonoBehaviour:
   patrolSpeed: 1.5
   minPatrolDistance: 1
   maxPatrolDistance: 10
-  idleDuration: 5
+  minIdleDuration: 2
+  maxIdleDuration: 5
   groundLayers:
     serializedVersion: 2
     m_Bits: 320
