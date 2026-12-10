@@ -198,7 +198,10 @@ public class PlayerMovement : MonoBehaviour
         // gen just copying the wall jump code from the animator
         if (animator.GetCurrentAnimatorStateInfo(0).IsName("wallslide"))
         {
-            spriteChild.localScale = new Vector3(-1, 1, 1);
+            if (wallNormal != 0)
+            {
+                sr.flipX = wallNormal > 0;
+            }
         }
         // flip sprite
         else if (rb.linearVelocityX != 0)
@@ -283,13 +286,13 @@ public class PlayerMovement : MonoBehaviour
                 //wallCoyoteTime.InfoDebug();
                 //Debug.Log("coyote time remaining: " + jumpCoyoteTime.Remaining() + " | " + "on the ground: " + isGrounded + " | " + "buffer remaining: " + bufferTime.Remaining());
 
-                Debug.Log(storedVelocity);
-                Debug.Log(wallNormal);
+                //Debug.Log(storedVelocity);
+                //Debug.Log(wallNormal);
 
                 // boost off wall (both must be at the peak of their cooldown)
                 if (!wallCoyoteTime.IsReady() && !isGrounded && canWallJump)
                 {
-                    Debug.Log("boost");
+                    //Debug.Log("boost");
 
                     float minBoost = maxSpeed / 2f;
                     //float boost = -storedVelocity - Mathf.Clamp(-storedVelocity, -minBoost, minBoost) + minBoost * Mathf.Sign(-storedVelocity);
@@ -489,7 +492,7 @@ public class PlayerMovement : MonoBehaviour
             tryingToUncrouch = false;
 
             // state debugging
-            Debug.Log("slide: " + isSliding);
+            //Debug.Log("slide: " + isSliding);
         }
 
         // release
