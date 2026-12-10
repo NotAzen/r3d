@@ -1,0 +1,27 @@
+name: CI CD
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  pull-changes:
+    runs-on: self-hosted
+    steps:
+      - name: Pull
+        run: |
+          cd D:\VGP\r3d
+          git switch main
+          git pull
+
+      - name: Build
+        run: |
+          cd D:\VGP\r3d
+          unity build --profile Windows --output ./Builds/Windows/R3D.exe
+          Compress-Archive -Path "Builds/Windows" -DestinationPath "Builds/Windows.zip"
+
+      - name: Upload
+        run: |
+          cd D:\VGP\r3d
+          butler push Builds/Windows.zip notazen/r3d:windows
