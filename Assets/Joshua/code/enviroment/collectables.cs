@@ -1,13 +1,10 @@
 using System.Collections;
-using System.Collections.Generic;
 using TMPro;
-using UnityEditor.UIElements;
 using UnityEngine;
-using UnityEngine.Audio;
-using UnityEngine.UI;
 
 public class collectables : MonoBehaviour
 {
+    [Header("text")]
     public string collectText;
     private SpriteRenderer sr;
     [SerializeField] private bool randomizeTextColor = true;
@@ -21,20 +18,42 @@ public class collectables : MonoBehaviour
     [SerializeField, Min(0f)] private float spawnWobbleHeight = 1f;
     [SerializeField, Min(0f)] private float spawnWobbleRotation = 4f;
     [SerializeField, Min(0f)] private float spawnWobbleFrequency = 2f;
+
+    [Header("Floating")]
+    public float speed = 2f;
+    public float amplitude = 0.25f;
+    public float frequency = 1f;
+    private float yposOrgin;
+
+    [Header("Other")]
     private Canvas canvas;
     private Camera worldCamera;
     private RectTransform canvasRect;
     public TMP_FontAsset defaultFont;
-    public int amountint;
+    private int amountint;
+    public ParticleSystem ps;
     //--------------------------------------------------------
 
     private PlayerMovement PM;
     public Locks Objname;
 
+
+    void Update()
+    {
+        float y = Mathf.Sin(Time.time * frequency) * amplitude + yposOrgin;
+        transform.position = new Vector2(transform.position.x, y);
+        if(!sr.enabled)
+        {
+            Destroy(ps);
+        }
+    }
+
     void Awake()
     {
+        yposOrgin = transform.position.y;
         PM = GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerMovement>();
-        
+        ps = GetComponentInChildren<ParticleSystem>();
+
         if (randomizeTextColor)
         {
             textColor = Random.ColorHSV(0f, 1f, 0.7f, 1f, 0.8f, 1f);
@@ -59,7 +78,7 @@ public class collectables : MonoBehaviour
             }
             Debug.Log("Talking");
             sr.enabled = false;
-            
+
 
         }
     }
@@ -72,9 +91,10 @@ public class collectables : MonoBehaviour
             return;
         }
 
-        if (defaultFont == null) { 
+        if (defaultFont == null)
+        {
             defaultFont = TMP_Settings.defaultFontAsset;
-            }
+        }
         TextMeshProUGUI text = CreateText();
         text.gameObject.SetActive(true);
         text.font = defaultFont;
@@ -90,11 +110,11 @@ public class collectables : MonoBehaviour
         textRect.sizeDelta = textBoxSize;
         textRect.anchoredPosition = canvasPosition;
         StartCoroutine(AnimateText(text));
-        
+
     }
     private TextMeshProUGUI CreateText()
     {
-        GameObject textObject = new GameObject(  "Speech Text", typeof(RectTransform),typeof(CanvasRenderer),typeof(TextMeshProUGUI));
+        GameObject textObject = new GameObject("Speech Text", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
         textObject.transform.SetParent(canvas.transform, false);
         return textObject.GetComponent<TextMeshProUGUI>();
     }
