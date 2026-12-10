@@ -3,7 +3,7 @@ using UnityEngine.InputSystem;
 
 public interface IInteractable
 {
-    public void StartInteract();
+    public void StartInteract(InputAction action);
     public void CancelInteract();
 
     // interaction function, interactor is used to pass the player
@@ -31,13 +31,10 @@ public class Interaction : MonoBehaviour
         // ltierally can't interact with anything
         if (currentInteractable == null) return;
 
-        Debug.Log(ctx.startTime);
-        Debug.Log("giojk");
-
         if (ctx.started)
         {
             // start hold timer
-            currentInteractable.StartInteract();
+            currentInteractable.StartInteract(ctx.action);
         }
         else if (ctx.canceled)
         {

@@ -281,9 +281,7 @@ MonoBehaviour:
   displayTween:
     accelerationModifier: 100
     positionAcceleration: 0.2
-  holdTween:
-    accelerationModifier: 100
-    positionAcceleration: 0.1
+  holdTweenPercentage: 0.99
   elevatorFloor: 0
 --- !u!1 &2569380295579733953
 GameObject:
@@ -822,7 +820,7 @@ MonoBehaviour:
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
-  m_FillAmount: 1
+  m_FillAmount: 0
   m_FillClockwise: 1
   m_FillOrigin: 2
   m_UseSpriteMesh: 0
