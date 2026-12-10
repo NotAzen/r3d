@@ -449,14 +449,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   normalColl:
-    _offset: {x: 0.004, y: 0.1}
-    _size: {x: 0.5, y: 1.2}
-  crouchColl:
-    _offset: {x: 0.004, y: -0.05}
-    _size: {x: 0.5, y: 0.9}
+    _offset: {x: -0.06, y: 0.25}
+    _size: {x: 0.5, y: 1.5}
   slideColl:
-    _offset: {x: 0.06, y: -0.25}
-    _size: {x: 1.2, y: 0.5}
+    _offset: {x: 0, y: -0.25}
+    _size: {x: 2, y: 0.5}
   maxSpeed: 10
   acceleration: 12
   jumpForce: 11
@@ -537,7 +534,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.06, y: -0.25}
+  m_Offset: {x: -0.06, y: 0.25}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.4}
@@ -547,7 +544,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1.2, y: 0.5}
+  m_Size: {x: 0.5, y: 1.5}
   m_EdgeRadius: 0
 --- !u!114 &498671373125007541
 MonoBehaviour:

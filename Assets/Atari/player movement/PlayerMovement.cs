@@ -91,7 +91,6 @@ public class PlayerMovement : MonoBehaviour
 
     [Header("Collider Changes")]
     [SerializeField] private BoxColliderSizes normalColl;
-    [SerializeField] private BoxColliderSizes crouchColl;
     [SerializeField] private BoxColliderSizes slideColl;
 
     [Header("Base Stats")]
