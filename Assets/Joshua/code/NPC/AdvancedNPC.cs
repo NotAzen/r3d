@@ -13,6 +13,7 @@ public class AdvancedNPC : MonoBehaviour
     public TMP_FontAsset defaultFont;
 
     [Header("Patrol")]
+    // your mom
     [SerializeField, Min(0f)] private float patrolSpeed = 1f;
     [SerializeField, Range(1f, 50f)] private float minPatrolDistance = 1f;
     [SerializeField, Range(1f, 50f)] private float maxPatrolDistance = 50f;

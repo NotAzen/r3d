@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Serialization;
 using UnityEngine.UI;
 
 [RequireComponent(typeof(Rigidbody2D), typeof(BoxCollider2D))]
@@ -66,7 +67,8 @@ public class basicNPC : MonoBehaviour
     [SerializeField, Min(0f)] private float patrolSpeed = 1f;
     [SerializeField, Range(1f, 50f)] private float minPatrolDistance = 1f;
     [SerializeField, Range(1f, 50f)] private float maxPatrolDistance = 50f;
-    [SerializeField, Min(0f)] private float idleDuration = 1f;
+    [SerializeField, Min(0f)] private float minIdleDuration = 2f;
+    [SerializeField, Min(0f), FormerlySerializedAs("idleDuration")] private float maxIdleDuration = 15f;
     [SerializeField] private LayerMask groundLayers = 1 << 6;
     [SerializeField] private Vector2 wallCheckSize = new Vector2(0.2f, 1f);
     [SerializeField, Min(0f)] private float wallCheckDistance = 0.2f;
@@ -102,6 +104,8 @@ public class basicNPC : MonoBehaviour
         patrolStartX = body.position.x;
         minPatrolDistance = Mathf.Clamp(minPatrolDistance, 1f, 50f);
         maxPatrolDistance = Mathf.Clamp(maxPatrolDistance, minPatrolDistance, 50f);
+        minIdleDuration = Mathf.Max(0f, minIdleDuration);
+        maxIdleDuration = Mathf.Max(minIdleDuration, maxIdleDuration);
         patrolDistance = Random.Range(minPatrolDistance, maxPatrolDistance);
 
         if (randomizeTextColor)
@@ -208,22 +212,14 @@ public class basicNPC : MonoBehaviour
         if (isTalking || isNpcConversation)
         {
             body.linearVelocity = new Vector2(0f, body.linearVelocity.y);
-            return;
-        }
-        if(body.linearVelocity.magnitude <= 1)
-        {
             anim.SetBool("IsIdle", true);
-        }
-        else
-        {
-            anim.SetBool("IsIdle", false);
+            return;
         }
 
         if (isIdling)
         {
-            isIdling = true;
-            
             body.linearVelocity = new Vector2(0f, body.linearVelocity.y);
+            anim.SetBool("IsIdle", true);
             idleTimeRemaining -= Time.fixedDeltaTime;
             if (idleTimeRemaining <= 0f)
             {
@@ -244,6 +240,7 @@ public class basicNPC : MonoBehaviour
         }
 
         body.linearVelocity = new Vector2(patrolDirection * patrolSpeed, body.linearVelocity.y);
+        anim.SetBool("IsIdle", Mathf.Abs(body.linearVelocity.x) <= 0.01f);
         UpdateSpriteFacing();
     }
 
@@ -283,8 +280,8 @@ public class basicNPC : MonoBehaviour
     private void ReverseAndIdle()
     {
         patrolDirection *= -1;
-        idleTimeRemaining = idleDuration;
-        isIdling = idleDuration > 0f;
+        idleTimeRemaining = Random.Range(minIdleDuration, maxIdleDuration);
+        isIdling = idleTimeRemaining > 0f;
         UpdateSpriteFacing();
     }
 
