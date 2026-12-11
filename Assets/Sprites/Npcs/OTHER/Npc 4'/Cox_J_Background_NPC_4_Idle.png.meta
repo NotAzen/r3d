@@ -1,19 +1,13 @@
 fileFormatVersion: 2
-guid: 866a2aa1520286645bb28bbc33c7a3f2
+guid: 9e31f20d1112c7d4288b1de115c53d17
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 804219329939861346
-    second: Cox_J_Background_4_Walk_0
+      213: -4962792781280397416
+    second: Cox_J_Background_NPC_4_Idle_0
   - first:
-      213: -7858339836265132379
-    second: Cox_J_Background_4_Walk_1
-  - first:
-      213: -2581205608040067437
-    second: Cox_J_Background_4_Walk_2
-  - first:
-      213: -6721788117490379826
-    second: Cox_J_Background_4_Walk_3
+      213: 2807028815949586505
+    second: Cox_J_Background_NPC_4_Idle_1
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -46,7 +40,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -60,7 +54,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 32
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -84,7 +78,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -135,89 +129,45 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Cox_J_Background_4_Walk_0
+      name: Cox_J_Background_NPC_4_Idle_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 34
-        height: 72
+        width: 18
+        height: 96
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 26f619a3839292b00800000000000000
-      internalID: 804219329939861346
+      spriteID: 897b8e9624e902bb0800000000000000
+      internalID: -4962792781280397416
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Cox_J_Background_4_Walk_1
+      name: Cox_J_Background_NPC_4_Idle_1
       rect:
         serializedVersion: 2
-        x: 85
+        x: 105
         y: 0
-        width: 21
-        height: 75
+        width: 23
+        height: 96
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 5ae8d1fdd8191f290800000000000000
-      internalID: -7858339836265132379
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Cox_J_Background_4_Walk_2
-      rect:
-        serializedVersion: 2
-        x: 157
-        y: 0
-        width: 35
-        height: 73
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 39e8680ec27bd2cd0800000000000000
-      internalID: -2581205608040067437
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Cox_J_Background_4_Walk_3
-      rect:
-        serializedVersion: 2
-        x: 237
-        y: 0
-        width: 19
-        height: 75
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: ec35b89125967b2a0800000000000000
-      internalID: -6721788117490379826
+      spriteID: 940e5f8f5d194f620800000000000000
+      internalID: 2807028815949586505
       vertices: []
       indices: 
       edges: []
@@ -226,7 +176,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 849349a3cfe8b4a42bdadf3ca5d6701b
     internalID: 0
     vertices: []
     indices: 
@@ -234,12 +184,12 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":96.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      Cox_J_Background_4_Walk_0: 804219329939861346
-      Cox_J_Background_4_Walk_1: -7858339836265132379
-      Cox_J_Background_4_Walk_2: -2581205608040067437
-      Cox_J_Background_4_Walk_3: -6721788117490379826
+      Cox_J_Background_NPC_4_Idle_0: -4962792781280397416
+      Cox_J_Background_NPC_4_Idle_1: 2807028815949586505
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
