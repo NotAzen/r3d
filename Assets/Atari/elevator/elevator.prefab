@@ -133,6 +133,7 @@ GameObject:
   - component: {fileID: 3222925236188205348}
   - component: {fileID: 8793128360570149322}
   - component: {fileID: 1296680900812764546}
+  - component: {fileID: 5728825260736625556}
   m_Layer: 0
   m_Name: elevator
   m_TagString: Elevator
@@ -206,8 +207,8 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: -1
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
-  m_Color: {r: 0.69582677, g: 1, b: 0.3537736, a: 1}
+  m_Sprite: {fileID: -231286524, guid: 0a64862f53229c54a8951aeaa93b285d, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -255,7 +256,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1, y: 1}
+    oldSize: {x: 2, y: 3}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -282,7 +283,35 @@ MonoBehaviour:
     accelerationModifier: 100
     positionAcceleration: 0.2
   holdTweenPercentage: 0.99
+  inactiveColors:
+    primaryColor: {r: 0.4433962, g: 0.33826867, b: 0.18195978, a: 1}
+    secondaryColor: {r: 0, g: 0, b: 0, a: 0.5882353}
+  activeColors:
+    primaryColor: {r: 1, g: 0.72347397, b: 0.20392156, a: 1}
+    secondaryColor: {r: 0, g: 0, b: 0, a: 1}
   elevatorFloor: 0
+--- !u!95 &5728825260736625556
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2103759861274677438}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: e2fdb290cf0b6ec4b94b0822d76255b2, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &2569380295579733953
 GameObject:
   m_ObjectHideFlags: 0
@@ -460,7 +489,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 1893301472, guid: cafbee97470fd7a4ba213658227e0e31, type: 3}
+  m_Sprite: {fileID: 6626051464634953487, guid: 132d872070adb66478c2a308f72fb3bb, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1

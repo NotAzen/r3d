@@ -1,7 +1,15 @@
 using System;
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
+
+[Serializable]
+public struct ColorPair
+{
+    public Color primaryColor;
+    public Color secondaryColor;
+}
 
 [Serializable]
 public class ElasticTween
@@ -51,6 +59,7 @@ public enum ElevatorFloor
     One, Two
 }
 
+[RequireComponent(typeof(Animator))]
 public class Elevator : MonoBehaviour, IInteractable
 {
     [Header("Object References")]
@@ -61,6 +70,7 @@ public class Elevator : MonoBehaviour, IInteractable
     private Transform ElevatorDisplay => transform.GetChild(1).GetChild(0);
     private float originalElevatorSize;
     private Transform ButtonGroup => ElevatorDisplay.GetChild(1);
+    private Animator ElevatorAnimator => GetComponent<Animator>();
 
     [Header("Trackers")]
     private bool starting = false;
@@ -73,6 +83,10 @@ public class Elevator : MonoBehaviour, IInteractable
     [SerializeField] private ElasticTween hoverTween = new();
     [SerializeField] private ElasticTween displayTween = new();
     [SerializeField] private float holdTweenPercentage = 0.2f;
+
+    [Header("Colors")]
+    [SerializeField] private ColorPair inactiveColors;
+    [SerializeField] private ColorPair activeColors;
 
     [Header("Elevator Data")]
     [SerializeField] private ElevatorFloor elevatorFloor;
@@ -98,6 +112,8 @@ public class Elevator : MonoBehaviour, IInteractable
         UpdateButtons();
         AnimateHoldBar();
         AnimateDisplays();
+
+        ElevatorAnimator.SetBool("isOpen", hoverTween.Target() == 1);
     }
 
     public void StartInteract(InputAction action)
@@ -121,6 +137,12 @@ public class Elevator : MonoBehaviour, IInteractable
         starting = false;
     }
 
+    [ContextMenu("Lock Second Floor")]
+    private void LockSecondFloor()
+    {
+        secondFloorUnlocked = true;
+    }
+
     [ContextMenu("Unlock Second Floor")]
     private void UnlockSecondFloor()
     {
@@ -132,7 +154,28 @@ public class Elevator : MonoBehaviour, IInteractable
         // unlock button
         ButtonGroup.GetChild(1).GetComponent<Button>().interactable = secondFloorUnlocked;
 
+        for (int i = 0; i < ButtonGroup.childCount; i++)
+        {
+            // button itself
+            Transform button = ButtonGroup.GetChild(i);
 
+            // components
+            Image buttonBG = button.GetComponent<Image>();
+            TextMeshProUGUI buttonText = button.GetComponentInChildren<TextMeshProUGUI>();
+
+            // can interact
+            if (button.GetComponent<Button>().interactable)
+            {
+                buttonBG.color = activeColors.primaryColor;
+                buttonText.color = activeColors.secondaryColor;
+            }
+            // not can interact
+            else
+            {
+                buttonBG.color = inactiveColors.primaryColor;
+                buttonText.color = inactiveColors.secondaryColor;
+            }
+        }
     }
 
     private void AnimateHoldBar()
@@ -197,6 +240,9 @@ public class Elevator : MonoBehaviour, IInteractable
 
     public void TeleportFloor(ElevatorFloor floor)
     {
+        // if its the same floor nothing should happen
+        if (floor == elevatorFloor) return;
+
         foreach (GameObject obj in GameObject.FindGameObjectsWithTag("Elevator"))
         {
             if (obj.GetComponent<Elevator>().elevatorFloor != floor) continue;
