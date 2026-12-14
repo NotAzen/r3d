@@ -13,7 +13,7 @@ public class AdvancedNPC : MonoBehaviour
     public TMP_FontAsset defaultFont;
 
     [Header("Patrol")]
-    // your mom
+
     [SerializeField, Min(0f)] private float patrolSpeed = 1f;
     [SerializeField, Range(1f, 50f)] private float minPatrolDistance = 1f;
     [SerializeField, Range(1f, 50f)] private float maxPatrolDistance = 50f;
@@ -58,6 +58,12 @@ public class AdvancedNPC : MonoBehaviour
         "I am glad you stopped by.",
         "You have helped this place.",
         "Take care, friend."
+    };
+    [SerializeField, TextArea]
+    private string[] goodKarmaConversationResult =
+  {
+       "the item you seek is here"
+        
     };
 
     [Header("Player Choices By Conversation Part")]
@@ -124,6 +130,9 @@ public class AdvancedNPC : MonoBehaviour
     private bool isPlayerChoiceVisible;
     private bool isConversationFinishing;
     private Coroutine finishConversationCoroutine;
+    [SerializeField] private bool isHostile;
+    [SerializeField] private bool isthief;
+    [SerializeField] private bool isCop;
 
     public int Karma
     {
@@ -488,8 +497,14 @@ public class AdvancedNPC : MonoBehaviour
     }
 
     public void GoodEnding()
-    {
-        Debug.Log("Good ending.", this);
+    {  Debug.Log("Good ending.", this);
+        if (isCop) {
+            interactionPrompt.text = goodKarmaConversationResult[Random.Range(0, goodKarmaConversationResult.Length)];
+        SetPromptVisible(true);
+        ShowPlayerChoices(false); 
+        }
+       
+
     }
 
     public void BadEnding()
