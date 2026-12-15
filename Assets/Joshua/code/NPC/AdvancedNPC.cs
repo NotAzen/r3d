@@ -510,6 +510,10 @@ public class AdvancedNPC : MonoBehaviour
     public void BadEnding()
     {
         Debug.Log("Bad ending.", this);
+        if (isCop)
+        {
+            isHostile = true;
+        }
     }
 
     public void NeutralEnding()
