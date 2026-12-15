@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 3808567745787400368}
   - component: {fileID: -2267347545806711455}
   - component: {fileID: -7553131624228001209}
+  - component: {fileID: -6734427738304258513}
   m_Layer: 0
   m_Name: Security_Guy_Idle_0 (1)
   m_TagString: Untagged
@@ -203,6 +204,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e2f79f8590d39ea4eab8740d6f51aac5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AdvancedNPC
+  textDuration: 2
+  defaultFont: {fileID: 0}
   patrolSpeed: 1
   minPatrolDistance: 1
   maxPatrolDistance: 10
@@ -214,3 +217,97 @@ MonoBehaviour:
   wallCheckDistance: 0.2
   groundCheckSize: {x: 0.2, y: 0.15}
   edgeCheckOffset: 0.3
+  interactionPromptText: Press E to interact
+  textColor: {r: 1, g: 1, b: 1, a: 1}
+  promptOffset: 0.25
+  promptScale: 0.25
+  playerChoiceOffset: 0.5
+  copBadEndingRaycastDistance: 12
+  hostileBoxCastSize: {x: 2.5, y: 3}
+  hostileBoxCastDistance: 3
+  hostileEscapeDistance: 1.5
+  karma: 0
+  conversationStarterOptions:
+  - What brings you here?
+  - Could you help me?
+  - We need to talk.
+  badKarmaConversationParts:
+  - I don't trust you.
+  - You have caused trouble.
+  - you done screwed up
+  neutralKarmaConversationParts:
+  - Let's hear what you have to say.
+  - I will keep an open mind.
+  - That is all I needed to know.
+  goodKarmaConversationParts:
+  - I am glad you stopped by.
+  - You have helped this place.
+  - I like your Gusto... wait up a sec
+  goodKarmaConversationResult: []
+  thiefGoodEndingResponse: I need you to pick up a package for me, ill reward you
+  thiefPackageRewardResponse: wow you got it, here is your reward
+  thiefPostRewardResponse: thanks kid
+  copBadEndingResponse: To prison.
+  copEscapeResponse: How did you get out?
+  conversationChoiceSets:
+  - option1Text: Offer to help
+    option1Outcome: 0
+    option2Text: Ask what happened
+    option2Outcome: 1
+    option3Text: Say it is not your problem
+    option3Outcome: 2
+  - option1Text: Promise to make things right
+    option1Outcome: 0
+    option2Text: Ask for more details
+    option2Outcome: 1
+    option3Text: Blame someone else
+    option3Outcome: 2
+  - option1Text: Thank them and agree
+    option1Outcome: 0
+    option2Text: Say you will consider it
+    option2Outcome: 1
+    option3Text: Refuse and walk away
+    option3Outcome: 2
+  canMove: 0
+  Objname: 4
+  elevator: {fileID: 0}
+  isHostile: 0
+  isthief: 0
+  isCop: 1
+  package: {fileID: 0}
+--- !u!58 &-6734427738304258513
+CircleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8014021279536450217}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_Radius: 7

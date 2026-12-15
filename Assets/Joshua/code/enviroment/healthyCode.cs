@@ -4,6 +4,7 @@ public class healthyCode : MonoBehaviour
 {
     public Transform lcp;
     public GameObject player;
+    
 
     [SerializeField] private GameObject healthObj1;
     [SerializeField] private GameObject healthObj2;
