@@ -42,24 +42,24 @@ MonoBehaviour:
     m_Unicode: 65534
     m_GlyphIndex: 0
     m_Scale: 1
-    m_Name: controls_spritesheet_0
+    m_Name: ctrl
   - m_ElementType: 2
     m_Unicode: 65534
     m_GlyphIndex: 1
     m_Scale: 1
-    m_Name: controls_spritesheet_1
+    m_Name: e
   - m_ElementType: 2
     m_Unicode: 65534
     m_GlyphIndex: 2
     m_Scale: 1
-    m_Name: controls_spritesheet_2
+    m_Name: shift
   m_GlyphTable:
   - m_Index: 0
     m_Metrics:
       m_Width: 54
       m_Height: 18
-      m_HorizontalBearingX: -27
-      m_HorizontalBearingY: 9
+      m_HorizontalBearingX: 0
+      m_HorizontalBearingY: 17
       m_HorizontalAdvance: 54
     m_GlyphRect:
       m_X: 0
@@ -74,8 +74,8 @@ MonoBehaviour:
     m_Metrics:
       m_Width: 18
       m_Height: 18
-      m_HorizontalBearingX: -9
-      m_HorizontalBearingY: 9
+      m_HorizontalBearingX: 0
+      m_HorizontalBearingY: 17
       m_HorizontalAdvance: 18
     m_GlyphRect:
       m_X: 0
@@ -90,8 +90,8 @@ MonoBehaviour:
     m_Metrics:
       m_Width: 66
       m_Height: 18
-      m_HorizontalBearingX: -33
-      m_HorizontalBearingY: 9
+      m_HorizontalBearingX: 0
+      m_HorizontalBearingY: 17
       m_HorizontalAdvance: 66
     m_GlyphRect:
       m_X: 0
