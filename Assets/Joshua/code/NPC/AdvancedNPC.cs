@@ -7,6 +7,8 @@ using UnityEngine.Serialization;
 [RequireComponent(typeof(Rigidbody2D), typeof(BoxCollider2D))]
 public class AdvancedNPC : MonoBehaviour
 {
+    private const float CopArrestCooldownSeconds = 5f;
+    private const float ThiefBadEndingCooldownSeconds = 60f;
 
     [Header("Text Options")]
     [SerializeField, Min(0f)] private float textDuration = 2f;
@@ -30,6 +32,10 @@ public class AdvancedNPC : MonoBehaviour
     [SerializeField, Min(0f)] private float promptOffset = 0.25f;
     [SerializeField, Min(0.01f)] private float promptScale = 0.25f;
     [SerializeField, Min(0f)] private float playerChoiceOffset = 0.5f;
+    [SerializeField, Min(0.1f)] private float copBadEndingRaycastDistance = 12f;
+    [SerializeField] private Vector2 hostileBoxCastSize = new Vector2(2.5f, 3f);
+    [SerializeField, Min(0.1f)] private float hostileBoxCastDistance = 3f;
+    [SerializeField, Min(0f)] private float hostileEscapeDistance = 1.5f;
 
     [Header("Conversation")]
     [SerializeField] private int karma;
@@ -62,9 +68,28 @@ public class AdvancedNPC : MonoBehaviour
     [SerializeField, TextArea]
     private string[] goodKarmaConversationResult =
   {
-       "the item you seek is here"
+       "Elevator keycard unlocked."
         
     };
+     private string[] goodKarmaConversationResult1 =
+  {
+       "Do you have my package yet?",
+       "no..",
+       "well get it"
+        
+    };
+    [SerializeField, TextArea]
+    private string thiefGoodEndingResponse = "i need you to retrieve a package for me, i will give you a reward if you do it";
+    [SerializeField, TextArea]
+    private string thiefPackageRewardResponse = "wow you got it, here is your reward";
+    [SerializeField, TextArea]
+    private string thiefPostRewardResponse = "thanks kid";
+    [SerializeField, TextArea]
+    private string thiefBadEndingCooldownResponse = "Go away, I don't wanna talk right now.";
+    [SerializeField, TextArea]
+    private string copBadEndingResponse = "To prison.";
+    [SerializeField, TextArea]
+    private string copEscapeResponse = "How did you get out?";
 
     [Header("Player Choices By Conversation Part")]
     [SerializeField] private ConversationChoiceSet[] conversationChoiceSets =
@@ -130,9 +155,27 @@ public class AdvancedNPC : MonoBehaviour
     private bool isPlayerChoiceVisible;
     private bool isConversationFinishing;
     private Coroutine finishConversationCoroutine;
+    private Coroutine thiefGoodEndingResponseCoroutine;
+    private Coroutine thiefBadEndingResponseCoroutine;
+    private Coroutine copBadEndingCoroutine;
+    private bool isThiefPackageLoopActive;
+    private bool hasThiefGoodEnding;
+    private bool hasReceivedThiefReward;
+    private bool isShowingThiefGoodEndingResponse;
+    private bool hasBeenSentToPrison;
+    private bool isCopPrisonTeleporting;
+    private float nextCopArrestAllowedTime;
+    private float thiefConversationCooldownUntil;
+    private int thiefPackageDialogIndex;
+    private int playerLayerMask;
+    private Transform hostileTargetPlayer;
+    private Vector2 lastPrisonPosition;
+    public Locks Objname;
+    [SerializeField] private Elevator elevator;
     [SerializeField] private bool isHostile;
     [SerializeField] private bool isthief;
     [SerializeField] private bool isCop;
+    [SerializeField] private GameObject package;
 
     public int Karma
     {
@@ -178,6 +221,8 @@ public class AdvancedNPC : MonoBehaviour
 
     private void Awake()
     {
+        package = GameObject.FindGameObjectWithTag("package");
+        playerLayerMask = LayerMask.GetMask("Player");
         body = GetComponent<Rigidbody2D>();
         body.freezeRotation = true;
         spriteRenderer = GetComponent<SpriteRenderer>();
@@ -228,6 +273,129 @@ public class AdvancedNPC : MonoBehaviour
         }
     }
 
+    private bool Reward()
+    {
+        if (isCop)
+        {
+            if (elevator == null)
+            {
+                elevator = FindAnyObjectByType<Elevator>();
+            }
+
+            if (elevator == null)
+            {
+                Debug.LogWarning("Cannot unlock the elevator because no elevator was found.", this);
+                return false;
+            }
+
+            elevator.UnlockFloors(ElevatorFloor.Two);
+            return true;
+        }
+        else if (isthief)
+        {
+            Transform playerTransform = GetPlayerTransform(playersInRange);
+            PlayerMovement playerMovement = playerTransform != null
+                ? playerTransform.GetComponent<PlayerMovement>()
+                : null;
+            if (playerMovement == null)
+            {
+                Debug.LogWarning("Cannot grant the thief reward because the player is unavailable.", this);
+                return false;
+            }
+
+            playerMovement.UnlockAbility(Objname);
+            return true;
+        }
+
+        return false;
+    }
+
+    private void ShowCollectibleTextPopup(string line)
+    {
+        Transform playerTransform = GetPlayerTransform(playersInRange);
+        if (playerTransform == null)
+        {
+            Debug.LogWarning("Cannot show the reward popup because the player is unavailable.", this);
+            return;
+        }
+
+        GameObject canvasObject = GameObject.FindWithTag("npcText");
+        Canvas canvas = canvasObject != null ? canvasObject.GetComponent<Canvas>() : null;
+        if (canvas == null)
+        {
+            Debug.LogWarning("Cannot show the reward popup because the NPC text canvas is unavailable.", this);
+            return;
+        }
+
+        Camera popupCamera = canvas.worldCamera != null ? canvas.worldCamera : Camera.main;
+        if (popupCamera == null)
+        {
+            Debug.LogWarning("Cannot show the reward popup because no camera is available.", this);
+            return;
+        }
+
+        RectTransform canvasRect = canvas.GetComponent<RectTransform>();
+        Vector2 screenPosition = (Vector2)popupCamera.WorldToScreenPoint(playerTransform.position)
+            + Vector2.up * 25f;
+        Camera canvasCamera = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : popupCamera;
+        if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(
+                canvasRect,
+                screenPosition,
+                canvasCamera,
+                out Vector2 canvasPosition))
+        {
+            Debug.LogWarning("Cannot position the reward popup on the NPC text canvas.", this);
+            return;
+        }
+
+        GameObject popupObject = new GameObject(
+            "Collectible Reward Popup",
+            typeof(RectTransform),
+            typeof(CanvasRenderer),
+            typeof(TextMeshProUGUI));
+        popupObject.transform.SetParent(canvas.transform, false);
+
+        TextMeshProUGUI popupText = popupObject.GetComponent<TextMeshProUGUI>();
+        popupText.font = defaultFont != null ? defaultFont : TMP_Settings.defaultFontAsset;
+        popupText.fontSize = 50f;
+        popupText.alignment = TextAlignmentOptions.Center;
+        popupText.raycastTarget = false;
+        popupText.text = line;
+        popupText.color = textColor;
+
+        RectTransform popupRect = popupText.rectTransform;
+        popupRect.anchorMin = Vector2.one * 0.5f;
+        popupRect.anchorMax = Vector2.one * 0.5f;
+        popupRect.pivot = Vector2.one * 0.5f;
+        popupRect.sizeDelta = new Vector2(800f, 160f);
+        popupRect.anchoredPosition = canvasPosition;
+        StartCoroutine(AnimateCollectibleTextPopup(popupText));
+    }
+
+    private IEnumerator AnimateCollectibleTextPopup(TextMeshProUGUI popupText)
+    {
+        RectTransform popupRect = popupText.rectTransform;
+        Vector2 startPosition = popupRect.anchoredPosition;
+        Color popupColor = popupText.color;
+        float duration = Mathf.Max(0.01f, textDuration);
+        float elapsed = 0f;
+
+        while (elapsed < duration)
+        {
+            elapsed += Time.deltaTime;
+            float progress = Mathf.Clamp01(elapsed / duration);
+            popupRect.anchoredPosition = startPosition + Vector2.up * (10f * progress);
+            popupColor.a = textColor.a * (1f - progress);
+            popupText.color = popupColor;
+            yield return null;
+        }
+
+        if (popupText != null)
+        {
+            Destroy(popupText.gameObject);
+        }
+    }
+
     private void OnInteract(InputAction.CallbackContext context)
     {
         if (!context.performed || playersInRange.Count == 0)
@@ -244,11 +412,116 @@ public class AdvancedNPC : MonoBehaviour
             return;
         }
 
+        if (isShowingThiefGoodEndingResponse)
+        {
+            return;
+        }
+
+        if (isthief && Time.time < thiefConversationCooldownUntil)
+        {
+            ShowThiefBadEndingCooldownResponse();
+            return;
+        }
+
+        if (HandleThiefPackageInteraction())
+        {
+            return;
+        }
+
         Transform player = GetPlayerTransform(playersInRange);
         if (player != null)
         {
             StartConversation(player);
         }
+    }
+
+    private bool HandleThiefPackageInteraction()
+    {
+        if (hasReceivedThiefReward)
+        {
+            interactionPrompt.text = thiefPostRewardResponse;
+            SetPromptVisible(true);
+            ShowPlayerChoices(false);
+            return true;
+        }
+
+        if (!hasThiefGoodEnding && !isThiefPackageLoopActive)
+        {
+            return false;
+        }
+
+        if (package == null)
+        {
+            CompleteThiefPackageReward();
+            return true;
+        }
+
+        if (goodKarmaConversationResult1 == null || goodKarmaConversationResult1.Length == 0)
+        {
+            Debug.LogWarning("The thief package dialogue is not configured.", this);
+            return true;
+        }
+
+        if (!isThiefPackageLoopActive)
+        {
+            isThiefPackageLoopActive = true;
+            thiefPackageDialogIndex = 0;
+        }
+        else
+        {
+            thiefPackageDialogIndex = thiefPackageDialogIndex >= goodKarmaConversationResult1.Length - 1
+                ? 0
+                : thiefPackageDialogIndex + 1;
+        }
+
+        interactionPrompt.text = goodKarmaConversationResult1[thiefPackageDialogIndex];
+        SetPromptVisible(true);
+        ShowPlayerChoices(false);
+        return true;
+    }
+
+    private void CompleteThiefPackageReward()
+    {
+        isThiefPackageLoopActive = false;
+        if (hasReceivedThiefReward || !Reward())
+        {
+            return;
+        }
+
+        hasReceivedThiefReward = true;
+        interactionPrompt.text = thiefPackageRewardResponse;
+        SetPromptVisible(true);
+        ShowPlayerChoices(false);
+        ShowCollectibleTextPopup("Cookie Bomb Unlocked!");
+    }
+
+    private void ShowThiefBadEndingCooldownResponse()
+    {
+        interactionPrompt.text = thiefBadEndingCooldownResponse;
+        SetPromptVisible(true);
+        ShowPlayerChoices(false);
+
+        if (thiefBadEndingResponseCoroutine != null)
+        {
+            StopCoroutine(thiefBadEndingResponseCoroutine);
+        }
+        thiefBadEndingResponseCoroutine = StartCoroutine(ClearThiefBadEndingCooldownResponse());
+    }
+
+    private IEnumerator ClearThiefBadEndingCooldownResponse()
+    {
+        yield return new WaitForSeconds(textDuration);
+
+        if (!isConversationActive
+            && !isShowingThiefGoodEndingResponse
+            && interactionPrompt != null
+            && interactionPrompt.text == thiefBadEndingCooldownResponse)
+        {
+            interactionPrompt.text = interactionPromptText;
+            SetPromptVisible(false);
+        }
+
+        thiefBadEndingResponseCoroutine = null;
     }
 
     private void OnChoice1(InputAction.CallbackContext context)
@@ -409,15 +682,6 @@ public class AdvancedNPC : MonoBehaviour
         }
 
         karma += karmaChange;
-        if (outcome == KarmaOutcome.Bad)
-        {
-            Debug.Log("Bad karma choice selected.", this);
-        }
-        else if (outcome == KarmaOutcome.Neutral)
-        {
-            Debug.Log("Neutral karma choice selected.", this);
-        }
-
         string[] parts = karma < 0
             ? badKarmaConversationParts
             : karma > 0
@@ -458,9 +722,20 @@ public class AdvancedNPC : MonoBehaviour
         EndConversation();
     }
 
+    private IEnumerator ShowThiefGoodEndingResponse()
+    {
+        yield return new WaitForSeconds(textDuration);
+        interactionPrompt.text = interactionPromptText;
+        isShowingThiefGoodEndingResponse = false;
+        thiefGoodEndingResponseCoroutine = null;
+    }
+
     private void EndConversation()
     {
         bool wasConversationActive = isConversationActive;
+        Transform conversationPlayer = interactingPlayer != null
+            ? interactingPlayer
+            : GetPlayerTransform(playersInRange);
         isConversationActive = false;
         isConversationFinishing = false;
         conversationPartIndex = 0;
@@ -484,7 +759,7 @@ public class AdvancedNPC : MonoBehaviour
 
         if (karma < 0)
         {
-            BadEnding();
+            BadEnding(conversationPlayer);
         }
         else if (karma > 0)
         {
@@ -497,24 +772,198 @@ public class AdvancedNPC : MonoBehaviour
     }
 
     public void GoodEnding()
-    {  Debug.Log("Good ending.", this);
-        if (isCop) {
-            interactionPrompt.text = goodKarmaConversationResult[Random.Range(0, goodKarmaConversationResult.Length)];
-        SetPromptVisible(true);
-        ShowPlayerChoices(false); 
-        }
-       
+    {
+        if (isCop)
+        {
+            if (Reward())
+            {
+                interactionPrompt.text = goodKarmaConversationResult[0];
+                SetPromptVisible(true);
+                ShowPlayerChoices(false);
+                ShowCollectibleTextPopup("Elevator Keycard Acquired!");
+            }
 
+        }
+        if (isthief)
+        {
+            if (package == null)
+            {
+                hasThiefGoodEnding = true;
+                CompleteThiefPackageReward();
+            }
+            else
+            {
+                hasThiefGoodEnding = true;
+                isThiefPackageLoopActive = false;
+                isShowingThiefGoodEndingResponse = true;
+                thiefPackageDialogIndex = -1;
+                interactionPrompt.text = thiefGoodEndingResponse;
+                SetPromptVisible(true);
+                ShowPlayerChoices(false);
+                if (thiefGoodEndingResponseCoroutine != null)
+                {
+                    StopCoroutine(thiefGoodEndingResponseCoroutine);
+                }
+                thiefGoodEndingResponseCoroutine = StartCoroutine(ShowThiefGoodEndingResponse());
+            }
+        }
     }
 
     public void BadEnding()
     {
-        Debug.Log("Bad ending.", this);
+        Transform player = interactingPlayer != null
+            ? interactingPlayer
+            : GetPlayerTransform(playersInRange);
+        BadEnding(player);
+    }
+
+    private void BadEnding(Transform player)
+    {
+        if (isCop)
+        {
+            isHostile = true;
+            if (isCopPrisonTeleporting || Time.realtimeSinceStartup < nextCopArrestAllowedTime)
+            {
+                return;
+            }
+        }
+        else if (isthief)
+        {
+            thiefConversationCooldownUntil = Time.time + ThiefBadEndingCooldownSeconds;
+            return;
+        }
+
+        if (!isHostile)
+        {
+            return;
+        }
+
+        if (player == null)
+        {
+            Debug.LogWarning("Cannot send the cop's target to prison because the player is unavailable.", this);
+            return;
+        }
+
+        GameObject prisonObject = GameObject.FindGameObjectWithTag("prison");
+        if (prisonObject == null)
+        {
+            Debug.LogWarning("Cannot send the cop's target to prison because no prison object was found.", this);
+            return;
+        }
+
+        Bounds npcBounds = spriteRenderer != null
+            ? spriteRenderer.bounds
+            : new Bounds(transform.position, Vector3.zero);
+        Vector2 rayOrigin = npcBounds.center;
+        Vector2 directionToPlayer = (Vector2)player.position - rayOrigin;
+        if (Mathf.Abs(directionToPlayer.x) > Mathf.Epsilon)
+        {
+            patrolDirection = directionToPlayer.x > 0f ? 1 : -1;
+            UpdateSpriteFacing();
+        }
+
+        Vector2 rayDirection = directionToPlayer.sqrMagnitude > Mathf.Epsilon
+            ? directionToPlayer.normalized
+            : Vector2.right * patrolDirection;
+        RaycastHit2D hit = Physics2D.Raycast(
+            rayOrigin,
+            rayDirection,
+            copBadEndingRaycastDistance,
+            playerLayerMask);
+        Transform hitPlayer = hit.collider != null ? FindPlayerRoot(hit.collider.transform) : null;
+        if (hitPlayer != player)
+        {
+            Debug.LogWarning("The cop's bad-ending ray did not hit the player.", this);
+            return;
+        }
+
+        canMove = true;
+        DisableInteractionTriggers();
+        playersInRange.Clear();
+        hostileTargetPlayer = player;
+        interactionPrompt.text = copBadEndingResponse;
+        SetPromptVisible(true);
+        ShowPlayerChoices(false);
+
+        PlayerMovement playerMovement = player.GetComponent<PlayerMovement>();
+
+        if (copBadEndingCoroutine != null)
+        {
+            StopCoroutine(copBadEndingCoroutine);
+        }
+        isCopPrisonTeleporting = true;
+        copBadEndingCoroutine = StartCoroutine(
+            
+            TeleportPlayerToPrison(player, playerMovement, prisonObject.transform));
+    }
+
+    private void DisableInteractionTriggers()
+    {
+        foreach (Collider2D npcCollider in GetComponents<Collider2D>())
+        {
+            if (npcCollider.isTrigger)
+            {
+                npcCollider.enabled = false;
+            }
+        }
+    }
+
+    private IEnumerator TeleportPlayerToPrison(
+        Transform player,
+        PlayerMovement playerMovement,
+        Transform prison)
+    {
+        yield return new WaitForSecondsRealtime(1f);
+
+        if (player == null || prison == null)
+        {
+            Debug.LogWarning("Cannot complete the prison teleport because the player or prison object is unavailable.", this);
+            if (playerMovement != null)
+            {
+                playerMovement.EnableMovement();
+            }
+            interactionPrompt.text = interactionPromptText;
+            SetPromptVisible(false);
+            isCopPrisonTeleporting = false;
+            copBadEndingCoroutine = null;
+            yield break;
+        }
+
+        if (playerMovement != null)
+        {
+            playerMovement.DisableMovement();
+        }
+
+        Rigidbody2D playerBody = player.GetComponent<Rigidbody2D>();
+        if (playerBody != null)
+        {
+            playerBody.position = prison.position;
+            playerBody.linearVelocity = Vector2.zero;
+        }
+        else
+        {
+            player.position = prison.position;
+        }
+
+        if (playerMovement != null)
+        {
+            playerMovement.EnableMovement();
+        }
+
+        hostileTargetPlayer = player;
+        lastPrisonPosition = prison.position;
+        hasBeenSentToPrison = true;
+        nextCopArrestAllowedTime = Time.realtimeSinceStartup + CopArrestCooldownSeconds;
+
+        yield return new WaitForSeconds(textDuration);
+        interactionPrompt.text = interactionPromptText;
+        SetPromptVisible(false);
+        isCopPrisonTeleporting = false;
+        copBadEndingCoroutine = null;
     }
 
     public void NeutralEnding()
     {
-        Debug.Log("Neutral ending.", this);
     }
 
     private void ShowPlayerChoices(bool visible)
@@ -625,6 +1074,11 @@ public class AdvancedNPC : MonoBehaviour
 
     private void FixedUpdate()
     {
+        if (isCop && isHostile)
+        {
+            CheckForEscapedPlayer();
+        }
+
         if (!canMove)
         {
             body.linearVelocity = new Vector2(0f, body.linearVelocity.y);
@@ -653,6 +1107,56 @@ public class AdvancedNPC : MonoBehaviour
         body.linearVelocity = new Vector2(patrolDirection * patrolSpeed, body.linearVelocity.y);
         UpdateSpriteFacing();
     }
+
+    private void CheckForEscapedPlayer()
+    {
+        if (!hasBeenSentToPrison
+            || isCopPrisonTeleporting
+            || Time.realtimeSinceStartup < nextCopArrestAllowedTime
+            || hostileTargetPlayer == null
+            || Vector2.Distance(hostileTargetPlayer.position, lastPrisonPosition) <= hostileEscapeDistance)
+        {
+            return;
+        }
+
+        Vector2 direction = Vector2.right * patrolDirection;
+        Bounds npcBounds = spriteRenderer != null
+            ? spriteRenderer.bounds
+            : new Bounds(transform.position, Vector3.zero);
+        Vector2 castOrigin = (Vector2)npcBounds.center
+            + direction * (npcBounds.extents.x + hostileBoxCastSize.x * 0.5f);
+        RaycastHit2D hit = Physics2D.BoxCast(
+            castOrigin,
+            hostileBoxCastSize,
+            0f,
+            direction,
+            hostileBoxCastDistance,
+            playerLayerMask);
+        Transform player = hit.collider != null ? FindPlayerRoot(hit.collider.transform) : null;
+        if (player == null)
+        {
+            return;
+        }
+
+        GameObject prisonObject = GameObject.FindGameObjectWithTag("prison");
+        if (prisonObject == null)
+        {
+            return;
+        }
+
+        hostileTargetPlayer = player;
+        isCopPrisonTeleporting = true;
+        interactionPrompt.text = copEscapeResponse;
+        SetPromptVisible(true);
+        ShowPlayerChoices(false);
+
+        PlayerMovement playerMovement = player.GetComponent<PlayerMovement>();
+
+        copBadEndingCoroutine = StartCoroutine(
+            
+            TeleportPlayerToPrison(player, playerMovement, prisonObject.transform));
+    }
+
     private bool HasWallAhead()
     {
         Vector2 origin = GetCheckOrigin();

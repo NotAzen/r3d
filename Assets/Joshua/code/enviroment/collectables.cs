@@ -70,7 +70,11 @@ public class collectables : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Player"))
         {
-            PM.UnlockAbility(Objname);
+            if (!gameObject.CompareTag("package"))
+            {
+                PM.UnlockAbility(Objname);
+            }
+
             if (amountint <= 0)
             {
                 ShowText(collectText);

@@ -77,7 +77,7 @@ public class Elevator : MonoBehaviour, IInteractable
     private InputAction action;
     private bool inInteraction = false;
     private bool recentlyExited = false;
-    private static bool secondFloorUnlocked;
+    private static bool secondFloorUnlocked = false;
 
     [Header("Tweens")]
     [SerializeField] private ElasticTween hoverTween = new();
@@ -255,5 +255,9 @@ public class Elevator : MonoBehaviour, IInteractable
 
     public void UnlockFloors(ElevatorFloor floor)
     {
+        if (floor == ElevatorFloor.Two)
+        {
+            secondFloorUnlocked = true;
+        }
     }
 }

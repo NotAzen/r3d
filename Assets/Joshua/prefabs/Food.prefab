@@ -10,7 +10,6 @@ GameObject:
   m_Component:
   - component: {fileID: 7131187705867206365}
   - component: {fileID: 3132161687643069241}
-  - component: {fileID: 1813708608845692336}
   - component: {fileID: 6544491446859806843}
   m_Layer: 0
   m_Name: Food
@@ -95,19 +94,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
---- !u!114 &1813708608845692336
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2513992265699340418}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2dba05887b02add4b88ad6b92d7bcd1b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::collectables
-  Objname: 0
 --- !u!61 &6544491446859806843
 BoxCollider2D:
   m_ObjectHideFlags: 0
