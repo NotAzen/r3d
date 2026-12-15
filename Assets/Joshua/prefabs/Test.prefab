@@ -267,7 +267,8 @@ MonoBehaviour:
   wallCheckDistance: 0.2
   groundCheckSize: {x: 0.2, y: 0.15}
   edgeCheckOffset: 0.2
-  defaultFont: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  defaultFont: {fileID: 11400000, guid: ed2ae0507f6b2e44e87905b9753aba6c, type: 2}
+  defaultSpriteAsset: {fileID: 11400000, guid: a2433b9ffc45acb4195a9e22231ae09e, type: 2}
 --- !u!58 &1330721066714190877
 CircleCollider2D:
   m_ObjectHideFlags: 0

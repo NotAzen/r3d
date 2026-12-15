@@ -92,6 +92,7 @@ public class basicNPC : MonoBehaviour
     private Camera worldCamera;
     private RectTransform canvasRect;
     public TMP_FontAsset defaultFont;
+    public TMP_SpriteAsset defaultSpriteAsset;
     private Animator anim;
   
     private void Awake()
@@ -330,6 +331,7 @@ public class basicNPC : MonoBehaviour
         text.raycastTarget = false;
         text.text = line;
         text.color = textColor;
+        text.spriteAsset = defaultSpriteAsset;
         RectTransform textRect = text.rectTransform;
         textRect.anchorMin = Vector2.one * 0.5f;
         textRect.anchorMax = Vector2.one * 0.5f;
