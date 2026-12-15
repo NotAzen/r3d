@@ -133,7 +133,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2dba05887b02add4b88ad6b92d7bcd1b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::collectables
-  collectText: 'Dash Unlocked: SHIFT'
+  collectText: 'Dash Unlocked: <sprite name="shift">'
   randomizeTextColor: 0
   textColor: {r: 1, g: 1, b: 1, a: 1}
   fontSize: 50
@@ -147,5 +147,6 @@ MonoBehaviour:
   amplitude: 0.25
   frequency: 1
   defaultFont: {fileID: 0}
+  defaultSpriteAsset: {fileID: 0}
   ps: {fileID: 0}
-  Objname: 0
+  Objname: 3

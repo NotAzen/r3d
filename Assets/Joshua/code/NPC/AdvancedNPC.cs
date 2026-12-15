@@ -13,6 +13,7 @@ public class AdvancedNPC : MonoBehaviour
     [Header("Text Options")]
     [SerializeField, Min(0f)] private float textDuration = 2f;
     public TMP_FontAsset defaultFont;
+    public TMP_SpriteAsset defaultSpriteAsset;
 
     [Header("Patrol")]
 
@@ -236,6 +237,7 @@ public class AdvancedNPC : MonoBehaviour
         if (defaultFont != null && interactionPrompt != null)
         {
             interactionPrompt.font = defaultFont;
+            interactionPrompt.spriteAsset = defaultSpriteAsset;
         }
         else
         {
@@ -492,7 +494,7 @@ public class AdvancedNPC : MonoBehaviour
         interactionPrompt.text = thiefPackageRewardResponse;
         SetPromptVisible(true);
         ShowPlayerChoices(false);
-        ShowCollectibleTextPopup("Cookie Bomb Unlocked!");
+        ShowCollectibleTextPopup("Cookie Bomb Unlocked");
     }
 
     private void ShowThiefBadEndingCooldownResponse()

@@ -30,6 +30,7 @@ public class collectables : MonoBehaviour
     private Camera worldCamera;
     private RectTransform canvasRect;
     public TMP_FontAsset defaultFont;
+    public TMP_SpriteAsset defaultSpriteAsset;
     private int amountint;
     public ParticleSystem ps;
     //--------------------------------------------------------
@@ -107,6 +108,7 @@ public class collectables : MonoBehaviour
         text.raycastTarget = false;
         text.text = line;
         text.color = textColor;
+        text.spriteAsset = defaultSpriteAsset;
         RectTransform textRect = text.rectTransform;
         textRect.anchorMin = Vector2.one * 0.5f;
         textRect.anchorMax = Vector2.one * 0.5f;

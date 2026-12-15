@@ -135,89 +135,89 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: 875dac11-850f-43f4-9fa5-c648805c8aa8_0
+      name: Thief_Idle_0
       rect:
         serializedVersion: 2
         x: 6
-        y: 2
-        width: 43
-        height: 90
+        y: 3
+        width: 42
+        height: 93
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 8e03c69cc1c43c350800000000000000
-      internalID: 6035751612128702696
+      spriteID: 1d681fba90c3bb4429bb5d52d78ed376
+      internalID: 951367395
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: 875dac11-850f-43f4-9fa5-c648805c8aa8_1
+      name: Thief_Idle_1
       rect:
         serializedVersion: 2
-        x: 73
-        y: 2
-        width: 44
-        height: 91
+        x: 74
+        y: 3
+        width: 37
+        height: 93
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: d1a260d569d62ea50800000000000000
-      internalID: 6548917300723329565
+      spriteID: 6a20acbd853942e47b5ae724cc7784fd
+      internalID: 633627705
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: 875dac11-850f-43f4-9fa5-c648805c8aa8_2
+      name: Thief_Idle_2
       rect:
         serializedVersion: 2
-        x: 139
-        y: 2
-        width: 43
-        height: 90
+        x: 140
+        y: 3
+        width: 41
+        height: 93
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 5b4b0e7a4a1880650800000000000000
-      internalID: 6199347431266628789
+      spriteID: 2bb118842b70a434d95ea566fc044996
+      internalID: -876214962
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: 875dac11-850f-43f4-9fa5-c648805c8aa8_3
+      name: Thief_Idle_3
       rect:
         serializedVersion: 2
         x: 195
-        y: 2
-        width: 43
-        height: 87
+        y: 3
+        width: 42
+        height: 93
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 021e8da7e1cf2da70800000000000000
-      internalID: 8850413425576698144
+      spriteID: 51156eda48d1b134d9d669426b330c03
+      internalID: -1964251094
       vertices: []
       indices: 
       edges: []
@@ -226,7 +226,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 12d329294eba25749a8a26bde1a854cc
     internalID: 0
     vertices: []
     indices: 
@@ -234,12 +234,14 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":96.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      875dac11-850f-43f4-9fa5-c648805c8aa8_0: 6035751612128702696
-      875dac11-850f-43f4-9fa5-c648805c8aa8_1: 6548917300723329565
-      875dac11-850f-43f4-9fa5-c648805c8aa8_2: 6199347431266628789
-      875dac11-850f-43f4-9fa5-c648805c8aa8_3: 8850413425576698144
+      Thief_Idle_0: 951367395
+      Thief_Idle_1: 633627705
+      Thief_Idle_2: -876214962
+      Thief_Idle_3: -1964251094
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
