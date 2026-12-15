@@ -111,5 +111,41 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2513992265699340418, guid: 129b0cac385bccd4c8a6bcb74c0ca614, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: -3872954113497216242}
   m_SourcePrefab: {fileID: 100100000, guid: 129b0cac385bccd4c8a6bcb74c0ca614, type: 3}
+--- !u!1 &7625048328142417804 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2513992265699340418, guid: 129b0cac385bccd4c8a6bcb74c0ca614, type: 3}
+  m_PrefabInstance: {fileID: 5418643627390525198}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &-3872954113497216242
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7625048328142417804}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2dba05887b02add4b88ad6b92d7bcd1b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::collectables
+  collectText: 'Dash Unlocked: SHIFT'
+  randomizeTextColor: 0
+  textColor: {r: 1, g: 1, b: 1, a: 1}
+  fontSize: 50
+  textDuration: 2
+  floatHeight: 10
+  spawnWobbleDuration: 1
+  spawnWobbleHeight: 1
+  spawnWobbleRotation: 4
+  spawnWobbleFrequency: 2
+  speed: 2
+  amplitude: 0.25
+  frequency: 1
+  defaultFont: {fileID: 0}
+  ps: {fileID: 0}
+  Objname: 0

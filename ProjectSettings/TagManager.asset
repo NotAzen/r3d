@@ -10,6 +10,8 @@ TagManager:
   - Elevator
   - npcText
   - Destructible
+  - package
+  - prison
   layers:
   - Default
   - TransparentFX
