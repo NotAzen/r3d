@@ -16,6 +16,106 @@ PrefabInstance:
       propertyPath: isthief
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: -7553131624228001209, guid: 0fcabe1a7120efb4aa4e4ae763d2101b, type: 3}
+      propertyPath: thiefGoodEndingResponse
+      value: I'll make it worth your while if you get it back to me.
+      objectReference: {fileID: 0}
+    - target: {fileID: -7553131624228001209, guid: 0fcabe1a7120efb4aa4e4ae763d2101b, type: 3}
+      propertyPath: thiefPostRewardResponse
+      value: Thanks kid, time to make some changes around here...
+      objectReference: {fileID: 0}
+    - target: {fileID: -7553131624228001209, guid: 0fcabe1a7120efb4aa4e4ae763d2101b, type: 3}
+      propertyPath: thiefPackageRewardResponse
+      value: Wow you got it, here's your reward, you've been looking for those weird
+        foods right?
+      objectReference: {fileID: 0}
+    - target: {fileID: -7553131624228001209, guid: 0fcabe1a7120efb4aa4e4ae763d2101b, type: 3}
+      propertyPath: 'badKarmaConversationParts.Array.data[0]'
+      value: Hey you don't gotta be like that. You got some time?
+      objectReference: {fileID: 0}
+    - target: {fileID: -7553131624228001209, guid: 0fcabe1a7120efb4aa4e4ae763d2101b, type: 3}
+      propertyPath: 'badKarmaConversationParts.Array.data[1]'
+      value: Not cool, kid. Anyyyyways, I've got a task for you! Theres a box in
+        the upper level I need.
+      objectReference: {fileID: 0}
+    - target: {fileID: -7553131624228001209, guid: 0fcabe1a7120efb4aa4e4ae763d2101b, type: 3}
+      propertyPath: 'badKarmaConversationParts.Array.data[2]'
+      value: Come back when you learn some manners, you punk!
+      objectReference: {fileID: 0}
+    - target: {fileID: -7553131624228001209, guid: 0fcabe1a7120efb4aa4e4ae763d2101b, type: 3}
+      propertyPath: 'conversationStarterOptions.Array.data[0]'
+      value: Hey kid, saw you fell from the sky, how're you feelin'?
+      objectReference: {fileID: 0}
+    - target: {fileID: -7553131624228001209, guid: 0fcabe1a7120efb4aa4e4ae763d2101b, type: 3}
+      propertyPath: 'conversationStarterOptions.Array.data[1]'
+      value: Yo, over here kid!
+      objectReference: {fileID: 0}
+    - target: {fileID: -7553131624228001209, guid: 0fcabe1a7120efb4aa4e4ae763d2101b, type: 3}
+      propertyPath: 'conversationStarterOptions.Array.data[2]'
+      value: Hey kid I've got something for you if you ain't busy
+      objectReference: {fileID: 0}
+    - target: {fileID: -7553131624228001209, guid: 0fcabe1a7120efb4aa4e4ae763d2101b, type: 3}
+      propertyPath: 'goodKarmaConversationParts.Array.data[0]'
+      value: That's the spirit! Can you do something for me?
+      objectReference: {fileID: 0}
+    - target: {fileID: -7553131624228001209, guid: 0fcabe1a7120efb4aa4e4ae763d2101b, type: 3}
+      propertyPath: 'goodKarmaConversationParts.Array.data[1]'
+      value: Just fetch something for me, a box from the upper level, it'll be our
+        little secret ;)
+      objectReference: {fileID: 0}
+    - target: {fileID: -7553131624228001209, guid: 0fcabe1a7120efb4aa4e4ae763d2101b, type: 3}
+      propertyPath: 'goodKarmaConversationParts.Array.data[2]'
+      value: Yay come back once you've got it
+      objectReference: {fileID: 0}
+    - target: {fileID: -7553131624228001209, guid: 0fcabe1a7120efb4aa4e4ae763d2101b, type: 3}
+      propertyPath: 'neutralKarmaConversationParts.Array.data[0]'
+      value: Got some time?
+      objectReference: {fileID: 0}
+    - target: {fileID: -7553131624228001209, guid: 0fcabe1a7120efb4aa4e4ae763d2101b, type: 3}
+      propertyPath: 'neutralKarmaConversationParts.Array.data[1]'
+      value: It's simple, just pick up a box for me from the upper level, I can't
+        go up there right now but you should be able to slip right by.
+      objectReference: {fileID: 0}
+    - target: {fileID: -7553131624228001209, guid: 0fcabe1a7120efb4aa4e4ae763d2101b, type: 3}
+      propertyPath: 'neutralKarmaConversationParts.Array.data[2]'
+      value: Alright, swing by whenever you can.
+      objectReference: {fileID: 0}
+    - target: {fileID: -7553131624228001209, guid: 0fcabe1a7120efb4aa4e4ae763d2101b, type: 3}
+      propertyPath: conversationChoiceSets.Array.data[0].option1Text
+      value: Whattcha need?
+      objectReference: {fileID: 0}
+    - target: {fileID: -7553131624228001209, guid: 0fcabe1a7120efb4aa4e4ae763d2101b, type: 3}
+      propertyPath: conversationChoiceSets.Array.data[0].option2Text
+      value: Hiya
+      objectReference: {fileID: 0}
+    - target: {fileID: -7553131624228001209, guid: 0fcabe1a7120efb4aa4e4ae763d2101b, type: 3}
+      propertyPath: conversationChoiceSets.Array.data[0].option3Text
+      value: My mom said I shouldn't talk to strangers
+      objectReference: {fileID: 0}
+    - target: {fileID: -7553131624228001209, guid: 0fcabe1a7120efb4aa4e4ae763d2101b, type: 3}
+      propertyPath: conversationChoiceSets.Array.data[1].option1Text
+      value: Yeah what is it?
+      objectReference: {fileID: 0}
+    - target: {fileID: -7553131624228001209, guid: 0fcabe1a7120efb4aa4e4ae763d2101b, type: 3}
+      propertyPath: conversationChoiceSets.Array.data[1].option2Text
+      value: Uhhhh depends on what you need
+      objectReference: {fileID: 0}
+    - target: {fileID: -7553131624228001209, guid: 0fcabe1a7120efb4aa4e4ae763d2101b, type: 3}
+      propertyPath: conversationChoiceSets.Array.data[1].option3Text
+      value: I still shouldn't talk to strangers
+      objectReference: {fileID: 0}
+    - target: {fileID: -7553131624228001209, guid: 0fcabe1a7120efb4aa4e4ae763d2101b, type: 3}
+      propertyPath: conversationChoiceSets.Array.data[2].option1Text
+      value: Sounds Good
+      objectReference: {fileID: 0}
+    - target: {fileID: -7553131624228001209, guid: 0fcabe1a7120efb4aa4e4ae763d2101b, type: 3}
+      propertyPath: conversationChoiceSets.Array.data[2].option2Text
+      value: Hmmm I don't know...
+      objectReference: {fileID: 0}
+    - target: {fileID: -7553131624228001209, guid: 0fcabe1a7120efb4aa4e4ae763d2101b, type: 3}
+      propertyPath: conversationChoiceSets.Array.data[2].option3Text
+      value: NOOOO STRANGER DANGER STRANGER DANGER!!!
+      objectReference: {fileID: 0}
     - target: {fileID: -2267347545806711455, guid: 0fcabe1a7120efb4aa4e4ae763d2101b, type: 3}
       propertyPath: m_Offset.y
       value: 0.0555
@@ -42,11 +142,11 @@ PrefabInstance:
       objectReference: {fileID: 9100000, guid: bc1063b01f9b86b48aced451ba59b26a, type: 2}
     - target: {fileID: 2401939052871157907, guid: 0fcabe1a7120efb4aa4e4ae763d2101b, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 91.77732
+      value: 14.36
       objectReference: {fileID: 0}
     - target: {fileID: 2401939052871157907, guid: 0fcabe1a7120efb4aa4e4ae763d2101b, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 2.44
+      value: 24.59
       objectReference: {fileID: 0}
     - target: {fileID: 2401939052871157907, guid: 0fcabe1a7120efb4aa4e4ae763d2101b, type: 3}
       propertyPath: m_LocalPosition.z
@@ -84,6 +184,10 @@ PrefabInstance:
       propertyPath: m_Controller
       value: 
       objectReference: {fileID: 9100000, guid: bc1063b01f9b86b48aced451ba59b26a, type: 2}
+    - target: {fileID: 7011439974371592512, guid: 0fcabe1a7120efb4aa4e4ae763d2101b, type: 3}
+      propertyPath: m_FlipX
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7011439974371592512, guid: 0fcabe1a7120efb4aa4e4ae763d2101b, type: 3}
       propertyPath: m_Size.x
       value: 1.3125
