@@ -185,7 +185,9 @@ public class AdvancedNPC : MonoBehaviour
     [SerializeField] private bool isHostile;
     [SerializeField] private bool isthief;
     [SerializeField] private bool isCop;
+    private Animator anim;
     [SerializeField] private GameObject package;
+    private Rigidbody2D rb;
     private int Rewardint = 0;
 
     public int Karma
@@ -232,6 +234,8 @@ public class AdvancedNPC : MonoBehaviour
 
     private void Awake()
     {
+        rb = GetComponent<Rigidbody2D>();
+        anim = GetComponent<Animator>();
         package = GameObject.FindGameObjectWithTag("package");
         playerLayerMask = LayerMask.GetMask("Player");
         body = GetComponent<Rigidbody2D>();
@@ -407,7 +411,17 @@ public class AdvancedNPC : MonoBehaviour
             Destroy(popupText.gameObject);
         }
     }
+    void Update()
+    {
+     
+        bool isMoving = rb.linearVelocity.sqrMagnitude > 0.1f;
 
+        if (isMoving)
+        {
+            Debug.Log("Object is moving!");
+            anim.SetBool("IsIdle", false);
+        }
+    }
     private void OnInteract(InputAction.CallbackContext context)
     {
         if (!context.performed || playersInRange.Count == 0)

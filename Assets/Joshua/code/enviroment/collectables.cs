@@ -33,6 +33,7 @@ public class collectables : MonoBehaviour
     public TMP_SpriteAsset defaultSpriteAsset;
     private int amountint;
     public ParticleSystem ps;
+    [SerializeField] private Elevator elevator;
     //--------------------------------------------------------
 
     private PlayerMovement PM;
@@ -74,6 +75,11 @@ public class collectables : MonoBehaviour
             if (!gameObject.CompareTag("package"))
             {
                 PM.UnlockAbility(Objname);
+            }
+            if (gameObject.CompareTag("Key"))
+            {
+                elevator.UnlockSecondFloor();
+                ShowText("Elevator unlocked");
             }
 
             if (amountint <= 0)
