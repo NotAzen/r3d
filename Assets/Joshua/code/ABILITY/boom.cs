@@ -11,7 +11,7 @@ public class boom : MonoBehaviour
 
     private CircleCollider2D explosionCollider;
     private float originalColliderRadius;
-    private int destructibleLayer;
+    [SerializeField] private LayerMask destructibleLayer = 1 << 6; 
     private bool hasDetonated;
     private SpriteRenderer sr;
 
@@ -19,7 +19,7 @@ public class boom : MonoBehaviour
     {
         explosionCollider = GetComponent<CircleCollider2D>();
         originalColliderRadius = explosionCollider.radius;
-        destructibleLayer = LayerMask.NameToLayer("Destructible");
+  
         sr = GetComponent<SpriteRenderer>();
     }
 
@@ -59,7 +59,7 @@ public class boom : MonoBehaviour
             while (current != null)
             {
                 GameObject target = current.gameObject;
-                bool hasDestructibleTag = target.CompareTag("Destructible");
+                bool hasDestructibleTag = target.CompareTag("Destructible")|| target.CompareTag("NPC");
                 bool isOnDestructibleLayer = destructibleLayer >= 0 && target.layer == destructibleLayer;
 
                 if (hasDestructibleTag || isOnDestructibleLayer)
