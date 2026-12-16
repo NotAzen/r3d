@@ -40,7 +40,8 @@ public class AdvancedNPC : MonoBehaviour
 
     [Header("Conversation")]
     [SerializeField] private int karma;
-    [SerializeField, TextArea] private string[] conversationStarterOptions =
+    [SerializeField, TextArea]
+    private string[] conversationStarterOptions =
     {
         "What brings you here?",
         "Could you help me?",
@@ -48,19 +49,22 @@ public class AdvancedNPC : MonoBehaviour
     };
 
     [Header("NPC Responses By Karma")]
-    [SerializeField, TextArea] private string[] badKarmaConversationParts =
+    [SerializeField, TextArea]
+    private string[] badKarmaConversationParts =
     {
         "I don't trust you.",
         "You have caused trouble.",
         "Stay away from me."
     };
-    [SerializeField, TextArea] private string[] neutralKarmaConversationParts =
+    [SerializeField, TextArea]
+    private string[] neutralKarmaConversationParts =
     {
         "Let's hear what you have to say.",
         "I will keep an open mind.",
         "That is all I needed to know."
     };
-    [SerializeField, TextArea] private string[] goodKarmaConversationParts =
+    [SerializeField, TextArea]
+    private string[] goodKarmaConversationParts =
     {
         "I am glad you stopped by.",
         "You have helped this place.",
@@ -70,19 +74,23 @@ public class AdvancedNPC : MonoBehaviour
     private string[] goodKarmaConversationResult =
   {
        "Elevator keycard unlocked."
-        
+
     };
-     private string[] goodKarmaConversationResult1 =
-  {
+    private string[] goodKarmaConversationResult1 =
+ {
        "Do you have my package yet?",
        "no..",
        "well get it"
-        
+
     };
     [SerializeField, TextArea]
     private string thiefGoodEndingResponse = "i need you to retrieve a package for me, i will give you a reward if you do it";
     [SerializeField, TextArea]
     private string thiefPackageRewardResponse = "wow you got it, here is your reward";
+    [SerializeField, TextArea]
+    private string GuardRewardResponse = "Here kid you earned it";
+    [SerializeField, TextArea]
+    private string GuardRewardedResponse = "Stay Safe Kid";
     [SerializeField, TextArea]
     private string thiefPostRewardResponse = "thanks kid";
     [SerializeField, TextArea]
@@ -93,7 +101,8 @@ public class AdvancedNPC : MonoBehaviour
     private string copEscapeResponse = "How did you get out?";
 
     [Header("Player Choices By Conversation Part")]
-    [SerializeField] private ConversationChoiceSet[] conversationChoiceSets =
+    [SerializeField]
+    private ConversationChoiceSet[] conversationChoiceSets =
     {
         new ConversationChoiceSet
         {
@@ -176,7 +185,10 @@ public class AdvancedNPC : MonoBehaviour
     [SerializeField] private bool isHostile;
     [SerializeField] private bool isthief;
     [SerializeField] private bool isCop;
+    private Animator anim;
     [SerializeField] private GameObject package;
+    private Rigidbody2D rb;
+    private int Rewardint = 0;
 
     public int Karma
     {
@@ -222,6 +234,8 @@ public class AdvancedNPC : MonoBehaviour
 
     private void Awake()
     {
+        rb = GetComponent<Rigidbody2D>();
+        anim = GetComponent<Animator>();
         package = GameObject.FindGameObjectWithTag("package");
         playerLayerMask = LayerMask.GetMask("Player");
         body = GetComponent<Rigidbody2D>();
@@ -290,7 +304,7 @@ public class AdvancedNPC : MonoBehaviour
                 return false;
             }
 
-            elevator.UnlockFloors(ElevatorFloor.Two);
+            elevator.UnlockSecondFloor();
             return true;
         }
         else if (isthief)
@@ -397,7 +411,17 @@ public class AdvancedNPC : MonoBehaviour
             Destroy(popupText.gameObject);
         }
     }
+    void Update()
+    {
+     
+        bool isMoving = rb.linearVelocity.sqrMagnitude > 0.1f;
 
+        if (isMoving)
+        {
+            Debug.Log("Object is moving!");
+            anim.SetBool("IsIdle", false);
+        }
+    }
     private void OnInteract(InputAction.CallbackContext context)
     {
         if (!context.performed || playersInRange.Count == 0)
@@ -631,8 +655,7 @@ public class AdvancedNPC : MonoBehaviour
         isConversationActive = true;
         isConversationFinishing = false;
         conversationPartIndex = 0;
-        interactionPrompt.text = conversationStarterOptions[
-            Random.Range(0, conversationStarterOptions.Length)];
+        interactionPrompt.text = conversationStarterOptions[ Random.Range(0, conversationStarterOptions.Length)];
         SetPromptVisible(true);
         ShowPlayerChoices(true);
     }
@@ -779,10 +802,18 @@ public class AdvancedNPC : MonoBehaviour
         {
             if (Reward())
             {
-                interactionPrompt.text = goodKarmaConversationResult[0];
-                SetPromptVisible(true);
-                ShowPlayerChoices(false);
-                ShowCollectibleTextPopup("Elevator Keycard Acquired!");
+                if (Rewardint < 1)
+                {
+                    Rewardint++;
+                    interactionPrompt.text = GuardRewardResponse;
+                    SetPromptVisible(true);
+                    ShowPlayerChoices(false);
+                    ShowCollectibleTextPopup("Elevator Unlocked");
+                }
+                else
+                {
+                    interactionPrompt.text = GuardRewardedResponse;
+                }
             }
 
         }
@@ -895,7 +926,7 @@ public class AdvancedNPC : MonoBehaviour
         }
         isCopPrisonTeleporting = true;
         copBadEndingCoroutine = StartCoroutine(
-            
+
             TeleportPlayerToPrison(player, playerMovement, prisonObject.transform));
     }
 
@@ -1155,7 +1186,7 @@ public class AdvancedNPC : MonoBehaviour
         PlayerMovement playerMovement = player.GetComponent<PlayerMovement>();
 
         copBadEndingCoroutine = StartCoroutine(
-            
+
             TeleportPlayerToPrison(player, playerMovement, prisonObject.transform));
     }
 

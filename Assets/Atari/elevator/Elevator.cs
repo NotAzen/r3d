@@ -93,6 +93,9 @@ public class Elevator : MonoBehaviour, IInteractable
 
     void Start()
     {
+        // reset elevator unlock
+        secondFloorUnlocked = false;
+
         originalHoverSize = HoverDisplay.localScale.x;
         originalElevatorSize = ElevatorDisplay.localScale.x;
 
@@ -144,7 +147,7 @@ public class Elevator : MonoBehaviour, IInteractable
     }
 
     [ContextMenu("Unlock Second Floor")]
-    private void UnlockSecondFloor()
+    public void UnlockSecondFloor()
     {
         secondFloorUnlocked = true;
     }

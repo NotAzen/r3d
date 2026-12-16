@@ -108,10 +108,10 @@ CircleCollider2D:
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
-    m_Bits: 256
+    m_Bits: 384
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 191
+    m_Bits: 0
   m_LayerOverridePriority: 0
   m_ForceSendLayers:
     serializedVersion: 2
@@ -174,3 +174,6 @@ MonoBehaviour:
   explosionParticlesPrefab: {fileID: 0}
   explosionSound: {fileID: 0}
   explosionVolume: 1
+  destructibleLayer:
+    serializedVersion: 2
+    m_Bits: 384
