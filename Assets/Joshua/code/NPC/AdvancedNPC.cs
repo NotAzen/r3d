@@ -300,7 +300,7 @@ public class AdvancedNPC : MonoBehaviour
                 return false;
             }
 
-            elevator.UnlockFloors(ElevatorFloor.Two);
+            elevator.UnlockSecondFloor();
             return true;
         }
         else if (isthief)

@@ -144,7 +144,7 @@ public class Elevator : MonoBehaviour, IInteractable
     }
 
     [ContextMenu("Unlock Second Floor")]
-    private void UnlockSecondFloor()
+    public void UnlockSecondFloor()
     {
         secondFloorUnlocked = true;
     }
