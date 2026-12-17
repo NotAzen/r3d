@@ -52,6 +52,15 @@ public class collectables : MonoBehaviour
 
     void Awake()
     {
+        if (elevator == null)
+        {
+            elevator = FindAnyObjectByType<Elevator>();
+        }
+
+        if (elevator == null)
+        {
+            Debug.LogWarning("Cannot unlock the elevator because no elevator was found.", this);
+        }
         yposOrgin = transform.position.y;
         PM = GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerMovement>();
         ps = GetComponentInChildren<ParticleSystem>();
@@ -79,7 +88,7 @@ public class collectables : MonoBehaviour
             if (gameObject.CompareTag("Key"))
             {
                 elevator.UnlockSecondFloor();
-                ShowText("Elevator unlocked");
+               
             }
 
             if (amountint <= 0)
