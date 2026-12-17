@@ -414,12 +414,16 @@ public class AdvancedNPC : MonoBehaviour
     void Update()
     {
      
-        bool isMoving = rb.linearVelocity.sqrMagnitude > 0.1f;
+        bool isMoving = body.linearVelocity.sqrMagnitude > 0.1f;
 
         if (isMoving)
         {
             Debug.Log("Object is moving!");
             anim.SetBool("IsIdle", false);
+        }
+        if (!isMoving)
+        {
+            anim.SetBool("IsIdle", true);
         }
     }
     private void OnInteract(InputAction.CallbackContext context)

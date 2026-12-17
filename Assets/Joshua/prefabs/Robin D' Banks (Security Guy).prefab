@@ -17,7 +17,7 @@ GameObject:
   - component: {fileID: 2194760701134915286}
   - component: {fileID: 1886878136313007685}
   m_Layer: 0
-  m_Name: Robin D' Bank (Security Guy)
+  m_Name: Robin D' Banks (Security Guy)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -159,7 +159,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: 0, y: -0.03}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -169,7 +169,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 2, y: 3}
+  m_Size: {x: 2, y: 2.9}
   m_EdgeRadius: 0
 --- !u!114 &-7553131624228001209
 MonoBehaviour:
@@ -304,7 +304,7 @@ Animator:
   m_GameObject: {fileID: 8014021279536450217}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 17be8b5ab316c8142bdfa4805c663b93, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0

@@ -12,6 +12,7 @@ TagManager:
   - Destructible
   - package
   - prison
+  - Key
   layers:
   - Default
   - TransparentFX
