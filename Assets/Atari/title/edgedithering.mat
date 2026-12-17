@@ -44,11 +44,11 @@ Material:
     m_Floats:
     - _AlphaClip: 0.5
     - _ColorMask: 15
-    - _Height: 100
-    - _PixelSize: 1
+    - _Height: 812.7166
+    - _PixelSize: 5
     - _QueueControl: 0
     - _QueueOffset: 0
-    - _Speed: 1
+    - _Speed: 2
     - _Stencil: 0
     - _StencilComp: 8
     - _StencilOp: 0
@@ -56,7 +56,7 @@ Material:
     - _StencilWriteMask: 255
     - _UIMaskSoftnessX: 1
     - _UIMaskSoftnessY: 1
-    - _Width: 100
+    - _Width: 22.35
     m_Colors:
     - _ClipRect: {r: 0, g: 0, b: 0, a: 0}
   m_BuildTextureStacks: []
