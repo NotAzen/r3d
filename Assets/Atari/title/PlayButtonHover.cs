@@ -10,14 +10,14 @@ public class PlayButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
     [SerializeField] private float targetWidth;
     [SerializeField] private ElasticTween tween;
 
-    private Transform fade;
+    private Image fade;
     private bool inTransition = false;
     private float startTime;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        fade = transform.parent.GetChild(6);
+        fade = transform.parent.GetChild(6).GetComponent<Image>();
         mask = (RectTransform)transform.parent.GetChild(5);
         pixelSize = mask.transform.GetComponent<Image>().material.GetFloat("_PixelSize");
     }
@@ -38,6 +38,8 @@ public class PlayButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
         {
             float multiplier = Mathf.Pow(10f, Time.deltaTime);
             mask.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, mask.rect.width * multiplier);
+
+            fade.color = new Color(0, 0, 0, Time.time - startTime); // fade of doom
         }
     }
 
