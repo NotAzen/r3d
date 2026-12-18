@@ -17,8 +17,8 @@ public class PlayButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        fade = transform.parent.GetChild(6).GetComponent<Image>();
-        mask = (RectTransform)transform.parent.GetChild(5);
+        fade = transform.parent.GetChild(5).GetComponent<Image>();
+        mask = (RectTransform)transform.parent.GetChild(4);
         pixelSize = mask.transform.GetComponent<Image>().material.GetFloat("_PixelSize");
     }
 
