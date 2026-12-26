@@ -1,6 +1,7 @@
+using System;
+using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
-using TMPro;
 
 public class RegularHover : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {

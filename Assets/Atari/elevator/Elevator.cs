@@ -52,6 +52,12 @@ public class ElasticTween
     {
         target = newTarget;
     }
+
+    // pleeeease only use this if you know what you're doing kthxxx
+    public void SetPosition(float newPosition)
+    {
+        position = newPosition;
+    }
 }
 
 public enum ElevatorFloor
