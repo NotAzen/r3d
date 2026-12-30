@@ -42,7 +42,7 @@ public class PlayButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
             float multiplier = Mathf.Pow(10f, Time.deltaTime);
             mask.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, mask.rect.width * multiplier);
 
-            fade.color = new Color(0, 0, 0, Mathf.Clamp( Time.time - startTime, 0,1)); // fade of doom
+            fade.color = new Color(0, 0, 0, Mathf.Clamp(Time.time - startTime, 0,1)); // fade of doom
             Debug.Log("Fade color: " + fade.color);
             if (fade.color == new Color(0,0,0,1)) { 
                 Debug.Log("Loading scene: " + SceneToLoad);
