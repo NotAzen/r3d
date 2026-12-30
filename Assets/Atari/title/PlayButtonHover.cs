@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
+using UnityEngine.SceneManagement;
 using UnityEngine.InputSystem;
 
 public class PlayButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
@@ -13,7 +14,9 @@ public class PlayButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
     private Image fade;
     private bool inTransition = false;
     private float startTime;
-
+    
+    public string SceneToLoad;
+    
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -39,7 +42,12 @@ public class PlayButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
             float multiplier = Mathf.Pow(10f, Time.deltaTime);
             mask.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, mask.rect.width * multiplier);
 
-            fade.color = new Color(0, 0, 0, Time.time - startTime); // fade of doom
+            fade.color = new Color(0, 0, 0, Mathf.Clamp( Time.time - startTime, 0,1)); // fade of doom
+            Debug.Log("Fade color: " + fade.color);
+            if (fade.color == new Color(0,0,0,1)) { 
+                Debug.Log("Loading scene: " + SceneToLoad);
+                SceneManager.LoadScene(SceneToLoad);
+            }
         }
     }
 

@@ -3319,6 +3319,7 @@ MonoBehaviour:
   tween:
     accelerationModifier: 10
     positionAcceleration: 1
+  SceneToLoad: MegaCity4TM
 --- !u!1 &2130413152
 GameObject:
   m_ObjectHideFlags: 0

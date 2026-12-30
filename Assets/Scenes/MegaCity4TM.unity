@@ -10894,6 +10894,30 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: -7553131624228001209, guid: 0fcabe1a7120efb4aa4e4ae763d2101b, type: 3}
+      propertyPath: thiefPostRewardResponse
+      value: Thanks kid
+      objectReference: {fileID: 0}
+    - target: {fileID: -7553131624228001209, guid: 0fcabe1a7120efb4aa4e4ae763d2101b, type: 3}
+      propertyPath: thiefPackageRewardResponse
+      value: Wow you got it, here is your reward
+      objectReference: {fileID: 0}
+    - target: {fileID: -7553131624228001209, guid: 0fcabe1a7120efb4aa4e4ae763d2101b, type: 3}
+      propertyPath: conversationStarterOptions.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: -7553131624228001209, guid: 0fcabe1a7120efb4aa4e4ae763d2101b, type: 3}
+      propertyPath: 'conversationStarterOptions.Array.data[0]'
+      value: Hello Citizen. May I bother you for a minute?
+      objectReference: {fileID: 0}
+    - target: {fileID: -7553131624228001209, guid: 0fcabe1a7120efb4aa4e4ae763d2101b, type: 3}
+      propertyPath: 'conversationStarterOptions.Array.data[1]'
+      value: Could you help me out for a sec kid?
+      objectReference: {fileID: 0}
+    - target: {fileID: -7553131624228001209, guid: 0fcabe1a7120efb4aa4e4ae763d2101b, type: 3}
+      propertyPath: 'conversationStarterOptions.Array.data[2]'
+      value: Hello
+      objectReference: {fileID: 0}
     - target: {fileID: 2401939052871157907, guid: 0fcabe1a7120efb4aa4e4ae763d2101b, type: 3}
       propertyPath: m_LocalPosition.x
       value: 62.97
@@ -205291,7 +205315,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6340534480965434975, guid: 6a61c3842fdad81459f2cae773233d02, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 10
+      value: 38
       objectReference: {fileID: 0}
     - target: {fileID: 6340534480965434975, guid: 6a61c3842fdad81459f2cae773233d02, type: 3}
       propertyPath: m_LocalPosition.z
