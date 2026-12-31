@@ -277,7 +277,7 @@ MonoBehaviour:
     strength: 0.59
     cameraSize: 7
     cameraRotation: {x: 0, y: 0, z: 0}
-  gizmoSamples: 10
+  gizmoSamples: 6
   cameraGizmoDistance: 100
   cameraGizmoKnotIndices: 00000000010000000200000003000000040000000500000006000000
   sceneName: MegaCity4TM

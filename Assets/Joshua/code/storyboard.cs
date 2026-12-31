@@ -51,13 +51,11 @@ public class storyboard : MonoBehaviour
     private float totalPathLength;
     private int pausedKnotIndex;
     private Camera cameraComponent;
-    private float defaultCameraSize;
-    private Quaternion defaultCameraRotation;
     private bool isPaused = true;
     private bool reachedEndKnot;
     private bool isFading;
     private bool sceneLoadRequested;
-    public string sceneName;
+    [SerializeField] private string sceneName;
 
     void Start()
     {
@@ -77,11 +75,6 @@ public class storyboard : MonoBehaviour
         }
 
         cameraComponent = GetComponent<Camera>();
-        defaultCameraSize = cameraComponent.orthographic
-            ? cameraComponent.orthographicSize
-            : cameraComponent.fieldOfView;
-        defaultCameraRotation = transform.rotation;
-
         EnsureKnotCameraControls(knotCount);
         segmentCount = cameraPath.Spline.Closed ? knotCount : knotCount - 1;
         if (!BuildArcLengthCache())
@@ -278,16 +271,19 @@ public class storyboard : MonoBehaviour
 
     private void GetCameraSettings(int knotIndex, out float size, out Quaternion rotation)
     {
-        size = defaultCameraSize;
-        rotation = defaultCameraRotation;
-        if (knotIndex < 0 || knotIndex >= knotCameraControls.Count)
+        if (knotIndex >= 0 && knotIndex < knotCameraControls.Count)
         {
+            KnotCameraControl control = knotCameraControls[knotIndex];
+            size = control.cameraSize;
+            rotation = Quaternion.Euler(control.cameraRotation);
             return;
         }
 
-        KnotCameraControl control = knotCameraControls[knotIndex];
-        size = control.cameraSize;
-        rotation = Quaternion.Euler(control.cameraRotation);
+        Camera camera = cameraComponent != null ? cameraComponent : GetComponent<Camera>();
+        size = camera != null
+            ? camera.orthographic ? camera.orthographicSize : camera.fieldOfView
+            : 8f;
+        rotation = transform.rotation;
     }
 
     private void SetCameraSize(float size)
@@ -304,11 +300,9 @@ public class storyboard : MonoBehaviour
 
     private void LoadNextScene()
     {
-        int activeBuildIndex = SceneManager.GetActiveScene().buildIndex;
-        int nextBuildIndex = activeBuildIndex < 0 ? 0 : activeBuildIndex + 1;
-        if (nextBuildIndex >= SceneManager.sceneCountInBuildSettings)
+        if (string.IsNullOrWhiteSpace(sceneName))
         {
-            Debug.LogError("There is no next scene enabled in Build Settings.", this);
+            Debug.LogError("Set a scene name before the storyboard fade completes.", this);
             return;
         }
 
@@ -539,7 +533,7 @@ public class storyboard : MonoBehaviour
             Gizmos.DrawSphere(point, 0.12f);
             if (cameraGizmoKnotIndices.Contains(knot))
             {
-                GetGizmoCameraSettings(knot, camera, out float cameraSize, out Quaternion cameraRotation);
+                GetCameraSettings(knot, out float cameraSize, out Quaternion cameraRotation);
                 if (Application.isPlaying && isPaused && knot == pausedKnotIndex)
                 {
                     cameraRotation = GetKnotCameraRotation(knot, cameraRotation);
@@ -553,67 +547,24 @@ public class storyboard : MonoBehaviour
         Gizmos.color = previousColor;
     }
 
-    private void GetGizmoCameraSettings(int knotIndex, Camera camera, out float size, out Quaternion rotation)
-    {
-        size = camera.orthographic ? camera.orthographicSize : camera.fieldOfView;
-        rotation = transform.rotation;
-        if (knotIndex >= 0 && knotIndex < knotCameraControls.Count)
-        {
-            KnotCameraControl control = knotCameraControls[knotIndex];
-            size = control.cameraSize;
-            rotation = Quaternion.Euler(control.cameraRotation);
-        }
-    }
-
     private void DrawCamera(Vector3 position, Camera camera, Quaternion rotation, float cameraSize)
     {
         float nearDistance = Mathf.Max(0.01f, camera.nearClipPlane);
         float farDistance = Mathf.Max(nearDistance + 0.01f, Mathf.Min(cameraGizmoDistance, camera.farClipPlane));
-        Vector3 right = rotation * Vector3.right;
-        Vector3 up = rotation * Vector3.up;
-        Vector3 forward = rotation * Vector3.forward;
+        Matrix4x4 previousMatrix = Gizmos.matrix;
+        Gizmos.matrix = Matrix4x4.TRS(position, rotation, Vector3.one);
 
-        GetCameraPlane(camera, cameraSize, position, right, up, forward, nearDistance,
-            out Vector3 nearTopLeft, out Vector3 nearTopRight, out Vector3 nearBottomLeft, out Vector3 nearBottomRight);
-        GetCameraPlane(camera, cameraSize, position, right, up, forward, farDistance,
-            out Vector3 farTopLeft, out Vector3 farTopRight, out Vector3 farBottomLeft, out Vector3 farBottomRight);
+        if (camera.orthographic)
+        {
+            Vector3 center = new Vector3(0f, 0f, (nearDistance + farDistance) * 0.5f);
+            Vector3 size = new Vector3(cameraSize * 2f * camera.aspect, cameraSize * 2f, farDistance - nearDistance);
+            Gizmos.DrawWireCube(center, size);
+        }
+        else
+        {
+            Gizmos.DrawFrustum(Vector3.zero, cameraSize, farDistance, nearDistance, camera.aspect);
+        }
 
-        Gizmos.DrawLine(nearTopLeft, nearTopRight);
-        Gizmos.DrawLine(nearTopRight, nearBottomRight);
-        Gizmos.DrawLine(nearBottomRight, nearBottomLeft);
-        Gizmos.DrawLine(nearBottomLeft, nearTopLeft);
-        Gizmos.DrawLine(farTopLeft, farTopRight);
-        Gizmos.DrawLine(farTopRight, farBottomRight);
-        Gizmos.DrawLine(farBottomRight, farBottomLeft);
-        Gizmos.DrawLine(farBottomLeft, farTopLeft);
-        Gizmos.DrawLine(nearTopLeft, farTopLeft);
-        Gizmos.DrawLine(nearTopRight, farTopRight);
-        Gizmos.DrawLine(nearBottomLeft, farBottomLeft);
-        Gizmos.DrawLine(nearBottomRight, farBottomRight);
-    }
-
-    private static void GetCameraPlane(
-        Camera camera,
-        float cameraSize,
-        Vector3 position,
-        Vector3 right,
-        Vector3 up,
-        Vector3 forward,
-        float distance,
-        out Vector3 topLeft,
-        out Vector3 topRight,
-        out Vector3 bottomLeft,
-        out Vector3 bottomRight)
-    {
-        float halfHeight = camera.orthographic
-            ? cameraSize
-            : Mathf.Tan(cameraSize * 0.5f * Mathf.Deg2Rad) * distance;
-        float halfWidth = halfHeight * camera.aspect;
-        Vector3 center = position + forward * distance;
-
-        topLeft = center - right * halfWidth + up * halfHeight;
-        topRight = center + right * halfWidth + up * halfHeight;
-        bottomLeft = center - right * halfWidth - up * halfHeight;
-        bottomRight = center + right * halfWidth - up * halfHeight;
+        Gizmos.matrix = previousMatrix;
     }
 }
